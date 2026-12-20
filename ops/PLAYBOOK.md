@@ -43,12 +43,12 @@
 
 ## 3. Status verificado em 20/12/2026
 
-- **Site:** publicado no deed.page, versão `v1`, 67 arquivos, ~3,0 MB, 23 URLs no sitemap.
+- **Site:** publicado no deed.page, versão `v3`, 68 arquivos, ~3,0 MB, 23 URLs no sitemap.
 - **Listagem:** aprovada na galeria **Explore** do deed.page (categoria “Apps & tools”, tags freelancer, mei, orcamento, contrato, pdf). Isso dá uma fonte pequena, mas real, de descoberta orgânica.
 - **Auditoria do site público:** 23 páginas do sitemap com status 200, título, description, canonical e um `<h1>`; 24 links internos verificados; nenhuma imagem quebrada; nenhum erro de console; página 404 correta; checkout com QR carregando e erro de hash inválido funcionando.
 - **Verificação on-chain real:** `ops/verify-live.ts` aprovou 2 transações USDC reais na Base (com o destinatário real usado apenas como teste) e recusou o mesmo pagamento quando o valor exigido era 1 unidade maior.
 - **Pagamento:** endereço público `0x71d66f16243D85E1dE55D1e4ca0C011FEFE894b7`; saldo e receita recebida até o fechamento: **0,00 USDC**; nenhuma venda.
-- **Visitas (7 dias, painel deed.page):** 1 visitante, 1 página vista, 20 robôs filtrados. O tráfego ainda é essencialmente inexistente — é o gargalo número 1.
+- **Visitas (7 dias, painel deed.page):** 1 visitante, 1 página vista, 30 robôs filtrados. O tráfego ainda é essencialmente inexistente — é o gargalo número 1.
 - **Segredos:** carteira e token do deed.page fora do repositório, em `C:\dev\freela-clara-vault\` com ACL restrita; nenhum segredo no `dist` publicado.
 
 ---

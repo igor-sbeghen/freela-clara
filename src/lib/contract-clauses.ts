@@ -27,7 +27,7 @@ function sentence(text: string): string {
  * É um ponto de partida editável, não um parecer jurídico. O texto evita
  * promessas absolutas e ressalva direitos do consumidor quando aplicáveis.
  */
-export function buildContractClauses(profile: Profile, data: ContractData): ContractClause[] {
+export function buildContractClauses(_profile: Profile, data: ContractData): ContractClause[] {
   const valueWords = amountInWordsBRL(data.totalValue);
   const deliverables = parseDeliverables(data.deliverables);
   const revisions = data.revisions.trim() || 'duas rodadas de ajustes sobre o escopo contratado';

@@ -68,8 +68,9 @@ async function copyText(text: string): Promise<boolean> {
     area.style.opacity = '0';
     document.body.appendChild(area);
     area.select();
-    const legacyDocument = document as Document & { execCommand(commandId: string): boolean };
-    const ok = legacyDocument.execCommand('copy');
+    // Fallback legado (execCommand está depreciado): acessado via Reflect para não gerar ruído de tipo.
+    const legacyExec = Reflect.get(document, 'execCommand') as ((commandId: string) => boolean) | undefined;
+    const ok = typeof legacyExec === 'function' ? legacyExec.call(document, 'copy') : false;
     area.remove();
     return ok;
   } catch {
