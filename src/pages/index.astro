@@ -5,9 +5,9 @@ import FaqList from '../components/FaqList.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { faqSchema, webAppSchema } from '../lib/seo';
 
-const title = 'Freela Clara — preço, orçamento, recibo e contrato para freelancers e MEIs';
+const title = 'Freela Clara — preço, orçamento, recibo e contrato em PDF';
 const description =
-  'Calcule quanto cobrar por hora e por projeto, monte orçamentos e recibos em PDF e gere contratos de prestação de serviços. Grátis para começar, sem login e com seus dados só no seu navegador.';
+  'Calcule sua hora e o preço de projetos, gere orçamentos, recibos e contratos em PDF. Grátis para começar, sem login e com seus dados no navegador.';
 
 const faqs = [
   {
@@ -298,6 +298,13 @@ const schema = [
             <a class="btn btn-primary" href="/orcamento">Gerar meu orçamento</a>
             <a class="btn btn-outline" href="/exemplos/orcamento-gratis.pdf" target="_blank" rel="noopener">Ver PDF de exemplo <Icon name="external-link" /></a>
           </div>
+          <p class="sample-links">
+            Exemplos em PDF:
+            <a href="/exemplos/orcamento-gratis.pdf" target="_blank" rel="noopener">orçamento grátis</a>
+            <a href="/exemplos/recibo-gratis.pdf" target="_blank" rel="noopener">recibo grátis</a>
+            <a href="/exemplos/contrato-pro.pdf" target="_blank" rel="noopener">contrato Pro</a>
+            <a href="/exemplos/relatorio-preco-pro.pdf" target="_blank" rel="noopener">relatório Pro</a>
+          </p>
         </div>
       </div>
     </div>

@@ -32,6 +32,8 @@ const WHITE: RGB = [255, 255, 255];
 
 const MARGIN = 18;
 const MIN_BOTTOM = 26;
+/** URL exibida e clicável no rodapé dos PDFs gratuitos (loop de aquisição). */
+export const FREE_PDF_FOOTER_URL = 'https://freela-clara.deed.page/';
 
 interface DocContext {
   label: string;
@@ -194,11 +196,22 @@ function drawFooters(doc: jsPDF, ctx: DocContext, freeFooter = true): void {
     setDraw(doc, LINE);
     doc.setLineWidth(0.2);
     doc.line(MARGIN, h - 15.5, w - MARGIN, h - 15.5);
-    const left = ctx.isPro || !freeFooter
-      ? `${ctx.label}${ctx.number ? ` nº ${ctx.number}` : ''}`
-      : 'Feito com Freela Clara · versão gratuita';
+    const isFreeFooter = !ctx.isPro && freeFooter;
+    const left = isFreeFooter
+      ? 'Feito com Freela Clara · freela-clara.deed.page · versão gratuita'
+      : `${ctx.label}${ctx.number ? ` nº ${ctx.number}` : ''}`;
     setFont(doc, 'helvetica', 'normal', 7.6, MUTED);
-    doc.text(pdfText(left), MARGIN, h - 10.6);
+    const leftText = pdfText(left);
+    doc.text(leftText, MARGIN, h - 10.6);
+    if (isFreeFooter) {
+      // Torna o endereço no rodapé clicável nos leitores de PDF.
+      try {
+        const textWidth = doc.getTextWidth(leftText);
+        doc.link(MARGIN - 0.5, h - 13.4, textWidth + 2, 4.2, { url: FREE_PDF_FOOTER_URL });
+      } catch {
+        /* alguns visualizadores ignoram anotações de link; o texto continua legível */
+      }
+    }
     doc.text(`Página ${i} de ${total}`, w - MARGIN, h - 10.6, { align: 'right' });
   }
 }

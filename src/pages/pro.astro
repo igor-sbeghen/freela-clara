@@ -9,9 +9,9 @@ import { breadcrumbSchema, faqSchema } from '../lib/seo';
 
 const price = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(PAYMENT_CONFIG.priceUsdc);
 
-const title = 'Freela Clara Pro: contrato, PDFs sem marca e relatório por US$ 6,90';
+const title = 'Freela Clara Pro: contrato e PDFs sem marca por US$ 6,90';
 const description =
-  'Desbloqueie o contrato de prestação de serviços completo, orçamentos e recibos sem marca e o relatório de precificação em PDF. Pagamento único de US$ 6,90 em USDC na rede Base, sem assinatura.';
+  'Contrato de prestação de serviços completo, orçamentos e recibos sem marca e relatório de preço em PDF. Pagamento único de US$ 6,90 em USDC na Base.';
 
 const crumbs = [{ label: 'Início', href: '/' }, { label: 'Pro' }];
 
@@ -170,6 +170,8 @@ const schema = [
             <button type="button" data-open-checkout>Comprar agora</button>
             <button type="button" data-restore-access>Já paguei antes? Restaurar acesso</button>
             <a href={PAYMENT_CONFIG.walletUrl} target="_blank" rel="noopener noreferrer">Ver carteira no Basescan <Icon name="external-link" /></a>
+            <a href="/exemplos/contrato-pro.pdf" target="_blank" rel="noopener">Ver contrato de exemplo (PDF)</a>
+            <a href="/exemplos/relatorio-preco-pro.pdf" target="_blank" rel="noopener">Ver relatório de exemplo (PDF)</a>
           </div>
         </div>
       </div>

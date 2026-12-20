@@ -1,10 +1,10 @@
 # Freela Clara — Lançamento e plano orgânico de 14 dias
 
 **Data do lançamento:** 20/12/2026  
-**Site:** https://freela-clara.deed.page/ (deploy `v3` no deed.page, 68 arquivos, ~3,0 MB)  
-**Código:** https://github.com/igor-sbeghen/freela-clara (público; issues abertas para suporte)  
+**Site:** https://freela-clara.deed.page/ (deploy `v4` no deed.page, 80 arquivos, ~3,3 MB)  
+**Código:** https://github.com/igor-sbeghen/freela-clara (público; issues abertas para suporte, com modelos prontos)  
 **Galeria:** listagem “Freela Clara” aprovada em https://deed.page/explore (categoria Apps & tools)  
-**Indexação:** IndexNow submetido em 20/12/2026 — 23 URLs; `api.indexnow.org` respondeu 202 e `bing.com/indexnow` respondeu 200.  
+**Indexação:** IndexNow submetido em 20/12/2026 para as 35 URLs do sitemap; `api.indexnow.org` e `bing.com/indexnow` responderam 200 na última rodada.  
 **Receita em 20/12/2026:** 0,00 USDC (nenhuma venda). **Orçamento gasto:** R$ 0,00.
 
 ---
@@ -13,18 +13,27 @@
 
 - **Produto completo:** calculadora gratuita; gerador de orçamento e recibo em PDF (grátis com marca); contrato de 13 cláusulas, PDFs sem marca e relatório de preço no Pro.
 - **Checkout funcional:** USDC na rede Base, QR Code, cópia de endereço, verificação on-chain por RPC público em cascata, 2 confirmações, ativação automática, restauração por hash, bloqueio de hash inválido e de pagamento insuficiente. Testado com transações reais da Base (sem movimentar fundos nossos) e com RPC mockado no E2E.
-- **Conteúdo:** 6 guias longos (precificação, preço de projeto, finanças, recibo MEI, orçamento, contrato) e 6 páginas de profissão (designer, desenvolvedor, social media, redator, fotógrafo, gestor de tráfego), todas com FAQ, dados estruturados e links para as ferramentas.
+- **Conteúdo:** 10 guias longos (precificação, preço de projeto, finanças, recibo MEI, orçamento, contrato, entrada/sinal, reajuste 2027, taxas de cartão/boleto/Pix e escopo aberto) e 14 páginas de profissão (designer, desenvolvedor, social media, redator, fotógrafo, gestor de tráfego, videomaker, editor de vídeo, consultor, tradutor, arquiteto, professor particular, ilustrador e assistente virtual), todas com FAQ, dados estruturados e links para as ferramentas.
+- **Loop de aquisição:** o rodapé de todo PDF gratuito exibe e vincula `freela-clara.deed.page`; a calculadora tem botão para compartilhar o resultado no WhatsApp; as issues de suporte têm modelos de suporte, acesso Pro e reembolso.
 - **Confiança/legal:** Termos, Privacidade, Reembolso (7 dias – CDC art. 49), Suporte, avisos de risco cripto e disclaimers jurídicos/contábeis.
-- **SEO técnico:** sitemap-index.xml + sitemap-0.xml (23 URLs), robots.txt, canonicals, Open Graph com imagem 1200×630, JSON-LD (Organization, WebSite, WebApplication, Article, FAQPage, BreadcrumbList, Product/Offer), `llms.txt` automático do deed.page, versões em markdown para agentes.
+- **SEO técnico:** sitemap-index.xml + sitemap-0.xml (35 URLs), robots.txt, canonicals, Open Graph com imagem 1200×630, JSON-LD (Organization, WebSite, WebApplication, Article, FAQPage, BreadcrumbList, Product/Offer), `llms.txt` automático do deed.page, versões em markdown para agentes. Títulos e descrições das principais páginas comerciais foram encurtados para caber melhor nos resultados de busca.
 - **Operação:** `npm run ops:check` (receita on-chain, visitas, analytics, câmbio), `ops/deploy.mjs`, `ops/indexnow.mjs`, `ops/verify-live-site.mjs`, `ops/verify-live.ts`.
 - **Segurança:** segredos fora do repositório e do build; varredura do `dist/` sem tokens/chaves; site estático sem backend nem banco de dados.
 
 ## 2. Diagnóstico inicial
 
-- **Visitas:** 1 visitante e 1 página vista nos primeiros registros (7 dias), 30 robôs filtrados. O deed.page já registra rastreadores de IA e buscadores; IndexNow foi aceito. Ainda não há tráfego orgânico relevante.
-- **Conversão:** não mensurável com 1 visita. Nenhum checkout aberto por visitante real até o fechamento.
+- **Visitas:** 1 visitante e 1 página vista nos primeiros registros (7 dias), 90 robôs filtrados e 94 visualizações no analytics (quase todas de rastreadores). O deed.page já registra rastreadores de IA e buscadores; IndexNow foi aceito para 35 URLs. Ainda não há tráfego humano relevante.
+- **Conversão:** não mensurável com 1 visita. Nenhum checkout aberto por visitante real até o fechamento. O checkout foi testado no navegador contra RPCs reais com hash inexistente e respondeu corretamente.
 - **Listagem:** aprovada na galeria Explore; pode gerar algumas visitas qualificadas, mas é uma fonte pequena.
-- **Conclusão:** o produto e o checkout estão prontos; o trabalho dos próximos 14 dias é **distribuição orgânica e indexação**, sem confundir ausência de tráfego com falha de oferta.
+- **Conclusão:** o produto, o checkout e a base de conteúdo estão prontos; o trabalho dos próximos 14 dias é **distribuição orgânica e indexação**, sem confundir ausência de tráfego com falha de oferta.
+
+### Rodada 2 — melhorias já entregues (20/12/2026)
+
+- 4 novos guias (entrada/sinal, reajuste 2027, taxas de cartão/boleto/Pix e escopo aberto) e 8 novas páginas de profissão, totalizando 35 URLs no sitemap.
+- Rodapé dos PDFs gratuitos com o endereço clicável do site (loop de aquisição) e botão de compartilhar o resultado no WhatsApp na calculadora.
+- Links para os PDFs de exemplo (orçamento, recibo, contrato e relatório) na home, na página Pro, no contrato e no precificador, para reduzir a desconfiança antes da compra.
+- Modelos de issue no GitHub para suporte, acesso Pro e reembolso; ordem dos RPCs ajustada após teste real no navegador (mainnet → 1rpc → drpc → publicnode).
+- Títulos e descrições comerciais encurtados; referência em reais atualizada para ≈ R$ 39 (US$ 6,90 × 5,68).
 
 ## 3. Plano de 14 dias (21/12/2026 a 03/01/2027)
 

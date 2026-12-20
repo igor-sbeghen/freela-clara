@@ -145,10 +145,17 @@ test.describe('Precificador', () => {
     await expect(page.locator('[data-breakdown="variableCosts"]')).toHaveText('R$ 359,49');
     await expect(page.locator('[data-breakdown="reserve"]')).toHaveText('R$ 718,99');
 
+    // Link de compartilhamento orgânico pelo WhatsApp (o visitante decide se envia).
+    const shareHref = await page.locator('[data-share-whatsapp]').getAttribute('href');
+    expect(shareHref).toContain('https://wa.me/?text=');
+    expect(decodeURIComponent(shareHref ?? '')).toContain('R$ 75,02');
+    expect(decodeURIComponent(shareHref ?? '')).toContain('https://freela-clara.deed.page/precificador');
+
     const proLabore = page.locator('[data-calc-field="proLabore"]');
     await proLabore.fill('6.000,00');
     await proLabore.blur();
     await expect(page.locator('[data-result="hourlyRate"]')).toHaveText('R$ 88,23');
+    expect(decodeURIComponent((await page.locator('[data-share-whatsapp]').getAttribute('href')) ?? '')).toContain('R$ 88,23');
 
     // Valor inválido mostra erro de campo e esconde o resultado.
     const hours = page.locator('[data-calc-field="billableHoursPerWeek"]');
@@ -364,6 +371,7 @@ test.describe('Contrato', () => {
     );
     await expect(page.locator('html')).toHaveAttribute('data-pro', 'true');
     await expect(page.locator('.preview-actions .lock-inline')).toBeHidden();
+    await expect(page.locator('.preview-actions a[href="/exemplos/contrato-pro.pdf"]')).toBeVisible();
 
     const result = await downloadPdf(page, page.locator('.preview-actions [data-download]'));
     expect(result.name).toBe('contrato-001-loja-exemplo-ltda.pdf');
@@ -429,12 +437,24 @@ test.describe('Conteúdo e páginas institucionais', () => {
     '/conteudo/como-fazer-recibo-mei',
     '/conteudo/modelo-de-orcamento-para-freelancers',
     '/conteudo/modelo-de-contrato-de-prestacao-de-servicos',
+    '/conteudo/como-cobrar-entrada-sinal-freelancer',
+    '/conteudo/como-reajustar-precos-freelancer-2027',
+    '/conteudo/taxa-cartao-boleto-pix-no-preco-freelancer',
+    '/conteudo/escopo-aberto-como-cobrar-extras',
     '/quanto-cobrar/designer',
     '/quanto-cobrar/desenvolvedor',
     '/quanto-cobrar/social-media',
     '/quanto-cobrar/redator',
     '/quanto-cobrar/fotografo',
     '/quanto-cobrar/gestor-de-trafego',
+    '/quanto-cobrar/videomaker',
+    '/quanto-cobrar/editor-de-video',
+    '/quanto-cobrar/consultor',
+    '/quanto-cobrar/tradutor',
+    '/quanto-cobrar/arquiteto',
+    '/quanto-cobrar/professor-particular',
+    '/quanto-cobrar/ilustrador',
+    '/quanto-cobrar/assistente-virtual',
     '/termos',
     '/privacidade',
     '/reembolso',

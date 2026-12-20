@@ -5,6 +5,7 @@ import {
   evaluateReceipt,
   formatUsdcLabel,
   isTxHash,
+  normalizeTxHashInput,
   parseUsdcTransfers,
   verifyUsdcPayment,
   type RpcReceipt,
@@ -44,6 +45,26 @@ describe('helpers', () => {
     expect(isTxHash('0x123')).toBe(false);
     expect(isTxHash(`0x${'zz'.repeat(32)}`)).toBe(false);
     expect(formatUsdcLabel(6_900_000n)).toBe('6,90 USDC');
+  });
+});
+
+describe('normalizeTxHashInput', () => {
+  it('normaliza hash com 0x, maiúsculas e espaços', () => {
+    expect(normalizeTxHashInput(`  0x${'AB'.repeat(32)}  `)).toBe(TX);
+  });
+
+  it('aceita hash sem o prefixo 0x', () => {
+    expect(normalizeTxHashInput('cd'.repeat(32))).toBe(`0x${'cd'.repeat(32)}`);
+  });
+
+  it('extrai o hash de uma URL do explorador', () => {
+    expect(normalizeTxHashInput(`https://basescan.org/tx/${TX}`)).toBe(TX);
+    expect(normalizeTxHashInput(`https://basescan.org/tx/0x${'EF'.repeat(32)}#eventlog`)).toBe(`0x${'ef'.repeat(32)}`);
+  });
+
+  it('devolve o texto limpo quando não há hash reconhecível', () => {
+    expect(normalizeTxHashInput('  0x123  ')).toBe('0x123');
+    expect(normalizeTxHashInput('')).toBe('');
   });
 });
 

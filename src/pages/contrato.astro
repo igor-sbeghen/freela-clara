@@ -5,9 +5,9 @@ import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { breadcrumbSchema, webAppSchema } from '../lib/seo';
 
-const title = 'Modelo de contrato de prestação de serviços para freelancer (gerador em PDF)';
+const title = 'Contrato de prestação de serviços para freelancer (PDF)';
 const description =
-  'Gere um contrato de prestação de serviços para freelancers e MEIs com escopo, pagamento, propriedade intelectual, confidencialidade, LGPD, rescisão e foro. Modelo editável em PDF, incluído no Pro.';
+  'Gere um contrato de prestação de serviços para freelancer com escopo, pagamento, propriedade intelectual, LGPD, rescisão e foro. Modelo em PDF no Pro.';
 
 const crumbs = [{ label: 'Início', href: '/' }, { label: 'Contrato' }];
 const schema = [
@@ -323,6 +323,7 @@ const schema = [
             <p class="preview-note">
               <span data-free-only>O contrato completo faz parte do Pro: US$ 6,90, pagamento único. <a href="/pro">Ver o que está incluído.</a></span>
               <span data-pro-only hidden>Pro ativo: o contrato sai completo e sem a marca Freela Clara.</span>
+              <br /><a href="/exemplos/contrato-pro.pdf" target="_blank" rel="noopener">Ver exemplo completo do contrato (PDF)</a>
             </p>
           </div>
         </aside>

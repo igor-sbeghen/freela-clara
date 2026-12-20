@@ -31,7 +31,7 @@
 | Plano | Preço | O que inclui | Papel na jornada |
 | --- | --- | --- | --- |
 | Grátis | R$ 0 | Calculadora completa; orçamento e recibo em PDF com rodapé “Feito com Freela Clara · versão gratuita” | Aquisição, utilidade e loop viral: cada PDF grátis enviado a um cliente leva a marca |
-| Pro vitalício | **US$ 6,90** (≈ R$ 37 na referência; ≈ R$ 39,20 a US$ 5,68) em USDC na rede Base, pagamento único | Contrato completo; orçamento e recibo sem marca; relatório de precificação; uso ilimitado; atualizações | Monetização principal |
+| Pro vitalício | **US$ 6,90** (≈ R$ 39 na referência; ≈ R$ 39,20 a US$ 5,68) em USDC na rede Base, pagamento único | Contrato completo; orçamento e recibo sem marca; relatório de precificação; uso ilimitado; atualizações | Monetização principal |
 | Futuro (não implementado) | A validar | “Kit Profissional” com modelos por nicho, guia de escopo e licenças em lote para contabilidades/comunidades | Aumento de ticket depois de validar demanda |
 
 **Regras de preço.**
@@ -43,12 +43,15 @@
 
 ## 3. Status verificado em 20/12/2026
 
-- **Site:** publicado no deed.page, versão `v3`, 68 arquivos, ~3,0 MB, 23 URLs no sitemap.
+- **Site:** publicado no deed.page, versão `v4`, 80 arquivos, ~3,3 MB, 35 URLs no sitemap.
+- **Conteúdo:** 10 guias e 14 páginas de profissão (designer, desenvolvedor, social media, redator, fotógrafo, gestor de tráfego, videomaker, editor de vídeo, consultor, tradutor, arquiteto, professor particular, ilustrador e assistente virtual), com FAQ, dados estruturados e links para as ferramentas.
+- **Indexação:** IndexNow aceito para as 35 URLs (`api.indexnow.org` e Bing); o deed.page expõe `llms.txt`, `llms-full.txt` e versões `.md` de todas as páginas para buscadores e agentes de IA.
 - **Listagem:** aprovada na galeria **Explore** do deed.page (categoria “Apps & tools”, tags freelancer, mei, orcamento, contrato, pdf). Isso dá uma fonte pequena, mas real, de descoberta orgânica.
-- **Auditoria do site público:** 23 páginas do sitemap com status 200, título, description, canonical e um `<h1>`; 24 links internos verificados; nenhuma imagem quebrada; nenhum erro de console; página 404 correta; checkout com QR carregando e erro de hash inválido funcionando.
+- **Auditoria do site público:** 35 páginas do sitemap com status 200, título, description, canonical e um `<h1>`; 30 links internos verificados; nenhuma imagem quebrada; nenhum erro de console; página 404 correta; checkout com QR carregando e erro de hash inválido funcionando. O checkout também foi testado no navegador contra RPCs reais da Base com hash inexistente, retornando a mensagem correta de “ainda não encontramos”.
 - **Verificação on-chain real:** `ops/verify-live.ts` aprovou 2 transações USDC reais na Base (com o destinatário real usado apenas como teste) e recusou o mesmo pagamento quando o valor exigido era 1 unidade maior.
 - **Pagamento:** endereço público `0x71d66f16243D85E1dE55D1e4ca0C011FEFE894b7`; saldo e receita recebida até o fechamento: **0,00 USDC**; nenhuma venda.
-- **Visitas (7 dias, painel deed.page):** 1 visitante, 1 página vista, 30 robôs filtrados. O tráfego ainda é essencialmente inexistente — é o gargalo número 1.
+- **Visitas (7 dias, painel deed.page):** 1 visitante, 1 página vista, 90 robôs filtrados (94 visualizações no analytics, majoritariamente rastreadores). O tráfego humano ainda é essencialmente inexistente — é o gargalo número 1.
+- **Loop de aquisição:** todo PDF gratuito leva no rodapé o endereço clicável `freela-clara.deed.page`; a calculadora tem botão de compartilhar o resultado no WhatsApp; as issues de suporte têm modelos prontos (suporte, acesso Pro e reembolso).
 - **Segredos:** carteira e token do deed.page fora do repositório, em `C:\dev\freela-clara-vault\` com ACL restrita; nenhum segredo no `dist` publicado.
 
 ---

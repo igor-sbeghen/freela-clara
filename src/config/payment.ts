@@ -5,7 +5,7 @@ export const PAYMENT_CONFIG = {
   priceUsdc: 6.9,
   /** USDC tem 6 casas decimais: 6,90 USDC = 6.900.000 unidades. */
   priceUnits: '6900000',
-  priceBrlReference: 37,
+  priceBrlReference: 39,
   chainId: 8453,
   chainName: 'Base',
   networkNote: 'Rede Base (chainId 8453) · apenas USDC',
@@ -15,9 +15,9 @@ export const PAYMENT_CONFIG = {
   /** RPCs públicos usados em cascata para conferir o recibo da transação. */
   rpcUrls: [
     'https://mainnet.base.org',
-    'https://base-rpc.publicnode.com',
     'https://1rpc.io/base',
     'https://base.drpc.org',
+    'https://base-rpc.publicnode.com',
   ],
   minConfirmations: 2,
   walletUrl: 'https://basescan.org/address/0x71d66f16243D85E1dE55D1e4ca0C011FEFE894b7',

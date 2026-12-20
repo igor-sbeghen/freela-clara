@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T23:44:01.868Z",
+  "generatedAt": "2026-12-20T23:58:15.191Z",
   "product": "Freela Clara Pro",
   "priceUsdc": 6.9,
   "merchant": "0x71d66f16243D85E1dE55D1e4ca0C011FEFE894b7",
@@ -11,7 +11,7 @@
     "totalReceivedUsdc": 0,
     "salesCount": 0,
     "transfers": [],
-    "latestBlock": 73099315,
+    "latestBlock": 73103579,
     "startBlock": 73097339,
     "balanceError": null,
     "logsError": null,
@@ -29,7 +29,7 @@
     "totals": {
       "visitors": 1,
       "page_views": 1,
-      "filtered_bots": 30
+      "filtered_bots": 90
     },
     "pages": [
       {
@@ -79,7 +79,7 @@
         "date": "2026-12-20",
         "visitors": 1,
         "page_views": 1,
-        "filtered_bots": 30
+        "filtered_bots": 90
       }
     ],
     "upsell": {
@@ -100,7 +100,7 @@
     "csv_export": false,
     "accuracy": "Cookieless and unsampled. No raw IP and no full user agent are stored. A view is counted only when a function serves the HTML: a CDN cache hit is not counted. Counts sit in memory and flush about every 60 seconds or 2000 views: 1 Blob read and 1 Blob write per site per UTC day per flush, not per view. Views still in memory when an instance freezes are dropped. Two instances can flush the same day and the later write can drop the other's increment, so totals can under-count. Days are UTC. The password page is not a view.",
     "totals": {
-      "views": 57,
+      "views": 94,
       "bots": 0
     },
     "days": [
@@ -148,99 +148,147 @@
       },
       {
         "date": "2026-12-20",
-        "views": 57,
+        "views": 94,
         "paths": [
           {
             "path": "/",
-            "views": 7
+            "views": 10
           },
           {
             "path": "/conteudo",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/orcamento",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/privacidade",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/recibo",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/reembolso",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/termos",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/conteudo/como-calcular-preco-de-projeto",
-            "views": 2
+            "views": 3
           },
           {
             "path": "/conteudo/como-fazer-recibo-mei",
-            "views": 2
+            "views": 3
           },
           {
             "path": "/conteudo/como-organizar-financas-de-freelancer",
-            "views": 2
+            "views": 3
           },
           {
             "path": "/conteudo/modelo-de-contrato-de-prestacao-de-servicos",
-            "views": 2
+            "views": 3
           },
           {
             "path": "/conteudo/modelo-de-orcamento-para-freelancers",
-            "views": 2
+            "views": 3
           },
           {
             "path": "/conteudo/quanto-cobrar-por-hora-freelancer",
-            "views": 2
+            "views": 3
           },
           {
             "path": "/contrato",
-            "views": 2
+            "views": 3
           },
           {
             "path": "/precificador",
-            "views": 2
+            "views": 3
           },
           {
             "path": "/pro",
-            "views": 2
+            "views": 3
           },
           {
             "path": "/quanto-cobrar/desenvolvedor",
-            "views": 2
+            "views": 3
           },
           {
             "path": "/quanto-cobrar/designer",
-            "views": 2
+            "views": 3
           },
           {
             "path": "/quanto-cobrar/fotografo",
-            "views": 2
+            "views": 3
           },
           {
             "path": "/quanto-cobrar/gestor-de-trafego",
-            "views": 2
+            "views": 3
           },
           {
             "path": "/quanto-cobrar/redator",
-            "views": 2
+            "views": 3
           },
           {
             "path": "/quanto-cobrar/social-media",
-            "views": 2
+            "views": 3
           },
           {
             "path": "/suporte",
-            "views": 2
+            "views": 3
+          },
+          {
+            "path": "/conteudo/como-cobrar-entrada-sinal-freelancer",
+            "views": 1
+          },
+          {
+            "path": "/conteudo/como-reajustar-precos-freelancer-2027",
+            "views": 1
+          },
+          {
+            "path": "/conteudo/escopo-aberto-como-cobrar-extras",
+            "views": 1
+          },
+          {
+            "path": "/conteudo/taxa-cartao-boleto-pix-no-preco-freelancer",
+            "views": 1
+          },
+          {
+            "path": "/quanto-cobrar/arquiteto",
+            "views": 1
+          },
+          {
+            "path": "/quanto-cobrar/assistente-virtual",
+            "views": 1
+          },
+          {
+            "path": "/quanto-cobrar/consultor",
+            "views": 1
+          },
+          {
+            "path": "/quanto-cobrar/editor-de-video",
+            "views": 1
+          },
+          {
+            "path": "/quanto-cobrar/ilustrador",
+            "views": 1
+          },
+          {
+            "path": "/quanto-cobrar/professor-particular",
+            "views": 1
+          },
+          {
+            "path": "/quanto-cobrar/tradutor",
+            "views": 1
+          },
+          {
+            "path": "/quanto-cobrar/videomaker",
+            "views": 1
           }
         ],
         "referrers": [],

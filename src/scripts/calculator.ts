@@ -124,6 +124,13 @@ function renderResult(result: PricingResult): void {
     'mainSub',
     `Isso equivale a ${formatBRL(result.dailyRate)} por dia de 8 h e a ${formatQuantity(result.billableHoursPerMonth)} h faturáveis por mês.`,
   );
+
+  // Compartilhamento orgânico pelo WhatsApp: o visitante decide se e para quem enviar.
+  const shareLink = document.querySelector<HTMLAnchorElement>('[data-share-whatsapp]');
+  if (shareLink) {
+    const message = `Calculei minha hora no Freela Clara: ${formatBRL(result.hourlyRate)}. Faça a sua conta grátis (sem login): https://freela-clara.deed.page/precificador`;
+    shareLink.href = `https://wa.me/?text=${encodeURIComponent(message)}`;
+  }
   setOutput('totalRevenue', formatBRL(result.monthlyRevenue));
   setBreakdown('proLabore', formatBRL(result.breakdown.proLabore));
   setBreakdown('fixedCosts', formatBRL(result.breakdown.fixedCosts));

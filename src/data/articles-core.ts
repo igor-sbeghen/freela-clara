@@ -153,7 +153,7 @@ export const coreArticles: ExtraArticle[] = [
     slug: 'como-calcular-preco-de-projeto',
     title: 'Como calcular o preço de um projeto de freelancer em 6 passos',
     description:
-      'Passo a passo para precificar projetos de freelancer: horas estimadas, taxa da hora, folga para escopo, escopo claro, opções de plano e negociação. Com exemplo prático.',
+      'Passo a passo para precificar projetos de freelancer: horas estimadas, taxa da hora, folga para escopo, escopo claro, planos e negociação. Com exemplo prático.',
     h1: 'Como calcular o preço de um projeto (sem trabalhar de graça no final)',
     kicker: 'Preço de projeto',
     lead:
@@ -295,7 +295,7 @@ export const coreArticles: ExtraArticle[] = [
     slug: 'como-organizar-financas-de-freelancer',
     title: 'Como organizar as finanças de freelancer: guia simples e prático',
     description:
-      'Separe contas, defina pró-labore, forme reserva e monte uma rotina mensal para organizar as finanças de freelancer mesmo com receita irregular. Guia prático em 6 passos.',
+      'Separe contas, defina pró-labore, forme reserva e monte uma rotina mensal para organizar as finanças de freelancer mesmo com receita irregular. Guia em 6 passos.',
     h1: 'Como organizar as finanças de freelancer sem planilha de 12 abas',
     kicker: 'Finanças',
     lead:

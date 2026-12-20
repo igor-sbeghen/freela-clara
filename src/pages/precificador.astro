@@ -8,9 +8,9 @@ import { PRICING_DEFAULTS } from '../lib/pricing';
 import { formatInputNumber, formatQuantity } from '../lib/money';
 import { breadcrumbSchema, faqSchema, webAppSchema } from '../lib/seo';
 
-const title = 'Calculadora de preço para freelancer: quanto cobrar por hora e por projeto';
+const title = 'Calculadora de preço para freelancer: hora e projeto';
 const description =
-  'Descubra quanto você precisa cobrar por hora e por projeto para cobrir custos, impostos e reserva e ainda receber o pró-labore que você quer. Calculadora gratuita, sem login.';
+  'Descubra quanto cobrar por hora e por projeto para cobrir custos, impostos e reserva e receber o pró-labore que você quer. Calculadora grátis, sem login.';
 
 const crumbs = [{ label: 'Início', href: '/' }, { label: 'Precificador' }];
 
@@ -246,8 +246,12 @@ const schema = [
               <button type="button" class="btn btn-lime" data-download-report>
                 <Icon name="download" /> Baixar relatório em PDF <span class="lock-inline"><Icon name="lock" /> Pro</span>
               </button>
+              <a class="share-link" data-share-whatsapp href="#" target="_blank" rel="noopener noreferrer">
+                <Icon name="arrow-up-right" /> Compartilhar meu resultado no WhatsApp
+              </a>
               <p class="result-note">
-                O relatório mostra premissas, composição do faturamento e orientações de uso. <a href="/pro">Conheça o Pro</a>.
+                O relatório mostra premissas, composição do faturamento e orientações de uso. <a href="/pro">Conheça o Pro</a> ·
+                <a href="/exemplos/relatorio-preco-pro.pdf" target="_blank" rel="noopener">Ver exemplo (PDF)</a>.
               </p>
             </div>
           </div>

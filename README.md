@@ -2,7 +2,7 @@
 
 **Site público:** https://freela-clara.deed.page/  
 **Produto:** calculadora de preço, gerador de orçamento, recibo e contrato de prestação de serviços em PDF para freelancers e MEIs brasileiros.  
-**Modelo:** grátis para calcular e gerar PDFs com marca; **Pro vitalício por US$ 6,90** (≈ R$ 37), pagamento único em **USDC na rede Base**, sem assinatura e sem login.
+**Modelo:** grátis para calcular e gerar PDFs com marca; **Pro vitalício por US$ 6,90** (≈ R$ 39 na cotação de referência), pagamento único em **USDC na rede Base**, sem assinatura e sem login.
 
 > O Freela Clara é uma ferramenta de apoio à precificação e à geração de documentos. Não substitui contador(a), advogado(a) ou consultoria tributária. Os documentos gerados são de responsabilidade de quem os utiliza.
 
@@ -17,7 +17,8 @@
 | Contrato de prestação de serviços em PDF (13 cláusulas + quadro-resumo) | Completo; incluído no Pro | `/contrato` — `src/lib/contract-clauses.ts`, `src/scripts/contrato.ts` |
 | Relatório de precificação em PDF | Completo; incluído no Pro | `/precificador` — `src/lib/pdf.ts` |
 | Checkout cripto nativo (USDC na Base): QR, cópia de endereço, verificação on-chain por RPC público, ativação automática, restauração por hash | Funcional, sem intermédio e sem KYC | `src/scripts/checkout.ts`, `src/lib/crypto.ts`, `src/lib/license.ts` |
-| Conteúdo orgânico | 6 guias + 6 páginas de profissão | `src/data/`, `/conteudo`, `/quanto-cobrar/[slug]` |
+| Conteúdo orgânico | 10 guias + 14 páginas de profissão (35 URLs no sitemap) | `src/data/`, `/conteudo`, `/quanto-cobrar/[slug]` |
+| Loop de aquisição no PDF grátis | Rodapé com `freela-clara.deed.page` clicável + botão de compartilhar resultado no WhatsApp | `src/lib/pdf.ts`, `/precificador` |
 | Termos, privacidade, reembolso e suporte | Publicados | `/termos`, `/privacidade`, `/reembolso`, `/suporte` |
 | Deploy gratuito com uso comercial permitido | Publicado no deed.page, listado na galeria Explore | `ops/deploy.mjs`, `ops/deploy-state.json` |
 | Painel operacional (receita on-chain + visitas + câmbio) | Script de linha de comando | `npm run ops:check` — `ops/weekly-check.ts` |
@@ -49,14 +50,14 @@ A carteira e a chave privada **não ficam no repositório**. Elas estão no cofr
 src/
   components/        Header, Footer, Icon, Logo, FAQ, CTA, modal de checkout
   config/payment.ts  preço, endereço público, RPCs, contrato USDC, links
-  data/              artigos (6), profissões (6)
+  data/              artigos (10) e profissões (14), com testes de integridade em tests/unit/content.test.ts
   layouts/           BaseLayout (SEO/OG/JSON-LD), LegalLayout
   lib/               pricing, money, documents, contract-clauses, pdf, crypto, license, seo, url, storage
   pages/             home, ferramentas, pro, conteúdo, profissões, legal, 404, robots
   scripts/           calculator, orcamento, recibo, contrato, checkout, global, profile-editor
   styles/            global.css, tools.css
 tests/
-  unit/              81 testes (Vitest)
+  unit/              93 testes (Vitest), incluindo integridade do conteúdo
   e2e/               core, mobile, a11y (Playwright)
 ops/
   deploy.mjs         publica dist/ no deed.page e atualiza a galeria
@@ -82,14 +83,14 @@ npm run preview    # serve dist/
 
 ```bash
 npm run check          # astro check (TypeScript + Astro)
-npm test               # 81 testes unitários (Vitest)
+npm test               # 93 testes unitários (Vitest)
 npm run test:e2e       # 23 testes Playwright (desktop, mobile e axe-core)
 npm run ops:check      # painel de receita/visitas/câmbio (lê o token no cofre)
 npx tsx ops/verify-live.ts        # verificação on-chain real (não movimenta fundos)
 node ops/verify-live-site.mjs     # auditoria do site público
 ```
 
-Cobertura dos testes E2E: home e navegação; calculadora com validação e composição; **compra do Pro com RPC mockado** (hash inválido → hash válido → ativação → download do relatório → persistência); orçamento com upload de logo e persistência de perfil; recibo com valor por extenso; contrato bloqueado no grátis e liberado no Pro; página Pro (preço, QR, cópia, restauração); 23 rotas com canonical/JSON-LD; artigos e profissões; 404; mobile 390×844 sem overflow; acessibilidade WCAG 2.2 A/AA com axe-core nas páginas principais.
+Cobertura dos testes E2E: home e navegação; calculadora com validação, composição e link de compartilhamento no WhatsApp; **compra do Pro com RPC mockado** (hash inválido → hash válido → ativação → download do relatório → persistência); orçamento com upload de logo e persistência de perfil; recibo com valor por extenso; contrato bloqueado no grátis e liberado no Pro; página Pro (preço, QR, cópia, restauração); 35 rotas com canonical/JSON-LD; artigos e profissões; 404; mobile 390×844 sem overflow; acessibilidade WCAG 2.2 A/AA com axe-core nas páginas principais.
 
 ## Publicar
 
@@ -100,7 +101,7 @@ npm run build
 npm run deploy
 ```
 
-O script empacota `dist/` em tar.gz (< 4 MB), envia para `https://deed.page/v1/sites/freela-clara`, salva o token no cofre fora do repositório e atualiza a listagem na galeria Explore. O site fica em https://freela-clara.deed.page/. O selo “Published with deed.page” no canto é do plano gratuito; remover (US$ 8,99 uma vez) ou assinar Hobby (US$ 5,99/mês) é opcional e só faz sentido depois de receita.
+O script empacota `dist/` em tar.gz (< 4 MB), envia para `https://deed.page/v1/sites/freela-clara`, salva o token no cofre fora do repositório e atualiza a listagem na galeria Explore. O site fica em https://freela-clara.deed.page/. O selo “Published with deed.page” no canto é do plano gratuito; remover (US$ 8,99 uma vez) ou assinar Hobby (US$ 5,99/mês) é opcional e só faz sentido depois de receita. As issues de suporte usam modelos prontos em `.github/ISSUE_TEMPLATE/` (suporte, acesso Pro e reembolso).
 
 **Por que não GitHub Pages?** A documentação do GitHub Pages proíbe uso como hospedagem de negócio online/e-commerce. O GitHub é usado apenas como vitrine de código e canal de suporte; a hospedagem comercial está no deed.page, cujos termos permitem uso comercial em todos os planos.
 

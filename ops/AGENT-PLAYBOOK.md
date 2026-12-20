@@ -35,7 +35,7 @@ npm install
 npm run dev                 # servidor local em http://localhost:4321
 npm run build               # gera dist/
 npm run check               # astro check (TypeScript + Astro)
-npm test                    # Vitest (81 testes)
+npm test                    # Vitest (93 testes, inclui integridade do conteúdo)
 npm run test:e2e            # Playwright: core + mobile + axe (23 testes; pressupõe build)
 npm run samples             # regenera PDFs de exemplo em ops/samples/
 node ops/make-assets.mjs    # regenera public/og.png e public/apple-touch-icon.png
@@ -85,6 +85,7 @@ node ops/screenshots.mjs    # capturas desktop/mobile para inspeção visual (op
 - **PDFs:** qualquer mudança em `pdf.ts` deve ser acompanhada de `npm run samples` e inspeção visual de `ops/samples/png/`. Não deixar blocos órfãos (ex.: aceite sozinho em página nova) nem texto cortado.
 - **Acessibilidade:** axe-core faz parte do `npm run test:e2e`; mantenha contraste AA (o token `--muted` foi escurecido para passar) e não use `aria-label` em `div` sem role.
 - **Revelação ao rolar:** `[data-reveal]` usa só transform, nunca opacity 0, para o conteúdo permanecer acessível e detectável.
-- **Preço:** alterar somente `PAYMENT_CONFIG.priceUsdc`, `priceUnits` (USDC tem 6 casas: 6,90 → `6900000`), `priceBrlReference` e os textos de preço em `index.astro`, `pro.astro` e `PaywallModal.astro` (o modal e a página Pro usam `PAYMENT_CONFIG`; a home tem textos estáticos “US$ 6,90” e “R$ 37” que precisam ser atualizados manualmente). Atualizar testes e snapshot de deploy.
-- **Novo conteúdo:** adicionar artigo em `src/data/articles-extra.ts` (ou criar módulo e importar em `articles.ts`), com `slug`, `title` (≤ 65 chars), `description` (140–160), `sections` com `id` únicos e `relatedSlugs` existentes. Adicionar links internos contextuais. Não usar `<h1>`/`<h2>` dentro de `html`.
+- **Preço:** alterar `PAYMENT_CONFIG.priceUsdc`, `priceUnits` (USDC tem 6 casas: 6,90 → `6900000`), `priceBrlReference` (referência em reais, hoje R$ 39) e os textos estáticos de preço em `index.astro` (“US$ 6,90” e “R$ 39” na tabela), `termos.astro` e `pro.astro`; o modal de checkout e o restante da página Pro usam `PAYMENT_CONFIG`. Atualizar `ops/PLAYBOOK.md`, `ops/FINANCE.md`, README e testes.
+- **Novo conteúdo:** adicionar artigo em `src/data/articles-extra2.ts` (ou criar módulo e importar em `articles.ts`) ou profissão em `src/data/professions-extra.ts` (a lista completa fica em `professions-all.ts`), com `slug`, `title` (≤ 65 chars), `description` (120–165 chars), `sections` com `id` únicos e `relatedSlugs` existentes. Adicionar links internos contextuais. Não usar `<h1>`/`<h2>` dentro de `html`. Rodar `npm test`: `tests/unit/content.test.ts` valida automaticamente títulos, descrições, seções, FAQs, slugs relacionados e exemplos de cálculo.
+- **Loop de aquisição:** o rodapé gratuito em `pdf.ts` (`FREE_PDF_FOOTER_URL`) é clicável e faz parte da estratégia; não remover. O botão `[data-share-whatsapp]` na calculadora só monta um link `wa.me` — não envia nada sozinho.
 - **Imagens:** exemplos em `public/exemplos/` (PDFs e PNGs gerados de dados fictícios). Atualizar via `npm run samples` + renderização; não usar imagens de terceiros sem licença.
