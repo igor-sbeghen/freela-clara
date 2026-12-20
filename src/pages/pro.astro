@@ -1,0 +1,261 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FaqList from '../components/FaqList.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { PAYMENT_CONFIG } from '../config/payment';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+
+const price = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(PAYMENT_CONFIG.priceUsdc);
+
+const title = 'Freela Clara Pro: contrato, PDFs sem marca e relatório por US$ 6,90';
+const description =
+  'Desbloqueie o contrato de prestação de serviços completo, orçamentos e recibos sem marca e o relatório de precificação em PDF. Pagamento único de US$ 6,90 em USDC na rede Base, sem assinatura.';
+
+const crumbs = [{ label: 'Início', href: '/' }, { label: 'Pro' }];
+
+const faqs = [
+  {
+    question: 'O que eu recebo ao comprar o Pro?',
+    answer:
+      'Você libera o contrato de prestação de serviços completo (com escopo, pagamento, propriedade intelectual, confidencialidade, LGPD, rescisão, responsabilidade e foro), baixa orçamentos e recibos sem a marca Freela Clara e gera o relatório de precificação em PDF com suas premissas e a composição do faturamento.',
+  },
+  {
+    question: 'O pagamento é uma assinatura? Vou ser cobrado de novo?',
+    answer:
+      'Não. O Pro é um pagamento único de US$ 6,90, sem assinatura, sem renovação automática e sem cobranças recorrentes. Você paga uma vez e usa neste navegador enquanto ele existir.',
+  },
+  {
+    question: 'Por que o pagamento é em USDC na rede Base?',
+    answer:
+      'Para manter o preço baixo e liberar o acesso de forma automática, sem intermediários e sem precisar guardar dados de cartão, recebemos em USDC na rede Base. Hoje esse é o único meio de pagamento do Pro. Se você não tem carteira ou ETH para a taxa de rede, o Pro não é indicado para você neste momento.',
+  },
+  {
+    question: 'O que é USDC e eu preciso ter ETH?',
+    answer:
+      'USDC é uma stablecoin lastreada em dólar, emitida pela Circle. Na rede Base, ela é identificada pelo contrato oficial 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913. Você precisa de um pouquinho de ETH na rede Base para pagar a taxa de rede da transferência. O Freela Clara não custodia, não converte e não intermedeia criptoativos.',
+  },
+  {
+    question: 'Como o acesso é liberado? Preciso criar conta?',
+    answer:
+      'Não há conta nem login. Depois de enviar os USDC, você cola o hash da transação na janela de pagamento. O site confere direto na blockchain, pela rede Base, se o valor chegou à carteira do Freela Clara e libera o Pro automaticamente neste navegador. Guarde o hash: em outro navegador ou aparelho, informe-o na opção de restaurar acesso.',
+  },
+  {
+    question: 'E se eu me arrepender da compra?',
+    answer:
+      'Você pode desistir em até 7 dias corridos, conforme o artigo 49 do Código de Defesa do Consumidor, e também tem proteção para defeitos do produto. Pedidos de reembolso são feitos pelo canal de suporte, sem necessidade de justificativa, e a devolução é feita em USDC na rede Base para a carteira pagadora, em até 5 dias úteis, conforme a Política de Reembolso. Não há reembolso automático por fraude ou envio em rede errada.',
+  },
+  {
+    question: 'O contrato gerado substitui um advogado?',
+    answer:
+      'Não. O contrato é um modelo editável e um ponto de partida, não um parecer jurídico. Revise com um advogado ou advogada e adapte escopo, foro, dados e cláusulas ao seu caso. O contrato vincula você e o seu cliente; o Freela Clara não é parte nem presta consultoria jurídica, contábil ou tributária.',
+  },
+];
+
+const schema = [
+  breadcrumbSchema(crumbs),
+  faqSchema(faqs),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: 'Freela Clara Pro',
+    description:
+      'Licença de uso vitalícia do Freela Clara Pro: contrato de prestação de serviços, PDFs sem marca e relatório de precificação.',
+    brand: { '@type': 'Brand', name: 'Freela Clara' },
+    offers: {
+      '@type': 'Offer',
+      price: PAYMENT_CONFIG.priceUsdc.toFixed(2),
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      url: 'https://freela-clara.deed.page/pro',
+      description: 'Pagamento único em USDC na rede Base.',
+    },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <section class="pro-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <div class="pro-hero-head">
+        <span class="eyebrow">Freela Clara Pro</span>
+        <h1>Pague uma vez. Use sempre.</h1>
+        <p>
+          O contrato completo, PDFs sem marca e o relatório de precificação em PDF, com pagamento único em USDC na
+          rede Base. Sem assinatura, sem login e sem mensalidade.
+        </p>
+      </div>
+
+      <div class="pro-note" data-pro-only hidden>
+        <strong>Você já é Pro neste navegador.</strong> Seu contrato, os PDFs sem marca e o relatório estão liberados.
+        <a href="/contrato">Baixar contrato</a> · <a href="/precificador">Gerar relatório de preço</a> ·
+        <a href="/orcamento">Fazer orçamento</a>.
+      </div>
+
+      <div class="pro-grid">
+        <div class="price-card">
+          <span class="price-kicker">Pagamento único</span>
+          <h2 class="price-name">Freela Clara Pro</h2>
+          <div class="price-line">
+            <strong>US$ {price}</strong>
+            <span>uma vez · sem assinatura</span>
+          </div>
+          <p class="price-brl">
+            ≈ R$ {PAYMENT_CONFIG.priceBrlReference} na referência em reais. O valor exato em reais depende do câmbio e
+            da cotação do USDC no momento da compra.
+          </p>
+
+          <ul class="check-list">
+            <li><Icon name="check" /> <span><strong>Contrato de prestação de serviços completo</strong>, com 13 cláusulas e quadro-resumo.</span></li>
+            <li><Icon name="check" /> <span><strong>Orçamentos e recibos sem a marca Freela Clara</strong> no rodapé.</span></li>
+            <li><Icon name="check" /> <span><strong>Relatório de precificação em PDF</strong>, com premissas, composição do faturamento e orientações.</span></li>
+            <li><Icon name="check" /> <span><strong>Acesso vitalício neste navegador</strong>, sem login e sem mensalidade.</span></li>
+            <li><Icon name="check" /> <span><strong>Quantos documentos você quiser</strong>, sem limite de downloads.</span></li>
+            <li><Icon name="check" /> <span><strong>Atualizações e novos modelos</strong> incluídos, sem pagar de novo.</span></li>
+          </ul>
+
+          <div data-free-only>
+            <button type="button" class="btn btn-lime btn-lg" data-open-checkout>
+              Quero desbloquear o Pro <Icon name="arrow-right" />
+            </button>
+          </div>
+          <div data-pro-only hidden>
+            <a class="btn btn-lime btn-lg btn-block" href="/contrato">Ir para o contrato <Icon name="arrow-right" /></a>
+          </div>
+          <p class="price-fine">
+            USDC na rede Base · pagamento único · garantia de 7 dias (<a href="/reembolso">política de reembolso</a>)
+          </p>
+        </div>
+
+        <div class="pay-explain">
+          <h2>Como funciona o pagamento</h2>
+          <p>
+            O Pro é vendido em <strong>USDC</strong>, uma stablecoin lastreada em dólar. O pagamento vai direto para a
+            carteira do Freela Clara, sem intermediários, e o acesso é liberado automaticamente após a confirmação na
+            blockchain.
+          </p>
+          <ol class="pay-how">
+            <li>
+              <span class="step-badge" aria-hidden="true">1</span>
+              <div>
+                <strong>Envie {price} USDC pela rede Base</strong>
+                <span>Copie o endereço e o valor exato na janela de pagamento. A rede cobra uma taxa mínima em ETH, paga por você.</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-badge" aria-hidden="true">2</span>
+              <div>
+                <strong>Copie o hash da transação</strong>
+                <span>Ele começa com 0x e tem 66 caracteres. Você encontra o hash na sua carteira ou no Basescan.</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-badge" aria-hidden="true">3</span>
+              <div>
+                <strong>Verifique e libere na hora</strong>
+                <span>O site confere o pagamento direto na blockchain. Se o valor e a rede estiverem certos, o Pro é ativado neste navegador.</span>
+              </div>
+            </li>
+          </ol>
+
+          <div class="pay-warning">
+            <strong>Antes de enviar:</strong> confira a rede Base e o contrato oficial do USDC
+            ({PAYMENT_CONFIG.usdcAddress}). Enviar por outra rede ou outro token pode resultar em perda do valor, sem
+            possibilidade de recuperação por nós. Nunca pedimos sua frase-semente.
+          </div>
+
+          <div class="pay-links">
+            <button type="button" data-open-checkout>Comprar agora</button>
+            <button type="button" data-restore-access>Já paguei antes? Restaurar acesso</button>
+            <a href={PAYMENT_CONFIG.walletUrl} target="_blank" rel="noopener noreferrer">Ver carteira no Basescan <Icon name="external-link" /></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pro-note" data-free-only>
+        <strong>Ainda em dúvida?</strong> Use o grátis pelo tempo que quiser: a calculadora é completa, e orçamentos e
+        recibos podem ser baixados com a marca Freela Clara. O Pro é para quem quer o contrato completo, documentos sem
+        marca e o relatório de preço. <a href="/precificador">Começar pela calculadora</a>.
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint section-sm">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Grátis × Pro</span>
+        <h2>O que muda no Pro</h2>
+        <p>Sem pegadinha: o núcleo é grátis de verdade. O Pro concentra o contrato e os documentos prontos para enviar ao cliente.</p>
+      </div>
+      <div style="max-width:860px;margin-inline:auto">
+        <table class="plan-table">
+          <thead>
+            <tr>
+              <th scope="col">Recurso</th>
+              <th scope="col">Grátis</th>
+              <th scope="col">Pro <span class="th-price">US$ {price} · uma vez</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Calculadora de preço (hora, diária e projeto)</td>
+              <td><span class="cell-yes"><Icon name="check" class="icon-yes" /> Completa</span></td>
+              <td><span class="cell-yes"><Icon name="check" class="icon-yes" /> Completa</span></td>
+            </tr>
+            <tr>
+              <td>Orçamento e recibo em PDF</td>
+              <td><span class="cell-yes"><Icon name="check" class="icon-yes" /> Com a marca Freela Clara</span></td>
+              <td><span class="cell-yes"><Icon name="check" class="icon-yes" /> Sem marca</span></td>
+            </tr>
+            <tr>
+              <td>Relatório de precificação em PDF</td>
+              <td><span class="cell-no"><Icon name="lock" /> Não incluído</span></td>
+              <td><span class="cell-yes"><Icon name="check" class="icon-yes" /> Incluído</span></td>
+            </tr>
+            <tr>
+              <td>Contrato de prestação de serviços</td>
+              <td><span class="cell-no"><Icon name="lock" /> Não incluído</span></td>
+              <td><span class="cell-yes"><Icon name="check" class="icon-yes" /> Completo, em PDF</span></td>
+            </tr>
+            <tr>
+              <td>Login, assinatura ou cobrança recorrente</td>
+              <td><span class="cell-no">Não precisa</span></td>
+              <td><span class="cell-no">Não precisa</span></td>
+            </tr>
+            <tr>
+              <td>Seus dados enviados para nossos servidores</td>
+              <td><span class="cell-no">Não</span></td>
+              <td><span class="cell-no">Não</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Perguntas frequentes</span>
+        <h2>Tudo o que você precisa saber antes de comprar</h2>
+      </div>
+      <FaqList items={faqs} openFirst idPrefix="pro-faq" />
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Comece grátis"
+    title="Teste primeiro. Se fizer sentido, desbloqueie o Pro."
+    text="A calculadora é gratuita e completa. Você só paga se quiser o contrato completo, PDFs sem marca e o relatório de preço."
+    primaryLabel="Calcular meu preço grátis"
+    primaryHref="/precificador"
+    secondaryLabel="Montar um orçamento"
+    secondaryHref="/orcamento"
+  />
+
+  <script>
+    import '../scripts/pro';
+  </script>
+</BaseLayout>

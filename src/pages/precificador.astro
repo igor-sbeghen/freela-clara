@@ -1,0 +1,292 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FaqList from '../components/FaqList.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { PRICING_DEFAULTS } from '../lib/pricing';
+import { formatInputNumber, formatQuantity } from '../lib/money';
+import { breadcrumbSchema, faqSchema, webAppSchema } from '../lib/seo';
+
+const title = 'Calculadora de preço para freelancer: quanto cobrar por hora e por projeto';
+const description =
+  'Descubra quanto você precisa cobrar por hora e por projeto para cobrir custos, impostos e reserva e ainda receber o pró-labore que você quer. Calculadora gratuita, sem login.';
+
+const crumbs = [{ label: 'Início', href: '/' }, { label: 'Precificador' }];
+
+const faqs = [
+  {
+    question: 'A calculadora de preço é gratuita?',
+    answer:
+      'Sim. Você pode usar a calculadora quantas vezes quiser, sem login e sem cadastro. O relatório de precificação em PDF, com suas premissas e a composição do faturamento, faz parte do Pro.',
+  },
+  {
+    question: 'O que é pró-labore?',
+    answer:
+      'É o valor que você retira do negócio pelo seu trabalho, antes de impostos pessoais. Na calculadora, ele é tratado como uma necessidade mensal que precisa ser coberta pelo faturamento, junto com os custos e as obrigações do negócio.',
+  },
+  {
+    question: 'Como a calculadora chega ao preço da minha hora?',
+    answer:
+      'Primeiro ela calcula quanto você precisa faturar por mês para cobrir pró-labore, custos fixos, obrigações fixas, impostos, custos variáveis e reserva. Depois divide esse faturamento pelas horas que você efetivamente consegue vender no mês.',
+  },
+  {
+    question: 'O cálculo vale para MEI e para Simples Nacional?',
+    answer:
+      'Sim, desde que você ajuste os campos ao seu regime. No MEI, por exemplo, o DAS costuma ser uma obrigação fixa mensal: coloque o valor em obrigações fixas e deixe os impostos percentuais em 0%. No Simples Nacional, informe o percentual efetivo do seu anexo e das atividades. O resultado é uma referência, não uma apuração tributária.',
+  },
+];
+
+const defaultProjectHours = formatQuantity(PRICING_DEFAULTS.projectHours);
+
+const schema = [
+  webAppSchema({
+    name: 'Precificador Freela Clara',
+    description,
+    path: '/precificador',
+  }),
+  breadcrumbSchema(crumbs),
+  faqSchema(faqs),
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <h1>Quanto você precisa cobrar por hora?</h1>
+      <p class="lead">
+        Some o que você quer receber, seus custos, impostos e reserva. Divida pelas horas que você realmente consegue
+        vender. Em segundos, você vê sua hora, sua diária e o preço sugerido de um projeto — sem planilha e sem login.
+      </p>
+      <div class="page-meta">
+        <span class="tag tag-free"><Icon name="check" /> Calculadora grátis</span>
+        <span class="tag"><Icon name="monitor" /> Dados só neste navegador</span>
+        <span class="tag">Sem cadastro</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-page">
+    <div class="container tool-layout">
+      <div class="calc-grid">
+        <form class="panel" id="calc-form" novalidate>
+          <div class="form-alert" data-calc-form-alert role="alert" hidden></div>
+
+          <div class="form-section">
+            <h2 class="form-section-title"><span class="form-step">1</span> Quanto você quer ganhar?</h2>
+            <p class="form-section-sub">Comece pelo que precisa entrar no seu bolso e pelo que o negócio consome todo mês.</p>
+            <div class="field-grid">
+              <div class="field">
+                <label for="calc-proLabore">Pró-labore desejado <span class="optional">por mês</span></label>
+                <div class="input-group">
+                  <span class="affix">R$</span>
+                  <input type="text" id="calc-proLabore" name="proLabore" inputmode="decimal" autocomplete="off" value={formatInputNumber(PRICING_DEFAULTS.proLabore, 2)} data-calc-field="proLabore" aria-describedby="hint-proLabore err-proLabore" />
+                </div>
+                <p class="field-hint" id="hint-proLabore">O que você quer receber pelo seu trabalho, antes de impostos pessoais.</p>
+                <p class="field-error" id="err-proLabore" data-calc-error-for="proLabore"></p>
+              </div>
+
+              <div class="field">
+                <label for="calc-fixedCosts">Custos fixos do negócio <span class="optional">por mês</span></label>
+                <div class="input-group">
+                  <span class="affix">R$</span>
+                  <input type="text" id="calc-fixedCosts" name="fixedCosts" inputmode="decimal" autocomplete="off" value={formatInputNumber(PRICING_DEFAULTS.fixedCosts, 2)} data-calc-field="fixedCosts" aria-describedby="hint-fixedCosts err-fixedCosts" />
+                </div>
+                <p class="field-hint" id="hint-fixedCosts">Ferramentas, internet, contador, softwares, equipamentos e cursos.</p>
+                <p class="field-error" id="err-fixedCosts" data-calc-error-for="fixedCosts"></p>
+              </div>
+
+              <div class="field span-2">
+                <label for="calc-fixedTaxes">Obrigações fixas mensais <span class="optional">ex.: DAS do MEI</span></label>
+                <div class="input-group">
+                  <span class="affix">R$</span>
+                  <input type="text" id="calc-fixedTaxes" name="fixedTaxes" inputmode="decimal" autocomplete="off" value={formatInputNumber(PRICING_DEFAULTS.fixedTaxes, 2)} data-calc-field="fixedTaxes" aria-describedby="hint-fixedTaxes err-fixedTaxes" />
+                </div>
+                <p class="field-hint" id="hint-fixedTaxes">Valor fixo que você paga todo mês, independentemente do quanto faturar. Se for MEI, coloque o DAS aqui e deixe os impostos percentuais em 0%.</p>
+                <p class="field-error" id="err-fixedTaxes" data-calc-error-for="fixedTaxes"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2 class="form-section-title"><span class="form-step">2</span> Quanto custa existir e crescer?</h2>
+            <p class="form-section-sub">Percentuais aplicados sobre o faturamento. Use valores realistas e ajuste conforme o seu regime.</p>
+            <div class="field-grid field-grid-3">
+              <div class="field">
+                <label for="calc-taxPercent">Impostos sobre o faturamento</label>
+                <div class="input-group">
+                  <input type="text" id="calc-taxPercent" name="taxPercent" inputmode="decimal" autocomplete="off" value={formatQuantity(PRICING_DEFAULTS.taxPercent)} data-calc-field="taxPercent" aria-describedby="hint-taxPercent err-taxPercent" />
+                  <span class="affix suffix">%</span>
+                </div>
+                <p class="field-hint" id="hint-taxPercent">Percentual que incide sobre cada recebimento. No MEI, use 0%.</p>
+                <p class="field-error" id="err-taxPercent" data-calc-error-for="taxPercent"></p>
+              </div>
+
+              <div class="field">
+                <label for="calc-variableCostPercent">Custos variáveis por projeto</label>
+                <div class="input-group">
+                  <input type="text" id="calc-variableCostPercent" name="variableCostPercent" inputmode="decimal" autocomplete="off" value={formatQuantity(PRICING_DEFAULTS.variableCostPercent)} data-calc-field="variableCostPercent" aria-describedby="hint-variableCostPercent err-variableCostPercent" />
+                  <span class="affix suffix">%</span>
+                </div>
+                <p class="field-hint" id="hint-variableCostPercent">Materiais, freelancers, taxas de cartão e plataformas.</p>
+                <p class="field-error" id="err-variableCostPercent" data-calc-error-for="variableCostPercent"></p>
+              </div>
+
+              <div class="field">
+                <label for="calc-reservePercent">Reserva de lucro/crescimento</label>
+                <div class="input-group">
+                  <input type="text" id="calc-reservePercent" name="reservePercent" inputmode="decimal" autocomplete="off" value={formatQuantity(PRICING_DEFAULTS.reservePercent)} data-calc-field="reservePercent" aria-describedby="hint-reservePercent err-reservePercent" />
+                  <span class="affix suffix">%</span>
+                </div>
+                <p class="field-hint" id="hint-reservePercent">Fica na empresa para imprevistos, investimento e crescimento.</p>
+                <p class="field-error" id="err-reservePercent" data-calc-error-for="reservePercent"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h2 class="form-section-title"><span class="form-step">3</span> Quanto tempo você tem para vender?</h2>
+            <p class="form-section-sub">A conta só funciona com horas faturáveis de verdade — não com as 40 ou 44 horas da semana.</p>
+            <div class="field-grid">
+              <div class="field">
+                <label for="calc-billableHoursPerWeek">Horas faturáveis por semana</label>
+                <div class="input-group">
+                  <input type="text" id="calc-billableHoursPerWeek" name="billableHoursPerWeek" inputmode="decimal" autocomplete="off" value={formatQuantity(PRICING_DEFAULTS.billableHoursPerWeek)} data-calc-field="billableHoursPerWeek" aria-describedby="hint-billableHoursPerWeek err-billableHoursPerWeek" />
+                  <span class="affix suffix">h/semana</span>
+                </div>
+                <p class="field-hint" id="hint-billableHoursPerWeek">Só o tempo que você efetivamente vende. Propostas, reuniões e admin ficam de fora.</p>
+                <p class="field-error" id="err-billableHoursPerWeek" data-calc-error-for="billableHoursPerWeek"></p>
+              </div>
+
+              <div class="field">
+                <label for="calc-workWeeksPerYear">Semanas trabalhadas por ano</label>
+                <div class="input-group">
+                  <input type="text" id="calc-workWeeksPerYear" name="workWeeksPerYear" inputmode="decimal" autocomplete="off" value={formatQuantity(PRICING_DEFAULTS.workWeeksPerYear)} data-calc-field="workWeeksPerYear" aria-describedby="hint-workWeeksPerYear err-workWeeksPerYear" />
+                  <span class="affix suffix">semanas</span>
+                </div>
+                <p class="field-hint" id="hint-workWeeksPerYear">Desconte férias, feriados e semanas sem projeto. 46 é um bom ponto de partida.</p>
+                <p class="field-error" id="err-workWeeksPerYear" data-calc-error-for="workWeeksPerYear"></p>
+              </div>
+
+              <div class="field">
+                <label for="calc-projectHours">Horas estimadas do projeto</label>
+                <div class="input-group">
+                  <input type="text" id="calc-projectHours" name="projectHours" inputmode="decimal" autocomplete="off" value={formatQuantity(PRICING_DEFAULTS.projectHours)} data-calc-field="projectHours" aria-describedby="hint-projectHours err-projectHours" />
+                  <span class="affix suffix">horas</span>
+                </div>
+                <p class="field-hint" id="hint-projectHours">Para o projeto que você quer precificar agora. Você pode mudar depois.</p>
+                <p class="field-error" id="err-projectHours" data-calc-error-for="projectHours"></p>
+              </div>
+
+              <div class="field">
+                <label for="calc-scopeBufferPercent">Folga para escopo e imprevistos</label>
+                <div class="input-group">
+                  <input type="text" id="calc-scopeBufferPercent" name="scopeBufferPercent" inputmode="decimal" autocomplete="off" value={formatQuantity(PRICING_DEFAULTS.scopeBufferPercent)} data-calc-field="scopeBufferPercent" aria-describedby="hint-scopeBufferPercent err-scopeBufferPercent" />
+                  <span class="affix suffix">%</span>
+                </div>
+                <p class="field-hint" id="hint-scopeBufferPercent">Embutida no preço sugerido do projeto. Protege você de retrabalho e pedidos extras.</p>
+                <p class="field-error" id="err-scopeBufferPercent" data-calc-error-for="scopeBufferPercent"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="link-button" data-restore-example><Icon name="refresh-cw" /> Restaurar valores de exemplo</button>
+          </div>
+          <p class="editor-disclaimer">
+            Simulação educativa: não é consultoria contábil, tributária ou jurídica. Impostos, taxas e margem variam;
+            confirme percentuais e obrigações com um profissional habilitado. Seus dados ficam apenas neste navegador.
+          </p>
+        </form>
+
+        <aside class="calc-results" aria-labelledby="result-title">
+          <div data-calc-content>
+            <span class="result-eyebrow" id="result-title">Seu preço de partida</span>
+            <p class="result-main-label">Sua hora de trabalho precisa ser</p>
+            <div class="result-main-value"><span data-result="hourlyRate">R$ —</span></div>
+            <p class="result-main-sub" data-result="mainSub">Preencha os campos para ver o resultado.</p>
+
+            <div class="result-mini-grid">
+              <div class="result-mini">
+                <span>Faturamento mensal necessário</span>
+                <strong data-result="monthlyRevenue">R$ —</strong>
+                <small>para cobrir tudo e pagar seu pró-labore</small>
+              </div>
+              <div class="result-mini">
+                <span data-result="projectTitle">Projeto de {defaultProjectHours} h</span>
+                <strong data-result="projectPrice">R$ —</strong>
+                <small data-result="projectSub">Preço mínimo e folga de escopo aparecem aqui.</small>
+              </div>
+            </div>
+
+            <div class="composition">
+              <div class="composition-head">
+                <span>Para onde vai o seu faturamento</span>
+                <span>Total: <strong data-result="totalRevenue">R$ —</strong></span>
+              </div>
+              <div class="composition-bar" aria-hidden="true">
+                <span class="comp-prolabore" data-seg="proLabore"></span>
+                <span class="comp-fixed" data-seg="fixed"></span>
+                <span class="comp-tax" data-seg="taxes"></span>
+                <span class="comp-variable" data-seg="variable"></span>
+                <span class="comp-reserve" data-seg="reserve"></span>
+              </div>
+              <ul class="breakdown">
+                <li><span class="bd-label"><i class="bd-dot comp-prolabore"></i> Pró-labore (sua renda)</span><strong data-breakdown="proLabore">R$ —</strong></li>
+                <li><span class="bd-label"><i class="bd-dot comp-fixed"></i> Custos fixos do negócio</span><strong data-breakdown="fixedCosts">R$ —</strong></li>
+                <li><span class="bd-label"><i class="bd-dot" style="background:#ffb38f"></i> Obrigações fixas (ex.: DAS)</span><strong data-breakdown="fixedTaxes">R$ —</strong></li>
+                <li><span class="bd-label"><i class="bd-dot comp-tax"></i> Impostos sobre o faturamento</span><strong data-breakdown="revenueTaxes">R$ —</strong></li>
+                <li><span class="bd-label"><i class="bd-dot comp-variable"></i> Custos variáveis por projeto</span><strong data-breakdown="variableCosts">R$ —</strong></li>
+                <li><span class="bd-label"><i class="bd-dot comp-reserve"></i> Reserva de lucro/crescimento</span><strong data-breakdown="reserve">R$ —</strong></li>
+              </ul>
+            </div>
+
+            <div class="result-actions">
+              <button type="button" class="btn btn-lime" data-download-report>
+                <Icon name="download" /> Baixar relatório em PDF <span class="lock-inline"><Icon name="lock" /> Pro</span>
+              </button>
+              <p class="result-note">
+                O relatório mostra premissas, composição do faturamento e orientações de uso. <a href="/pro">Conheça o Pro</a>.
+              </p>
+            </div>
+          </div>
+
+          <div class="result-error" data-calc-error hidden>
+            <strong>Faltou algum dado para fechar a conta.</strong>
+            <p>Corrija os campos destacados ao lado. Os valores continuam aqui — nada foi perdido.</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="calc-side-note">
+        <strong>Já sabe o preço?</strong> Transforme o número em uma proposta pronta para enviar:
+        <a href="/orcamento">gerar orçamento em PDF</a> · <a href="/conteudo/como-calcular-preco-de-projeto">entenda o cálculo com um exemplo</a> ·
+        <a href="/conteudo/quanto-cobrar-por-hora-freelancer">leia o guia completo sobre quanto cobrar por hora</a>.
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Perguntas frequentes</span>
+        <h2>Dúvidas sobre a calculadora</h2>
+      </div>
+      <FaqList items={faqs} openFirst idPrefix="calc-faq" />
+    </div>
+  </section>
+
+  <CtaBand
+    title="Do preço certo à proposta pronta."
+    text="Use o valor que você acabou de encontrar para montar um orçamento profissional em PDF, com escopo, condições de pagamento e chave Pix. Grátis para gerar; o Pro tira a marca e libera o contrato."
+    primaryLabel="Montar meu orçamento"
+    primaryHref="/orcamento"
+    secondaryLabel="Ver o contrato"
+    secondaryHref="/contrato"
+  />
+
+  <script>
+    import '../scripts/calculator';
+  </script>
+</BaseLayout>

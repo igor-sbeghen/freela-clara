@@ -1,0 +1,149 @@
+---
+import Icon from './Icon.astro';
+import { PAYMENT_CONFIG } from '../config/payment';
+
+const priceLabel = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(PAYMENT_CONFIG.priceUsdc);
+const priceCopy = PAYMENT_CONFIG.priceUsdc.toFixed(2);
+---
+
+<dialog class="checkout" id="checkout-dialog" aria-labelledby="checkout-title">
+  <div class="checkout-head">
+    <div>
+      <span class="eyebrow">Freela Clara Pro</span>
+      <h2 id="checkout-title">Desbloqueie o Pro.</h2>
+    </div>
+    <button type="button" class="icon-btn checkout-close" data-checkout-close aria-label="Fechar janela de pagamento">
+      <Icon name="x" />
+    </button>
+  </div>
+
+  <div class="checkout-body">
+    <div data-checkout-main>
+      <div class="checkout-price-row">
+        <span class="checkout-price">US$ {priceLabel}</span>
+        <span class="checkout-price-note">pagamento único · ≈ R$ {PAYMENT_CONFIG.priceBrlReference} · sem assinatura</span>
+      </div>
+      <p class="checkout-reason" data-checkout-reason>
+        Desbloqueie o contrato completo, os PDFs sem marca e o relatório de precificação.
+      </p>
+
+      <ul class="checkout-perks">
+        <li><Icon name="check" /> Contrato de prestação de serviços completo</li>
+        <li><Icon name="check" /> Orçamentos e recibos sem marca</li>
+        <li><Icon name="check" /> Relatório de precificação em PDF</li>
+        <li><Icon name="check" /> Acesso vitalício neste navegador</li>
+      </ul>
+
+      <div class="checkout-steps">
+        <div class="checkout-step">
+          <span class="step-badge" aria-hidden="true">1</span>
+          <div>
+            <h3>Envie {priceLabel} USDC pela rede Base</h3>
+            <p>
+              Use o endereço abaixo. A rede cobra uma taxa mínima em ETH, paga por você, e só reconhece USDC na
+              rede Base.
+            </p>
+
+            <div class="pay-grid">
+              <div class="pay-qr" data-pay-qr role="img" aria-label="QR Code com o endereço de recebimento na rede Base">
+                <span class="sr-only">QR Code do endereço {PAYMENT_CONFIG.merchantAddress}</span>
+              </div>
+              <div class="pay-fields">
+                <div class="pay-field">
+                  <div class="pay-field-label">
+                    <span>Valor exato</span>
+                    <button type="button" class="copy-btn" data-copy-value={priceCopy} data-copied-label="Copiado!">
+                      <Icon name="copy" /> Copiar
+                    </button>
+                  </div>
+                  <div class="pay-value"><code>{priceLabel} USDC</code></div>
+                </div>
+                <div class="pay-field">
+                  <div class="pay-field-label">
+                    <span>Endereço na rede Base</span>
+                    <button type="button" class="copy-btn" data-copy-value={PAYMENT_CONFIG.merchantAddress} data-copied-label="Copiado!">
+                      <Icon name="copy" /> Copiar
+                    </button>
+                  </div>
+                  <div class="pay-value"><code class="pay-address" data-pay-address>{PAYMENT_CONFIG.merchantAddress}</code></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pay-warning">
+              <strong>Atenção:</strong> envie somente USDC pela rede Base, usando o contrato oficial
+              <code>{PAYMENT_CONFIG.usdcAddress}</code>. Transferências por outra rede ou de outro token não são
+              reconhecidas e não podem ser recuperadas por nós.
+            </div>
+            <p class="pay-note">
+              Não tem USDC? Você pode comprar em uma corretora ou carteira que opere com a rede Base e enviar para o
+              endereço acima. <a href={PAYMENT_CONFIG.walletUrl} target="_blank" rel="noopener noreferrer">Ver carteira no Basescan <Icon name="external-link" /></a>.
+              Nunca pedimos sua frase-semente.
+            </p>
+          </div>
+        </div>
+
+        <div class="checkout-step">
+          <span class="step-badge" aria-hidden="true">2</span>
+          <div>
+            <h3>Copie o hash da transação e verifique</h3>
+            <p>
+              O hash começa com <code>0x</code> e tem 66 caracteres. A liberação é automática após a confirmação na
+              blockchain. Se você já pagou antes, informe o hash aqui para restaurar o acesso neste navegador.
+            </p>
+            <form class="verify-form" data-verify-form novalidate>
+              <div class="verify-row">
+                <div class="input-group">
+                  <input
+                    type="text"
+                    id="checkout-tx"
+                    name="txHash"
+                    placeholder="0x..."
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    aria-label="Hash da transação"
+                    data-checkout-tx
+                  />
+                </div>
+                <button type="submit" class="btn btn-primary" data-checkout-verify>Verificar pagamento</button>
+              </div>
+            </form>
+            <div class="checkout-status" data-checkout-status role="status" aria-live="polite" hidden></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkout-foot">
+        <span>Pagamento único. Sem assinatura e sem renovação.</span>
+        <span>Você pode desistir em até 7 dias — <a href="/reembolso" target="_blank" rel="noopener">política de reembolso</a>.</span>
+        <span>O pagamento registra carteira, valor e data em blockchain pública. Não inclua dados pessoais em campos livres.</span>
+      </div>
+    </div>
+
+    <div class="checkout-success" data-checkout-success hidden>
+      <span class="success-mark" aria-hidden="true"><Icon name="check-circle" /></span>
+      <h3>Pro liberado neste navegador.</h3>
+      <p>
+        Pagamento confirmado on-chain. O contrato, os PDFs sem marca e o relatório de precificação já estão
+        disponíveis.
+      </p>
+      <div class="checkout-receipt">
+        <div><span>Plano</span><strong>Freela Clara Pro · vitalício</strong></div>
+        <div><span>Valor recebido</span><strong data-receipt-amount>—</strong></div>
+        <div><span>Data</span><strong data-receipt-date>—</strong></div>
+        <div>
+          <span>Transação</span>
+          <strong><a href="#" target="_blank" rel="noopener noreferrer" data-receipt-tx>Ver no Basescan</a></strong>
+        </div>
+      </div>
+      <div class="checkout-success-actions">
+        <button type="button" class="btn btn-primary" data-checkout-continue>Continuar <Icon name="arrow-right" /></button>
+      </div>
+      <p class="pay-note">
+        Guarde o hash da transação. Em outro navegador ou aparelho, informe-o nesta mesma janela para restaurar o
+        acesso.
+      </p>
+    </div>
+  </div>
+</dialog>

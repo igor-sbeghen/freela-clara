@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  text: string;
+  primaryLabel: string;
+  primaryHref: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  note?: string;
+}
+
+const {
+  eyebrow = 'Comece pelo preço',
+  title,
+  text,
+  primaryLabel,
+  primaryHref,
+  secondaryLabel,
+  secondaryHref,
+  note = 'Grátis para calcular e gerar com marca. Sem login. Seus dados ficam no seu navegador.',
+} = Astro.props;
+---
+
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <div>
+        <span class="eyebrow">{eyebrow}</span>
+        <h2>{title}</h2>
+        <p>{text}</p>
+      </div>
+      <div class="cta-band-actions">
+        <a class="btn btn-lime btn-lg" href={primaryHref}>{primaryLabel} <Icon name="arrow-right" /></a>
+        {secondaryLabel && secondaryHref && (
+          <a class="btn btn-outline btn-lg" href={secondaryHref} style="color:#fff;border-color:rgba(255,255,255,.28)">{secondaryLabel}</a>
+        )}
+        <span class="cta-band-note"><Icon name="shield-check" /> {note}</span>
+      </div>
+    </div>
+  </div>
+</section>

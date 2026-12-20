@@ -1,0 +1,189 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+
+const toc = [
+  { id: 'resumo', label: 'Resumo e quem é o controlador' },
+  { id: 'localstorage', label: 'Seus dados no navegador' },
+  { id: 'pagamento', label: 'Pagamento e blockchain' },
+  { id: 'terceiros', label: 'Hospedagem, RPC e terceiros' },
+  { id: 'finalidades', label: 'Finalidades e bases legais' },
+  { id: 'direitos', label: 'Seus direitos como titular' },
+  { id: 'seguranca', label: 'Segurança e incidentes' },
+  { id: 'criancas', label: 'Crianças e adolescentes' },
+  { id: 'internacional', label: 'Transferência internacional' },
+  { id: 'mudancas', label: 'Mudanças nesta política' },
+  { id: 'contato', label: 'Como falar com a gente' },
+];
+---
+
+<LegalLayout
+  title="Política de privacidade do Freela Clara"
+  description="Política de privacidade do Freela Clara: dados salvos apenas no seu navegador, pagamento em USDC na rede Base, hospedagem, provedores de RPC, direitos previstos na LGPD e canais de contato."
+  canonicalPath="/privacidade"
+  h1="Política de privacidade"
+  lead="O Freela Clara foi desenhado para funcionar sem conta e sem guardar os seus documentos. Esta política explica, de forma direta, o que fica no seu navegador, o que passa por terceiros e quais são os seus direitos."
+  updatedAt="2026-12-20"
+  toc={toc}
+>
+  <p>
+    <strong>Resumo:</strong> seus dados de perfil, seus documentos e o controle do Pro ficam no armazenamento local do
+    seu navegador. Nós não mantemos cadastro, banco de dados de clientes nem recebemos o conteúdo dos seus documentos.
+    Quando você paga ou restaura o Pro, o hash da transação é consultado em provedores públicos de RPC da rede Base, e
+    os dados da transferência ficam públicos na blockchain. A hospedagem e outros provedores podem registrar dados
+    técnicos de acesso, como endereço IP, para funcionar e proteger o serviço.
+  </p>
+
+  <h2 id="resumo">1. Resumo e quem é o controlador</h2>
+  <p>
+    O controlador dos dados tratados diretamente pelo Freela Clara é <strong>Igor Sbeghen, pessoa física, no
+    Brasil</strong>. Para os fins desta política, “Freela Clara”, “nós” e “nosso” designam esse controlador. O site está
+    disponível em <a href="https://freela-clara.deed.page/">https://freela-clara.deed.page/</a>.
+  </p>
+  <p>
+    Esta política se aplica ao site, às ferramentas e ao conteúdo do Freela Clara e deve ser lida em conjunto com os
+    <a href="/termos">Termos de Uso</a> e a <a href="/reembolso">Política de Reembolso</a>. Ela não se aplica a sites de
+    terceiros para os quais haja links.
+  </p>
+
+  <h2 id="localstorage">2. Seus dados no navegador (armazenamento local)</h2>
+  <p>
+    As ferramentas do Freela Clara funcionam no seu dispositivo. Quando você preenche seu perfil, cliente, itens,
+    valores, textos ou dados para um contrato, essas informações são gravadas no <strong>armazenamento local
+    (localStorage)</strong> do seu navegador e lá permanecem até que você as apague. Nós não temos acesso a esses dados
+    e eles não são transmitidos aos nossos servidores.
+  </p>
+  <p>As chaves que o site utiliza no armazenamento local são:</p>
+  <ul>
+    <li><code>freela-clara:v1:profile</code> — seus dados de prestador (nome, marca, CPF/CNPJ, e-mail, telefone, endereço, cidade, chave Pix e logo), para preencher os documentos automaticamente;</li>
+    <li><code>freela-clara:v1:pro</code> — comprovante local do Pro (hash da transação, valor recebido, data da ativação), para não pedir o pagamento de novo neste navegador;</li>
+    <li><code>freela-clara:v1:last-number:*</code> — último número de orçamento, recibo ou contrato usado, para sugerir o próximo;</li>
+    <li>chaves temporárias de rascunho de interface, quando aplicável, para manter o preenchimento durante a navegação.</li>
+  </ul>
+  <p>
+    <strong>Não usamos cookies próprios</strong> de rastreamento, publicidade ou análise comportamental, nem pixels de
+    redes sociais. Você pode apagar os dados locais a qualquer momento nas configurações do seu navegador (limpar dados
+    de sites) ou usando uma janela anônima. Ao fazer isso, o perfil, o histórico local e o acesso ao Pro naquele
+    navegador serão apagados; para recuperar o Pro, informe novamente o hash da transação. Os dados dos documentos não
+    são enviados a nós, portanto não temos como recuperá-los se você limpar o navegador — baixe e guarde os PDFs.
+  </p>
+
+  <h2 id="pagamento">3. Pagamento e blockchain</h2>
+  <p>
+    O Pro é pago em USDC na rede Base, diretamente para uma carteira de titularidade do Freela Clara. Não pedimos dados
+    de cartão, não processamos pagamentos por instituição financeira e não custodiamos criptoativos. Para verificar o
+    pagamento, o site envia o hash da transação a provedores públicos de RPC da rede Base, que retornam dados públicos
+    do recibo da transação (status, eventuais transferências de USDC para a carteira informada, bloco e confirmações).
+  </p>
+  <p>
+    A transação fica registrada permanentemente em blockchain pública e pode incluir carteira remetente e destinatária,
+    valor, data, taxa de rede e outros metadados. Esses dados são públicos e não podem ser apagados por nós. Não inclua
+    dados pessoais em campos livres de transações ou em mensagens de suporte. Guardamos localmente no seu navegador
+    apenas o hash, o valor recebido e a data da ativação; não mantemos uma base própria de pagadores.
+  </p>
+
+  <h2 id="terceiros">4. Hospedagem, RPC e outros terceiros</h2>
+  <p>
+    O Freela Clara é um site estático. Não temos servidor de aplicação próprio, banco de dados próprio nem ferramenta
+    própria de analytics. Para funcionar, ele depende de terceiros que podem tratar dados técnicos:
+  </p>
+  <ul>
+    <li><strong>Hospedagem — deed.page (Avatar 8 LLC):</strong> serve os arquivos do site e pode registrar dados técnicos de acesso, como endereço IP, data e hora, URL solicitada, tipo de navegador e origem do acesso, para entregar e proteger o serviço. O deed.page oferece ao proprietário do site contagens sem cookies (visualizações por dia, caminhos mais acessados, domínios de referência e famílias de robôs de IA), sem armazenar IPs completos nem user agents completos, conforme a política do próprio provedor.</li>
+    <li><strong>Provedores públicos de RPC da rede Base:</strong> recebem o hash da transação e dados técnicos da sua conexão (como IP e user agent) quando você clica em “Verificar pagamento”. São usados para ler o recibo da transação na blockchain.</li>
+    <li><strong>Blockchain da Base e exploradores (Basescan):</strong> registram publicamente as transações. Ao clicar em links para o Basescan, você passa a se submeter à política do explorador.</li>
+    <li><strong>GitHub:</strong> hospeda o código-fonte e o canal de suporte por issues. Ao abrir uma issue ou acessar o repositório, você se submete aos termos e à política do GitHub. Issues são públicas.</li>
+    <li><strong>Provedores de fontes e bibliotecas:</strong> as fontes e bibliotecas usadas no site são servidas a partir do próprio site; não há chamadas a CDNs de terceiros para carregar fontes.</li>
+  </ul>
+  <p>
+    Não vendemos, alugamos nem compartilhamos dados pessoais com terceiros para publicidade. Podemos divulgar
+    informações se formos obrigados por lei, ordem judicial ou autoridade competente, ou para proteger direitos,
+    segurança e integridade do site e de terceiros, na medida permitida pela lei.
+  </p>
+
+  <h2 id="finalidades">5. Finalidades e bases legais</h2>
+  <p>Tratamos dados pessoais apenas para as finalidades abaixo, conforme o artigo 7º da LGPD:</p>
+  <ul>
+    <li><strong>Fornecer as ferramentas e o Pro:</strong> executar o contrato de uso e a licença do Pro, incluindo verificar o pagamento on-chain e ativar o acesso no navegador (base legal: execução de contrato, art. 7º, V).</li>
+    <li><strong>Atender solicitações de suporte, reembolso e direitos:</strong> responder pedidos, solucionar defeitos e cumprir obrigações legais, incluindo as consumeristas (base legal: execução de contrato e cumprimento de obrigação legal, arts. 7º, II e V).</li>
+    <li><strong>Segurança e prevenção a fraudes:</strong> manter o site disponível e protegido contra abusos, inclusive por meio de registros técnicos da hospedagem e dos provedores de RPC (base legal: legítimo interesse, art. 7º, IX, limitado ao necessário).</li>
+    <li><strong>Contagem de acessos:</strong> entender, de forma agregada e sem cookies, quais páginas são mais úteis, utilizando as contagens fornecidas pelo provedor de hospedagem (base legal: legítimo interesse, art. 7º, IX).</li>
+  </ul>
+  <p>
+    Não realizamos tomada de decisão automatizada que afete seus interesses além da verificação técnica e automática do
+    pagamento on-chain, que é necessária para liberar o Pro. Não enviamos comunicações de marketing por e-mail ou
+    mensagem.
+  </p>
+
+  <h2 id="direitos">6. Seus direitos como titular</h2>
+  <p>Nos termos do artigo 18 da LGPD, você pode exercer, quando aplicável, os direitos de:</p>
+  <ul>
+    <li>confirmação da existência de tratamento e acesso aos dados;</li>
+    <li>correção de dados incompletos, inexatos ou desatualizados;</li>
+    <li>anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade;</li>
+    <li>portabilidade a outro fornecedor, mediante requisição expressa e observados segredos comerciais e industriais;</li>
+    <li>eliminação dos dados tratados com consentimento ou que tenham sido tratados em desconformidade;</li>
+    <li>informação sobre compartilhamentos e sobre a possibilidade de não fornecer consentimento e suas consequências;</li>
+    <li>revogação do consentimento, quando o tratamento se basear nessa base legal.</li>
+  </ul>
+  <p>
+    Como os dados dos seus documentos e o comprovante local do Pro ficam apenas no seu navegador, você exerce
+    diretamente o acesso, a correção e a eliminação pelo próprio site ou limpando os dados do navegador. Se ainda assim
+    quiser fazer um pedido, use o <a href="/suporte">canal de suporte</a> descrevendo a solicitação sem incluir dados
+    pessoais sensíveis. Dados registrados em blockchain pública por força do próprio funcionamento da rede não podem ser
+    apagados por nós; podemos, quando cabível, indicar a limitação técnica e as medidas disponíveis. Responderemos aos
+    pedidos nos prazos legais aplicáveis.
+  </p>
+
+  <h2 id="seguranca">7. Segurança e incidentes</h2>
+  <p>
+    Adotamos medidas técnicas razoáveis para manter o site e nossos canais seguros, como o uso de conexão HTTPS,
+    ausência de banco de dados próprio com dados de documentos e revisão das dependências utilizadas. Nenhum sistema é
+    totalmente imune a falhas. Como os documentos ficam apenas no seu navegador, recomendamos manter o dispositivo
+    protegido, atualizar o navegador e guardar cópias dos PDFs importantes.
+  </p>
+  <p>
+    Se tomarmos conhecimento de incidente de segurança que possa acarretar risco ou dano relevante a titulares cujos
+    dados estejam sob nosso controle, comunicaremos aos titulares afetados e à Autoridade Nacional de Proteção de Dados
+    (ANPD), nos termos do artigo 48 da LGPD e da regulamentação aplicável. Incidentes em serviços de terceiros
+    (hospedagem, provedores de RPC, carteiras, blockchain) devem ser tratados com esses terceiros e comunicados a nós
+    para que possamos avaliar o impacto no Freela Clara.
+  </p>
+
+  <h2 id="criancas">8. Crianças e adolescentes</h2>
+  <p>
+    O Freela Clara não é direcionado a crianças e não coletamos intencionalmente dados de menores de 18 anos sem a
+    devida assistência ou representação legal. Se você é responsável legal por um adolescente que use o site, oriente-o
+    sobre os dados inseridos e sobre os limites das ferramentas. Se identificar uso indevido por menor sem assistência,
+    entre em contato pelo canal de suporte sem publicar dados pessoais do menor.
+  </p>
+
+  <h2 id="internacional">9. Transferência internacional</h2>
+  <p>
+    O Freela Clara é acessado no Brasil, mas a hospedagem (deed.page, operado por Avatar 8 LLC), o GitHub, os provedores
+    de RPC e a rede Base podem processar dados técnicos em servidores localizados no exterior. Ao usar o site, você está
+    ciente de que esses terceiros podem realizar transferência internacional de dados nos termos das políticas deles e
+    da LGPD (artigo 33). Não enviamos seus documentos ou dados de perfil a esses terceiros; o que pode circular
+    internacionalmente são dados técnicos de acesso e o hash público da transação, conforme descrito acima.
+  </p>
+
+  <h2 id="mudancas">10. Mudanças nesta política</h2>
+  <p>
+    Podemos atualizar esta política para refletir mudanças no produto, nos fornecedores, na legislação ou na forma como
+    tratamos dados. A versão vigente fica sempre nesta página, com a data de última atualização. Se a mudança for
+    relevante, faremos esforços razoáveis para destacá-la no site ou nos canais de suporte. O uso continuado após a
+    atualização indica ciência da nova versão.
+  </p>
+
+  <h2 id="contato">11. Como falar com a gente</h2>
+  <p>
+    Para dúvidas, pedidos relacionados aos seus direitos ou questões de privacidade, use o
+    <a href="/suporte">canal de suporte</a>. Atuamos como agente de tratamento de pequeno porte e indicamos esse canal
+    como via de comunicação com os titulares. Como as issues do GitHub são públicas, não publique dados pessoais,
+    documentos de clientes, senhas, chaves privadas ou frases-semente: descreva o pedido sem incluir o dado sensível e,
+    se necessário, combinaremos uma forma segura de envio.
+  </p>
+  <p>
+    Este documento foi redigido em português do Brasil e é regido pelas leis brasileiras, em especial a Lei nº
+    13.709/2018 (LGPD), o Marco Civil da Internet (Lei nº 12.965/2014) e o Código de Defesa do Consumidor (Lei nº
+    8.078/1990), quando aplicável.
+  </p>
+</LegalLayout>

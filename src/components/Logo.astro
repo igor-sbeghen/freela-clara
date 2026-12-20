@@ -1,0 +1,20 @@
+---
+export interface Props {
+  tone?: 'dark' | 'light';
+  markOnly?: boolean;
+  class?: string;
+}
+
+const { tone = 'dark', markOnly = false, class: className = '' } = Astro.props;
+const isLight = tone === 'light';
+---
+
+<span class:list={['brand', className]} aria-label="Freela Clara">
+  <svg class="brand-mark" viewBox="0 0 40 40" role="img" aria-hidden="true" focusable="false">
+    <rect x="1" y="1" width="38" height="38" rx="12" fill={isLight ? '#d9f56b' : '#10231c'} />
+    <path d="M12.5 27.5 27.5 12.5" stroke={isLight ? '#10231c' : '#d9f56b'} stroke-width="4.2" stroke-linecap="round" />
+    <circle cx="14" cy="14" r="3.3" fill={isLight ? '#10231c' : '#d9f56b'} />
+    <circle cx="26" cy="26" r="3.3" fill={isLight ? '#10231c' : '#ff7a4d'} />
+  </svg>
+  {!markOnly && <span class="brand-text">freela clara<span class="brand-dot">.</span></span>}
+</span>

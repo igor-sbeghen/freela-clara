@@ -1,0 +1,22 @@
+{
+  "slug": "freela-clara",
+  "url": "https://freela-clara.deed.page/",
+  "version": "v2",
+  "bytes": 3028474,
+  "files": 68,
+  "publishedAt": "2026-12-20T23:39:57.532Z",
+  "host": "deed.page (Avatar 8 LLC)",
+  "listing": {
+    "listed": true,
+    "category": "Apps & tools",
+    "title": "Freela Clara",
+    "description": "Calculadora de preço, orçamento, recibo e contrato em PDF para freelancers e MEIs. Sem login: seus dados ficam no navegador.",
+    "tags": [
+      "freelancer",
+      "mei",
+      "orcamento",
+      "contrato",
+      "pdf"
+    ]
+  }
+}

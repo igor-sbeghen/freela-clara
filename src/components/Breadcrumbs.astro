@@ -1,0 +1,22 @@
+---
+import type { Crumb } from '../lib/seo';
+
+export interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="Trilha de navegação">
+  {items.map((item, index) => (
+    <>
+      {index > 0 && <span class="sep" aria-hidden="true">/</span>}
+      {item.href && index < items.length - 1 ? (
+        <a href={item.href}>{item.label}</a>
+      ) : (
+        <span aria-current={index === items.length - 1 ? 'page' : undefined}>{item.label}</span>
+      )}
+    </>
+  ))}
+</nav>

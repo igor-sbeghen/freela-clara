@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqList from '../../components/FaqList.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { articles, getRelatedArticles, type Article } from '../../data/articles';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../../lib/seo';
+import { formatDateLongBR } from '../../lib/money';
+
+export function getStaticPaths() {
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+const related = getRelatedArticles(article, 3);
+const canonicalPath = `/conteudo/${article.slug}`;
+const crumbs = [{ label: 'Início', href: '/' }, { label: 'Guias', href: '/conteudo' }, { label: article.kicker }];
+const DEFAULT_TOOL = {
+  href: '/precificador',
+  label: 'Abrir a calculadora grátis',
+  title: 'Calcule o seu preço com os seus números',
+  text: 'A calculadora do Freela Clara é gratuita e completa: descubra sua hora, sua diária e o preço sugerido de um projeto sem planilha e sem login.',
+};
+const TOOL_BY_SLUG: Record<string, typeof DEFAULT_TOOL> = {
+  'como-fazer-recibo-mei': {
+    href: '/recibo',
+    label: 'Gerar recibo grátis',
+    title: 'Emita o recibo em PDF agora',
+    text: 'Preencha os dados, veja o valor por extenso e baixe o recibo com a sua marca. Grátis e sem login; o Pro remove a marca do rodapé.',
+  },
+  'modelo-de-orcamento-para-freelancers': {
+    href: '/orcamento',
+    label: 'Montar meu orçamento',
+    title: 'Transforme o modelo em orçamento pronto',
+    text: 'Use o gerador do Freela Clara para montar itens, totais, validade, condições de pagamento e chave Pix em um PDF com a sua cara.',
+  },
+  'modelo-de-contrato-de-prestacao-de-servicos': {
+    href: '/contrato',
+    label: 'Conhecer o gerador de contrato',
+    title: 'Gere o contrato com os dados do seu projeto',
+    text: 'O gerador do Freela Clara organiza escopo, pagamento, propriedade intelectual, LGPD, rescisão e foro em um contrato pronto para revisar e assinar.',
+  },
+};
+const tool = TOOL_BY_SLUG[article.slug] ?? DEFAULT_TOOL;
+const toolHref = tool.href;
+const toolLabel = tool.label;
+const toolTitle = tool.title;
+const toolText = tool.text;
+
+const schema = [
+  articleSchema({
+    title: article.title,
+    description: article.description,
+    path: canonicalPath,
+    publishedAt: article.publishedAt,
+    updatedAt: article.updatedAt,
+  }),
+  breadcrumbSchema(crumbs),
+  ...(article.faq?.length ? [faqSchema(article.faq)] : []),
+];
+---
+
+<BaseLayout
+  title={article.title}
+  description={article.description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  publishedTime={article.publishedAt}
+  modifiedTime={article.updatedAt}
+  schema={schema}
+>
+  <div class="container" style="padding-top:32px">
+    <Breadcrumbs items={crumbs} />
+  </div>
+
+  <div class="container">
+    <div class="article-layout">
+      <aside class="article-aside">
+        <nav class="toc" aria-label="Neste artigo">
+          <strong>Neste artigo</strong>
+          <ol>
+            {article.sections.map((section) => (
+              <li><a href={`#${section.id}`}>{section.heading}</a></li>
+            ))}
+            {article.faq?.length ? <li><a href="#faq">Perguntas frequentes</a></li> : null}
+          </ol>
+        </nav>
+        <div class="aside-card">
+          <strong>{toolTitle}</strong>
+          <p>{toolText}</p>
+          <a class="btn btn-lime btn-sm" href={toolHref}>{toolLabel} <Icon name="arrow-right" /></a>
+        </div>
+      </aside>
+
+      <article>
+        <header class="article-head">
+          <span class="eyebrow">{article.kicker}</span>
+          <h1>{article.h1}</h1>
+          <p class="article-lead">{article.lead}</p>
+          <div class="article-meta">
+            <span><Icon name="clock" /> {article.readingMinutes} min de leitura</span>
+            <span><Icon name="refresh-cw" /> Atualizado em {formatDateLongBR(article.updatedAt)}</span>
+            <span><Icon name="shield-check" /> Conteúdo educativo, sem promessa de renda</span>
+          </div>
+        </header>
+
+        <div class="prose">
+          {article.sections.map((section) => (
+            <>
+              <h2 id={section.id}>{section.heading}</h2>
+              <div set:html={section.html} />
+            </>
+          ))}
+        </div>
+
+        {article.faq?.length ? (
+          <section class="article-faq" aria-labelledby="faq">
+            <h2 id="faq">Perguntas frequentes</h2>
+            <FaqList items={article.faq} idPrefix={`${article.slug}-faq`} />
+          </section>
+        ) : null}
+
+        <div class="article-cta">
+          <div>
+            <h2>{toolTitle}</h2>
+            <p>{toolText}</p>
+          </div>
+          <a class="btn btn-lime" href={toolHref}>{toolLabel} <Icon name="arrow-right" /></a>
+        </div>
+
+        <p class="article-foot">
+          Este guia tem caráter educativo e usa exemplos ilustrativos. Não constitui consultoria contábil, tributária
+          ou jurídica nem garantia de resultado. Confirme tributos e obrigações com um contador ou contadora habilitado
+          e adapte contratos e documentos ao seu caso. Publicado em {formatDateLongBR(article.publishedAt)}.
+        </p>
+      </article>
+    </div>
+
+    {related.length > 0 && (
+      <section class="related" aria-labelledby="relacionados">
+        <div class="related-head">
+          <div>
+            <span class="eyebrow">Continue lendo</span>
+            <h2 id="relacionados">Outros guias para o seu negócio</h2>
+          </div>
+          <a class="text-link" href="/conteudo">Ver todos os guias <Icon name="arrow-right" /></a>
+        </div>
+        <div class="guide-grid">
+          {related.map((item) => (
+            <a class="guide-card" href={`/conteudo/${item.slug}`}>
+              <span class="guide-kicker">{item.kicker}</span>
+              <h3>{item.h1}</h3>
+              <p>{item.description}</p>
+              <span class="guide-meta"><span>{item.readingMinutes} min de leitura</span> <Icon name="arrow-right" /></span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+
+  <CtaBand
+    title="Saia do guia com o preço calculado."
+    text="Use a calculadora gratuita para transformar o que você aprendeu em um número concreto — e depois monte a proposta em PDF."
+    primaryLabel="Calcular meu preço grátis"
+    primaryHref="/precificador"
+    secondaryLabel="Montar um orçamento"
+    secondaryHref="/orcamento"
+  />
+</BaseLayout>

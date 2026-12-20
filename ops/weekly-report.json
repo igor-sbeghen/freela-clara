@@ -1,0 +1,256 @@
+{
+  "generatedAt": "2026-12-20T23:37:27.325Z",
+  "product": "Freela Clara Pro",
+  "priceUsdc": 6.9,
+  "merchant": "0x71d66f16243D85E1dE55D1e4ca0C011FEFE894b7",
+  "revenue": {
+    "merchant": "0x71d66f16243D85E1dE55D1e4ca0C011FEFE894b7",
+    "balanceUnits": "0",
+    "balanceUsdc": 0,
+    "totalReceivedUnits": "0",
+    "totalReceivedUsdc": 0,
+    "salesCount": 0,
+    "transfers": [],
+    "latestBlock": 73097341,
+    "startBlock": 73097339,
+    "balanceError": null,
+    "logsError": null,
+    "rpc": "https://mainnet.base.org"
+  },
+  "fxUsdBrl": 5.6782,
+  "estimatedBrlAtReferenceRate": 0,
+  "visits": {
+    "ok": true,
+    "slug": "freela-clara",
+    "from": "2026-12-14",
+    "to": "2026-12-20",
+    "timezone": "UTC",
+    "history_days": 7,
+    "totals": {
+      "visitors": 1,
+      "page_views": 1,
+      "filtered_bots": 20
+    },
+    "pages": [
+      {
+        "path": "/",
+        "page_views": 1
+      }
+    ],
+    "referrers": [],
+    "days": [
+      {
+        "date": "2026-12-14",
+        "visitors": 0,
+        "page_views": 0,
+        "filtered_bots": 0
+      },
+      {
+        "date": "2026-12-15",
+        "visitors": 0,
+        "page_views": 0,
+        "filtered_bots": 0
+      },
+      {
+        "date": "2026-12-16",
+        "visitors": 0,
+        "page_views": 0,
+        "filtered_bots": 0
+      },
+      {
+        "date": "2026-12-17",
+        "visitors": 0,
+        "page_views": 0,
+        "filtered_bots": 0
+      },
+      {
+        "date": "2026-12-18",
+        "visitors": 0,
+        "page_views": 0,
+        "filtered_bots": 0
+      },
+      {
+        "date": "2026-12-19",
+        "visitors": 0,
+        "page_views": 0,
+        "filtered_bots": 0
+      },
+      {
+        "date": "2026-12-20",
+        "visitors": 1,
+        "page_views": 1,
+        "filtered_bots": 20
+      }
+    ],
+    "upsell": {
+      "hobby_days": 30,
+      "pro_days": 90,
+      "pricing_url": "https://deed.page/pricing",
+      "upgrade_url": "https://deed.page/u/ssuy6wjm?direct=1",
+      "message": "This page shows 7 days. Hobby ($5.99/mo) includes 30 days, and Pro ($14.99/mo) includes 90 days."
+    }
+  },
+  "analytics": {
+    "ok": true,
+    "slug": "freela-clara",
+    "from": "2026-12-14",
+    "to": "2026-12-20",
+    "timezone": "UTC",
+    "max_days": 90,
+    "csv_export": false,
+    "accuracy": "Cookieless and unsampled. No raw IP and no full user agent are stored. A view is counted only when a function serves the HTML: a CDN cache hit is not counted. Counts sit in memory and flush about every 60 seconds or 2000 views: 1 Blob read and 1 Blob write per site per UTC day per flush, not per view. Views still in memory when an instance freezes are dropped. Two instances can flush the same day and the later write can drop the other's increment, so totals can under-count. Days are UTC. The password page is not a view.",
+    "totals": {
+      "views": 25,
+      "bots": 0
+    },
+    "days": [
+      {
+        "date": "2026-12-14",
+        "views": 0,
+        "paths": [],
+        "referrers": [],
+        "bots": []
+      },
+      {
+        "date": "2026-12-15",
+        "views": 0,
+        "paths": [],
+        "referrers": [],
+        "bots": []
+      },
+      {
+        "date": "2026-12-16",
+        "views": 0,
+        "paths": [],
+        "referrers": [],
+        "bots": []
+      },
+      {
+        "date": "2026-12-17",
+        "views": 0,
+        "paths": [],
+        "referrers": [],
+        "bots": []
+      },
+      {
+        "date": "2026-12-18",
+        "views": 0,
+        "paths": [],
+        "referrers": [],
+        "bots": []
+      },
+      {
+        "date": "2026-12-19",
+        "views": 0,
+        "paths": [],
+        "referrers": [],
+        "bots": []
+      },
+      {
+        "date": "2026-12-20",
+        "views": 25,
+        "paths": [
+          {
+            "path": "/",
+            "views": 3
+          },
+          {
+            "path": "/conteudo",
+            "views": 1
+          },
+          {
+            "path": "/conteudo/como-calcular-preco-de-projeto",
+            "views": 1
+          },
+          {
+            "path": "/conteudo/como-fazer-recibo-mei",
+            "views": 1
+          },
+          {
+            "path": "/conteudo/como-organizar-financas-de-freelancer",
+            "views": 1
+          },
+          {
+            "path": "/conteudo/modelo-de-contrato-de-prestacao-de-servicos",
+            "views": 1
+          },
+          {
+            "path": "/conteudo/modelo-de-orcamento-para-freelancers",
+            "views": 1
+          },
+          {
+            "path": "/conteudo/quanto-cobrar-por-hora-freelancer",
+            "views": 1
+          },
+          {
+            "path": "/contrato",
+            "views": 1
+          },
+          {
+            "path": "/orcamento",
+            "views": 1
+          },
+          {
+            "path": "/precificador",
+            "views": 1
+          },
+          {
+            "path": "/privacidade",
+            "views": 1
+          },
+          {
+            "path": "/pro",
+            "views": 1
+          },
+          {
+            "path": "/quanto-cobrar/desenvolvedor",
+            "views": 1
+          },
+          {
+            "path": "/quanto-cobrar/designer",
+            "views": 1
+          },
+          {
+            "path": "/quanto-cobrar/fotografo",
+            "views": 1
+          },
+          {
+            "path": "/quanto-cobrar/gestor-de-trafego",
+            "views": 1
+          },
+          {
+            "path": "/quanto-cobrar/redator",
+            "views": 1
+          },
+          {
+            "path": "/quanto-cobrar/social-media",
+            "views": 1
+          },
+          {
+            "path": "/recibo",
+            "views": 1
+          },
+          {
+            "path": "/reembolso",
+            "views": 1
+          },
+          {
+            "path": "/suporte",
+            "views": 1
+          },
+          {
+            "path": "/termos",
+            "views": 1
+          }
+        ],
+        "referrers": [],
+        "bots": []
+      }
+    ]
+  },
+  "notes": [
+    "Receita bruta em USDC recebida na carteira; não inclui conversão para BRL nem tributos.",
+    "O saldo pode ser maior que o total recebido se houver aporte; o total recebido considera apenas Transferências USDC recebidas desde revenueStartBlock.",
+    "A cotação USD/BRL é apenas referência do momento da consulta."
+  ]
+}

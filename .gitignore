@@ -1,0 +1,23 @@
+# Dependências e build
+node_modules/
+dist/
+.astro/
+.playwright/
+test-results/
+playwright-report/
+ops/screenshots/
+ops/samples/png/
+*.log
+
+# Segredos e carteira — NUNCA versionar
+.env
+.env.*
+*.key
+*.pem
+wallet/
+merchant-wallet.json
+freela-clara-vault/
+
+# Sistema
+.DS_Store
+Thumbs.db

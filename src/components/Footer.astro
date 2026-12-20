@@ -1,0 +1,75 @@
+---
+import Logo from './Logo.astro';
+import { PAYMENT_CONFIG } from '../config/payment';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Freela Clara — página inicial">
+          <Logo tone="light" />
+        </a>
+        <p>
+          Preço, proposta, recibo e contrato para freelancers e MEIs que vivem de projeto. Sem login, sem planilha
+          eterna e sem mensalidade.
+        </p>
+        <div class="footer-badges">
+          <span class="tag tag-dark">Feito no Brasil</span>
+          <span class="tag tag-dark">Sem cookies de rastreamento</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Ferramentas</h3>
+        <ul>
+          <li><a href="/precificador">Precificador de hora e projeto</a></li>
+          <li><a href="/orcamento">Gerador de orçamento</a></li>
+          <li><a href="/recibo">Gerador de recibo</a></li>
+          <li><a href="/contrato">Modelo de contrato</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Guias</h3>
+        <ul>
+          <li><a href="/conteudo">Todos os guias</a></li>
+          <li><a href="/conteudo/quanto-cobrar-por-hora-freelancer">Quanto cobrar por hora</a></li>
+          <li><a href="/conteudo/como-fazer-recibo-mei">Como fazer recibo sendo MEI</a></li>
+          <li><a href="/conteudo/modelo-de-contrato-de-prestacao-de-servicos">Contrato de prestação de serviços</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Freela Clara</h3>
+        <ul>
+          <li><a href="/pro">Pro: preço e pagamento</a></li>
+          <li><a href="/suporte">Suporte e contato</a></li>
+          <li><a href="/termos">Termos de uso</a></li>
+          <li><a href="/privacidade">Política de privacidade</a></li>
+          <li><a href="/reembolso">Política de reembolso</a></li>
+          <li><a href={PAYMENT_CONFIG.repoUrl} target="_blank" rel="noopener noreferrer">Código no GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <p>
+        Freela Clara é uma ferramenta de apoio à precificação e à geração de documentos. Não substitui contador(a),
+        advogado(a) ou consultoria tributária, e não garante aprovação de propostas ou resultado financeiro. Os
+        documentos gerados são de responsabilidade de quem os utiliza.
+      </p>
+      <p>
+        O Freela Clara Pro é vendido em USDC na rede Base, com pagamento único e sem assinatura. O valor em reais
+        exibido é apenas uma estimativa. Consulte a <a href="/pro">página do Pro</a> e a
+        <a href="/reembolso">política de reembolso</a>.
+      </p>
+      <div class="footer-bottom">
+        <span>© {year} Freela Clara · Operado por Igor Sbeghen (pessoa física), Brasil.</span>
+        <span>Contato pelo <a href="/suporte">canal de suporte</a>.</span>
+      </div>
+    </div>
+  </div>
+</footer>

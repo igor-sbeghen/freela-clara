@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { articles } from '../../data/articles';
+import { professions } from '../../data/professions';
+import { breadcrumbSchema, faqSchema } from '../../lib/seo';
+import FaqList from '../../components/FaqList.astro';
+
+const title = 'Guias de precificação, orçamento, recibo e contrato para freelancers';
+const description =
+  'Conteúdo prático para freelancers e MEIs: quanto cobrar por hora, como precificar projetos, fazer recibo, montar orçamento, usar contrato e organizar as finanças. Sem enrolação.';
+
+const crumbs = [{ label: 'Início', href: '/' }, { label: 'Guias' }];
+
+const featured = articles.find((article) => article.slug === 'quanto-cobrar-por-hora-freelancer') ?? articles[0];
+const rest = articles.filter((article) => article.slug !== featured.slug);
+
+const homeFaqs = [
+  {
+    question: 'Com que frequência os guias são atualizados?',
+    answer:
+      'Sempre que uma regra, ferramenta ou prática relevante muda, e pelo menos uma vez por ano na revisão geral. Cada guia mostra a data da última atualização no topo.',
+  },
+  {
+    question: 'Os exemplos de valores são pesquisas de mercado?',
+    answer:
+      'Não. Os números dos exemplos são ilustrativos e servem para mostrar o raciocínio do cálculo. Cada profissional precisa ajustar pró-labore, custos, impostos e horas faturáveis à própria realidade.',
+  },
+  {
+    question: 'O conteúdo substitui contador ou advogado?',
+    answer:
+      'Não. Os guias são educativos. Decisões tributárias devem ser confirmadas com um contador ou contadora, e contratos e questões jurídicas com um advogado ou advogada.',
+  },
+];
+
+const schema = [
+  breadcrumbSchema(crumbs),
+  faqSchema(homeFaqs),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    inLanguage: 'pt-BR',
+    url: 'https://freela-clara.deed.page/conteudo/',
+    hasPart: articles.map((article) => ({
+      '@type': 'Article',
+      headline: article.title,
+      url: `https://freela-clara.deed.page/conteudo/${article.slug}/`,
+    })),
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <h1>Guias para precificar, combinar e documentar o seu trabalho.</h1>
+      <p class="lead">
+        Conteúdo direto sobre preço, orçamento, recibo, contrato e finanças para freelancers e MEIs. Sem promessa de
+        dinheiro fácil, sem números inventados e sem enrolação.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:24px">
+    <div class="container">
+      <div class="guide-grid">
+        {featured && (
+          <a class="guide-card is-featured" href={`/conteudo/${featured.slug}`}>
+            <span class="guide-kicker">Guia essencial · {featured.kicker}</span>
+            <h3>{featured.h1}</h3>
+            <p>{featured.lead}</p>
+            <span class="guide-meta"><span>{featured.readingMinutes} min de leitura</span> <span>Ler guia <Icon name="arrow-right" /></span></span>
+          </a>
+        )}
+        {rest.map((article) => (
+          <a class="guide-card" href={`/conteudo/${article.slug}`}>
+            <span class="guide-kicker">{article.kicker}</span>
+            <h3>{article.h1}</h3>
+            <p>{article.description}</p>
+            <span class="guide-meta"><span>{article.readingMinutes} min de leitura</span> <Icon name="arrow-right" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="profissoes">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Por profissão</span>
+        <h2>Quanto cobrar? Comece pelo seu ofício.</h2>
+        <p>
+          Cada profissão tem custos, riscos e formas de cobrança diferentes. Estes guias partem de um exemplo concreto
+          e mostram o que ajustar no cálculo.
+        </p>
+      </div>
+      <div class="profession-grid">
+        {professions.map((profession) => (
+          <a class="profession-card" href={`/quanto-cobrar/${profession.slug}`}>
+            <span class="profession-icon"><Icon name={profession.icon} /></span>
+            <h3>{profession.label}</h3>
+            <p>{profession.lead}</p>
+            <span class="profession-more">Quanto cobrar <Icon name="arrow-right" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Perguntas frequentes</span>
+        <h2>Sobre os guias do Freela Clara</h2>
+      </div>
+      <FaqList items={homeFaqs} idPrefix="guias-faq" />
+    </div>
+  </section>
+
+  <CtaBand
+    title="Leu o guia? Agora faça a conta com os seus números."
+    text="A calculadora é gratuita e completa: você descobre sua hora, sua diária e o preço sugerido de um projeto em segundos, sem login."
+    primaryLabel="Calcular meu preço grátis"
+    primaryHref="/precificador"
+    secondaryLabel="Montar um orçamento"
+    secondaryHref="/orcamento"
+  />
+</BaseLayout>

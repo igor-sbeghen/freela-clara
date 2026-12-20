@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout title="Página não encontrada" description="A página que você procura não existe ou foi movida." noindex>
+  <section class="empty-state">
+    <div class="container">
+      <div class="empty-code">404</div>
+      <h1>Essa página saiu do escopo.</h1>
+      <p>
+        O endereço não existe ou foi movido. Você pode voltar para o início ou ir direto para a calculadora e descobrir
+        o preço da sua hora.
+      </p>
+      <div class="hero-actions" style="justify-content:center">
+        <a class="btn btn-primary btn-lg" href="/">Voltar para o início</a>
+        <a class="btn btn-outline btn-lg" href="/precificador">Calcular meu preço <Icon name="arrow-right" /></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

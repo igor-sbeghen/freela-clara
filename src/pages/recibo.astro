@@ -1,0 +1,291 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { PAYMENT_METHODS } from '../lib/documents';
+import { breadcrumbSchema, webAppSchema } from '../lib/seo';
+
+const title = 'Gerador de recibo de prestação de serviços para freelancer e MEI (PDF grátis)';
+const description =
+  'Faça um recibo profissional em PDF com valor em números e por extenso, dados do pagador, forma de pagamento, cidade e data. Grátis, sem login e com seus dados só no navegador.';
+
+const crumbs = [{ label: 'Início', href: '/' }, { label: 'Recibo' }];
+const schema = [
+  webAppSchema({ name: 'Gerador de Recibo Freela Clara', description, path: '/recibo' }),
+  breadcrumbSchema(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <h1>Recibo de prestação de serviços em PDF, sem dor de cabeça.</h1>
+      <p class="lead">
+        Registre o pagamento com valor em números e por extenso, quem pagou, a que se refere e a forma de pagamento.
+        Preencha, confira a prévia e baixe o PDF — sem login e sem enviar seus dados para lugar nenhum.
+      </p>
+      <div class="page-meta">
+        <span class="tag tag-free"><Icon name="check" /> Gerar e baixar grátis</span>
+        <span class="tag"><Icon name="monitor" /> Dados só neste navegador</span>
+        <span class="tag"><Icon name="lock" /> Pro: PDF sem marca</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-page">
+    <div class="container tool-layout">
+      <div class="doc-grid">
+        <form class="panel editor-panel" id="recibo-form" novalidate>
+          <div class="form-alert" data-form-alert role="alert" hidden></div>
+
+          <details class="profile-details" data-profile-details>
+            <summary>Seus dados <small>aparecem no documento · salvos só aqui</small></summary>
+            <div class="profile-body">
+              <div class="field-grid">
+                <div class="field" data-field="profile.businessName">
+                  <label for="rec-profile-business">Nome do negócio ou marca <span class="optional">opcional</span></label>
+                  <div class="input-group">
+                    <input type="text" id="rec-profile-business" data-profile-field="businessName" autocomplete="organization" placeholder="Ex.: Ana Martins Design" />
+                  </div>
+                  <p class="field-hint">Se preferir, deixe em branco e use seu nome ao lado.</p>
+                  <p class="field-error" data-error></p>
+                </div>
+                <div class="field">
+                  <label for="rec-profile-name">Seu nome completo</label>
+                  <div class="input-group">
+                    <input type="text" id="rec-profile-name" data-profile-field="name" autocomplete="name" placeholder="Ex.: Ana Martins" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="rec-profile-document">CPF ou CNPJ <span class="optional">opcional</span></label>
+                  <div class="input-group">
+                    <input type="text" id="rec-profile-document" data-profile-field="document" inputmode="numeric" placeholder="000.000.000-00" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="rec-profile-email">E-mail <span class="optional">opcional</span></label>
+                  <div class="input-group">
+                    <input type="email" id="rec-profile-email" data-profile-field="email" autocomplete="email" placeholder="voce@exemplo.com" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="rec-profile-phone">Telefone / WhatsApp <span class="optional">opcional</span></label>
+                  <div class="input-group">
+                    <input type="tel" id="rec-profile-phone" data-profile-field="phone" autocomplete="tel" placeholder="(11) 99999-0000" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="rec-profile-address">Endereço <span class="optional">opcional</span></label>
+                  <div class="input-group">
+                    <input type="text" id="rec-profile-address" data-profile-field="address" autocomplete="street-address" placeholder="Rua, número, cidade/UF" />
+                  </div>
+                </div>
+                <div class="field span-2">
+                  <label for="rec-profile-city">Cidade <span class="optional">usada para preencher o recibo</span></label>
+                  <div class="input-group">
+                    <input type="text" id="rec-profile-city" data-profile-field="city" autocomplete="address-level2" placeholder="Ex.: São Paulo" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="logo-row">
+                <div class="logo-preview">
+                  <img data-logo-preview-img alt="Prévia do seu logo" hidden />
+                  <span data-logo-preview-empty>Sem logo</span>
+                </div>
+                <div class="logo-actions">
+                  <label class="btn btn-outline btn-sm" for="rec-logo-input"><Icon name="upload" /> Enviar logo</label>
+                  <input type="file" id="rec-logo-input" data-logo-input accept="image/png,image/jpeg,image/webp" />
+                  <button type="button" class="btn btn-ghost btn-sm" data-logo-remove hidden>Remover</button>
+                </div>
+                <p class="logo-hint">PNG, JPG ou WebP até 1,5 MB. A imagem é redimensionada e fica só no seu navegador.</p>
+              </div>
+            </div>
+          </details>
+
+          <div class="editor-section">
+            <div class="form-section-title"><span class="form-step">1</span> Dados do recibo</div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="rec-number">Número</label>
+                <div class="input-group">
+                  <input type="text" id="rec-number" name="number" inputmode="numeric" placeholder="001" autocomplete="off" />
+                </div>
+              </div>
+              <div class="field" data-field="issueDate">
+                <label for="rec-issueDate">Data do pagamento</label>
+                <div class="input-group">
+                  <input type="date" id="rec-issueDate" name="issueDate" aria-describedby="err-rec-date" />
+                </div>
+                <p class="field-error" id="err-rec-date" data-error></p>
+              </div>
+              <div class="field" data-field="city">
+                <label for="rec-city">Cidade</label>
+                <div class="input-group">
+                  <input type="text" id="rec-city" name="city" autocomplete="address-level2" placeholder="Ex.: São Paulo" aria-describedby="err-rec-city" />
+                </div>
+                <p class="field-error" id="err-rec-city" data-error></p>
+              </div>
+              <div class="field" data-field="paymentMethod">
+                <label for="rec-paymentMethod">Forma de pagamento</label>
+                <div class="input-group">
+                  <select id="rec-paymentMethod" name="paymentMethod" aria-describedby="err-rec-method">
+                    {PAYMENT_METHODS.map((method) => <option value={method}>{method}</option>)}
+                  </select>
+                </div>
+                <p class="field-error" id="err-rec-method" data-error></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-section">
+            <div class="form-section-title"><span class="form-step">2</span> Quem pagou</div>
+            <div class="field-grid">
+              <div class="field" data-field="payerName">
+                <label for="rec-payerName">Nome ou empresa do pagador</label>
+                <div class="input-group">
+                  <input type="text" id="rec-payerName" name="payerName" autocomplete="off" placeholder="Ex.: Loja Exemplo Ltda." aria-describedby="err-rec-payer" />
+                </div>
+                <p class="field-error" id="err-rec-payer" data-error></p>
+              </div>
+              <div class="field">
+                <label for="rec-payerDocument">CPF ou CNPJ do pagador <span class="optional">opcional</span></label>
+                <div class="input-group">
+                  <input type="text" id="rec-payerDocument" name="payerDocument" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" />
+                </div>
+              </div>
+              <div class="field" data-field="payerEmail">
+                <label for="rec-payerEmail">E-mail do pagador <span class="optional">opcional</span></label>
+                <div class="input-group">
+                  <input type="email" id="rec-payerEmail" name="payerEmail" autocomplete="off" placeholder="contato@cliente.com" aria-describedby="err-rec-email" />
+                </div>
+                <p class="field-error" id="err-rec-email" data-error></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-section">
+            <div class="form-section-title"><span class="form-step">3</span> Valor e referência</div>
+            <div class="field-grid">
+              <div class="field" data-field="amount">
+                <label for="rec-amount">Valor recebido</label>
+                <div class="input-group">
+                  <span class="affix">R$</span>
+                  <input type="text" id="rec-amount" name="amount" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-describedby="err-rec-amount" />
+                </div>
+                <p class="field-hint">O valor por extenso é calculado automaticamente no recibo.</p>
+                <p class="field-error" id="err-rec-amount" data-error></p>
+              </div>
+              <div class="field" data-field="referent">
+                <label for="rec-referent">Referente a</label>
+                <textarea class="textarea" id="rec-referent" name="referent" rows="3" placeholder="Ex.: Serviços de design gráfico para campanha de verão" aria-describedby="err-rec-referent"></textarea>
+                <p class="field-error" id="err-rec-referent" data-error></p>
+              </div>
+              <div class="field span-2">
+                <label for="rec-notes">Observações <span class="optional">opcional</span></label>
+                <textarea class="textarea" id="rec-notes" name="notes" rows="2" placeholder="Ex.: Saldo restante, referência à proposta ou contrato."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <p class="editor-disclaimer">
+            Este recibo é um comprovante de pagamento e não substitui a NFS-e nem comprova recolhimento de tributos.
+            Emita a quitação somente depois de receber o valor; se o pagamento for parcial, indique o saldo nas
+            observações. Regras fiscais variam conforme o regime e o município. Seus dados ficam apenas neste navegador.
+          </p>
+        </form>
+
+        <aside class="preview-pane" aria-label="Prévia do recibo">
+          <div class="preview-toolbar">
+            <span class="preview-title"><Icon name="receipt" /> Prévia do recibo</span>
+            <span class="preview-live">Ao vivo</span>
+          </div>
+          <div class="preview-scroll" role="region" tabindex="0" aria-label="Prévia em papel do recibo">
+            <div class="paper" aria-hidden="true">
+              <div class="paper-top">
+                <div class="paper-provider">
+                  <div class="paper-logo"><img data-preview-logo alt="" hidden /></div>
+                  <strong data-preview="providerName">Seu nome ou marca</strong>
+                  <div class="paper-contact" data-preview="providerContact"></div>
+                </div>
+                <div class="paper-docmeta">
+                  <span class="paper-doclabel">Recibo</span>
+                  <strong>Nº <span data-preview="number">001</span></strong>
+                  <small data-preview="issueDate">Data: —</small>
+                </div>
+              </div>
+              <div class="paper-rule"></div>
+
+              <div class="paper-receipt-value">
+                <div>
+                  <div class="paper-label">Valor recebido</div>
+                  <strong data-preview="amount">R$ 0,00</strong>
+                </div>
+                <div class="paper-receipt-meta">
+                  <span>Forma de pagamento</span><b data-preview="paymentMethod">Pix</b>
+                  <span>Local</span><b data-preview="city">Cidade</b>
+                </div>
+              </div>
+              <p class="paper-words" data-preview="words">Valor em palavras: zero reais.</p>
+              <div class="paper-divider"></div>
+              <p class="paper-formal" data-preview="formal"></p>
+
+              <div class="paper-section" data-preview-section="notes" hidden>
+                <div class="paper-label">Observações</div>
+                <p data-preview="notes"></p>
+              </div>
+
+              <div class="paper-signature">
+                <div class="sig-line"></div>
+                <strong data-preview="signatureName">Seu nome ou marca</strong>
+                <span data-preview="signatureInfo"></span>
+                <span data-preview="signatureDate"></span>
+              </div>
+
+              <div class="paper-foot">
+                <span data-free-only>Feito com Freela Clara · versão gratuita</span>
+                <span data-pro-only hidden>Documento profissional · sem marca</span>
+                <span>Página 1</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-download>
+              <Icon name="download" /> Baixar recibo em PDF
+            </button>
+            <p class="preview-note">
+              <span data-free-only>Grátis: o PDF sai com um rodapé discreto do Freela Clara. <a href="/pro">No Pro, sai sem marca.</a></span>
+              <span data-pro-only hidden>Pro ativo: seu PDF sai sem a marca Freela Clara.</span>
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="mobile-action-bar">
+    <div class="mobile-bar-text">
+      <strong>Recibo em PDF</strong>
+      <span data-free-only>Grátis · com marca no rodapé</span>
+      <span data-pro-only hidden>Pro · sem marca</span>
+    </div>
+    <button type="button" class="btn btn-lime btn-sm" data-download><Icon name="download" /> Baixar PDF</button>
+  </div>
+
+  <CtaBand
+    eyebrow="Próximo passo"
+    title="Recebeu o pagamento? Agora organiza o resto."
+    text="Gere também o orçamento da próxima etapa ou o contrato de prestação de serviços do projeto. Os documentos ficam com a sua cara e os dados continuam só no seu navegador."
+    primaryLabel="Montar um orçamento"
+    primaryHref="/orcamento"
+    secondaryLabel="Ver o modelo de contrato"
+    secondaryHref="/contrato"
+  />
+
+  <script>
+    import '../scripts/recibo';
+  </script>
+</BaseLayout>

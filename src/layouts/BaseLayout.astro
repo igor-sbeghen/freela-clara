@@ -1,0 +1,135 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '../styles/global.css';
+import '../styles/tools.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PaywallModal from '../components/PaywallModal.astro';
+import { absoluteUrl, SITE_ORIGIN } from '../lib/url';
+import { PAYMENT_CONFIG } from '../config/payment';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  schema?: Record<string, unknown>[];
+  bodyClass?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogImage = '/og.png',
+  ogType = 'website',
+  noindex = false,
+  schema = [],
+  bodyClass = '',
+  publishedTime,
+  modifiedTime,
+} = Astro.props;
+
+// Mantém o título completo quando ele já é longo ou contém a marca; evita títulos com 80+ caracteres.
+const withSuffix = `${title} | Freela Clara`;
+const pageTitle = title.includes('Freela Clara') || withSuffix.length > 68 ? title : withSuffix;
+const canonical = absoluteUrl(canonicalPath ?? Astro.url.pathname);
+const ogImageUrl = absoluteUrl(ogImage);
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE_ORIGIN}/#organization`,
+  name: 'Freela Clara',
+  url: `${SITE_ORIGIN}/`,
+  logo: absoluteUrl('/favicon.svg'),
+  description:
+    'Ferramentas gratuitas de precificação, orçamento, recibo e contrato para freelancers e MEIs brasileiros, com privacidade por padrão.',
+  founder: { '@type': 'Person', name: 'Igor Sbeghen' },
+  sameAs: [PAYMENT_CONFIG.repoUrl],
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_ORIGIN}/#website`,
+  name: 'Freela Clara',
+  url: `${SITE_ORIGIN}/`,
+  inLanguage: 'pt-BR',
+  publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+};
+
+const allSchemas = [organizationSchema, websiteSchema, ...schema];
+---
+
+<!doctype html>
+<html lang="pt-BR" data-pro="false">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'} />
+    <meta name="theme-color" content="#10231c" />
+    <meta name="color-scheme" content="light" />
+    <meta name="author" content="Freela Clara" />
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Freela Clara" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Freela Clara — preço certo, proposta pronta, freela tranquilo." />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script is:inline>
+      (function () {
+        try {
+          var raw = localStorage.getItem('freela-clara:v1:pro');
+          var proof = raw && JSON.parse(raw);
+          if (proof && proof.plan === 'pro-lifetime' && /^0x[0-9a-fA-F]{64}$/.test(proof.txHash || '')) {
+            document.documentElement.dataset.pro = 'true';
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    {allSchemas.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <Header />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Footer />
+    <PaywallModal />
+    <div class="toast" id="fc-toast" role="status" aria-live="polite"></div>
+    <script>
+      import '../scripts/global';
+    </script>
+  </body>
+</html>

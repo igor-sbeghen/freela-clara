@@ -1,0 +1,90 @@
+# Freela Clara — Manual do agente/operador
+
+Este arquivo é para qualquer agente de IA ou pessoa que for operar, manter ou evoluir o Freela Clara. Leia antes de mexer em qualquer coisa.
+
+## 1. Regras de ouro
+
+1. **Nunca** leia em voz alta, imprima, copie para o repositório, para o `dist/` ou para issues o conteúdo de `C:\dev\freela-clara-vault\` (chave privada da carteira, token do deed.page, link de claim). Para usar o token em scripts, leia do arquivo em memória e nunca o inclua em logs.
+2. **Nunca** peça ou aceite frase-semente, chave privada ou senha de comprador. O suporte oficial é público (GitHub Issues) e não deve conter dados pessoais.
+3. **Não gaste dinheiro** nem faça upgrade de plano, domínio, anúncio ou remoção de selo sem autorização expressa do titular. Os R$ 50 são reserva; o gasto atual é R$ 0.
+4. **Não crie contas** em redes sociais, exchanges, diretórios pagos ou serviços que exijam aceite de termos em nome do titular. Não faça spam, DMs em massa, postagens repetidas, compra de backlinks ou páginas quase idênticas em massa.
+5. **Não invente** depoimentos, clientes, estatísticas, salários médios, garantias de renda ou de validade jurídica. Exemplos de cálculo devem ser rotulados como ilustrativos. Conteúdo jurídico/tributário é educativo e recomenda profissional habilitado.
+6. **Não altere** o endereço da carteira em `src/config/payment.ts` sem confirmação do titular e sem plano de comunicação aos compradores. O mesmo vale para o preço.
+7. **Não publique** nada que quebre os testes ou que inclua segredos. Rode `npm run build`, `npm run check`, `npm test` e `npm run test:e2e` antes de qualquer deploy.
+8. O deed.page **proíbe** gambling, phishing, malware, golpes, spam de referência/airdrop, redirects para túneis temporários e conteúdo ilegal. Nosso produto está dentro das regras; mantenha assim.
+
+## 2. Mapa de arquivos que importam
+
+- `src/config/payment.ts` — preço, endereço público, contrato USDC, RPCs, links. **Fonte da verdade** do checkout.
+- `src/lib/pricing.ts` — fórmula de precificação e validação; testes em `tests/unit/pricing.test.ts`.
+- `src/lib/money.ts` — parsing pt-BR, formatação BRL, datas, valor por extenso; testes em `tests/unit/money.test.ts`.
+- `src/lib/documents.ts` — modelos de orçamento, recibo e contrato; validações.
+- `src/lib/contract-clauses.ts` — texto das 13 cláusulas do contrato (sensível juridicamente: mudanças pedem revisão cuidadosa).
+- `src/lib/pdf.ts` — geração dos PDFs (jsPDF). PDFs de exemplo em `ops/sample-pdfs.ts`.
+- `src/lib/crypto.ts` — verificação on-chain USDC (RPC em cascata, confirmações, insuficiência etc.); testes em `tests/unit/crypto.test.ts`.
+- `src/lib/license.ts` + `src/scripts/checkout.ts` — ativação local do Pro e modal de pagamento.
+- `src/scripts/{calculator,orcamento,recibo,contrato}.ts` — interações das ferramentas.
+- `src/data/{articles-core,articles-extra,professions}.ts` — conteúdo SEO. HTML autoral; nunca injetar HTML de usuário sem escape.
+- `src/pages/` — rotas estáticas; `src/layouts/BaseLayout.astro` — SEO/OG/JSON-LD, script inline de estado Pro, inclusão do modal.
+- `ops/` — scripts operacionais e documentação.
+
+## 3. Comandos úteis
+
+```bash
+npm install
+npm run dev                 # servidor local em http://localhost:4321
+npm run build               # gera dist/
+npm run check               # astro check (TypeScript + Astro)
+npm test                    # Vitest (81 testes)
+npm run test:e2e            # Playwright: core + mobile + axe (23 testes; pressupõe build)
+npm run samples             # regenera PDFs de exemplo em ops/samples/
+node ops/make-assets.mjs    # regenera public/og.png e public/apple-touch-icon.png
+npm run ops:check           # painel: receita on-chain, visitas, câmbio; grava ops/weekly-report.json
+npx tsx ops/verify-live.ts  # prova que o verificador aprova transações reais da Base e recusa subpagamento
+node ops/verify-live-site.mjs  # auditoria do site público (sitemap, links, imagens, checkout)
+npm run deploy              # publica dist/ no deed.page e atualiza a galeria Explore
+node ops/indexnow.mjs       # submete o sitemap ao IndexNow (após deploy com URLs novas)
+node ops/screenshots.mjs    # capturas desktop/mobile para inspeção visual (ops/screenshots/, fora do git)
+```
+
+## 4. Fluxo de publicação
+
+1. Edite apenas o necessário; rode os testes.
+2. `npm run build`.
+3. `npm run deploy` — o script lê o token do cofre (`C:\dev\freela-clara-vault\deed-token.txt`), empacota `dist/` em tar.gz (< 4 MB) e envia ao deed.page. Em caso de primeira publicação sem token, o script salva o token retornado no cofre; **nunca** imprima o token.
+4. `node ops/indexnow.mjs` se houver URLs novas ou conteúdo alterado.
+5. `node ops/verify-live-site.mjs` — precisa terminar com “SITE PÚBLICO VERIFICADO”.
+6. `npm run ops:check` — atualiza o painel de receita/visitas.
+7. Commit e push no GitHub (`git add`, `git commit`, `git push`). Se o build mudou e o deploy foi feito, o código no repositório precisa refletir o que está no ar.
+
+**Observação:** o deed.page mantém 5 versões no plano Free. Se um deploy quebrar algo, é possível restaurar uma versão anterior pela API (`POST /v1/sites/freela-clara/versions/{n}/restore` com o token do cofre) ou publicar novamente o commit anterior. O script de deploy não implementa rollback automático.
+
+## 5. Rotina semanal (pode ser executada por agente, sem ação humana)
+
+1. `npm run ops:check` e ler `ops/weekly-report.json`: receita recebida, saldo, vendas, visitas, analytics, câmbio.
+2. Verificar issues novas em https://github.com/igor-sbeghen/freela-clara/issues (não responder com dados pessoais; nunca pedir seed).
+3. Conferir `https://freela-clara.deed.page/` (status 200) e `https://deed.page/explore` (listagem).
+4. Se houver vendas: registrar origem (se o comprador contar), atualizar `ops/PLAYBOOK.md` (seção Status) e considerar conversão quando o valor justificar.
+5. Se houver visitas mas nenhuma venda: revisar páginas mais vistas, clareza do checkout e objeções; testar uma melhoria por vez.
+6. Se houver poucas visitas: publicar 1–2 conteúdos novos e úteis por semana (não páginas rasas), atualizar links internos, rodar IndexNow e medir.
+7. Atualizar a documentação e fazer commit.
+
+**O que um agente não deve fazer sozinho:** converter USDC, movimentar fundos da carteira (exceto devolução de reembolso aprovada pelo titular), comprar planos/domínios, alterar preço/carteira, publicar posts em redes sociais, revisar juridicamente contratos ou prestar consultoria tributária.
+
+## 6. Suporte e reembolso
+
+- Use os modelos em `ops/PLAYBOOK.md` (seção 6).
+- Reembolso dentro de 7 dias: confirmar o recebimento on-chain, devolver o valor integral em USDC na rede Base para a carteira pagadora em até 5 dias úteis e publicar o hash da devolução na issue. A taxa de rede do reembolso é paga pelo Freela Clara (sai do saldo da carteira).
+- Nunca peça dados pessoais em issue pública. O hash da transação é público e suficiente.
+- Se o pedido envolver dados pessoais/LGPD, oriente a não publicar o dado e combine um canal seguro com o titular.
+
+## 7. Manutenção técnica
+
+- **Dependências:** `npm audit` pode acusar vulnerabilidades moderadas em dependências transitivas de build (ex.: svgo/css-select via Astro). Avaliar atualização sem quebrar o build; não rodar `npm audit fix --force` sem testar.
+- **Pagamento:** se um RPC público começar a falhar, reordene/remova em `src/config/payment.ts` e teste CORS com `OPTIONS` do domínio de produção. Os quatro atuais responderam CORS; o verificador precisa de pelo menos 2 RPCs saudáveis para confirmação.
+- **PDFs:** qualquer mudança em `pdf.ts` deve ser acompanhada de `npm run samples` e inspeção visual de `ops/samples/png/`. Não deixar blocos órfãos (ex.: aceite sozinho em página nova) nem texto cortado.
+- **Acessibilidade:** axe-core faz parte do `npm run test:e2e`; mantenha contraste AA (o token `--muted` foi escurecido para passar) e não use `aria-label` em `div` sem role.
+- **Revelação ao rolar:** `[data-reveal]` usa só transform, nunca opacity 0, para o conteúdo permanecer acessível e detectável.
+- **Preço:** alterar somente `PAYMENT_CONFIG.priceUsdc`, `priceUnits` (USDC tem 6 casas: 6,90 → `6900000`), `priceBrlReference` e os textos de preço em `index.astro`, `pro.astro` e `PaywallModal.astro` (o modal e a página Pro usam `PAYMENT_CONFIG`; a home tem textos estáticos “US$ 6,90” e “R$ 37” que precisam ser atualizados manualmente). Atualizar testes e snapshot de deploy.
+- **Novo conteúdo:** adicionar artigo em `src/data/articles-extra.ts` (ou criar módulo e importar em `articles.ts`), com `slug`, `title` (≤ 65 chars), `description` (140–160), `sections` com `id` únicos e `relatedSlugs` existentes. Adicionar links internos contextuais. Não usar `<h1>`/`<h2>` dentro de `html`.
+- **Imagens:** exemplos em `public/exemplos/` (PDFs e PNGs gerados de dados fictícios). Atualizar via `npm run samples` + renderização; não usar imagens de terceiros sem licença.

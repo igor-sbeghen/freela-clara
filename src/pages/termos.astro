@@ -1,0 +1,253 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+
+const toc = [
+  { id: 'quem-somos', label: 'Quem somos e o que é o Freela Clara' },
+  { id: 'aceite', label: 'Aceitação e elegibilidade' },
+  { id: 'produto', label: 'O que o Freela Clara oferece' },
+  { id: 'pro', label: 'Freela Clara Pro: licença e acesso' },
+  { id: 'pagamento', label: 'Pagamento em USDC na rede Base' },
+  { id: 'uso', label: 'Uso permitido e suas responsabilidades' },
+  { id: 'documentos', label: 'Documentos gerados e limites' },
+  { id: 'pi', label: 'Propriedade intelectual' },
+  { id: 'privacidade', label: 'Privacidade e dados' },
+  { id: 'reembolso', label: 'Reembolso e suporte' },
+  { id: 'disponibilidade', label: 'Disponibilidade, mudanças e descontinuidade' },
+  { id: 'responsabilidade', label: 'Limitação de responsabilidade' },
+  { id: 'geral', label: 'Legislação, foro e contato' },
+];
+---
+
+<LegalLayout
+  title="Termos de uso do Freela Clara"
+  description="Termos de uso do Freela Clara: o que é o produto, como funciona o Pro, pagamento em USDC na rede Base, licença de uso, responsabilidades, propriedade intelectual e reembolso."
+  canonicalPath="/termos"
+  h1="Termos de uso"
+  lead="Estes termos explicam o que o Freela Clara é (e o que não é), como funciona o Pro, quais são as regras de uso e quais direitos você tem. Leia com calma antes de usar o site ou comprar o Pro."
+  updatedAt="2026-12-20"
+  toc={toc}
+>
+  <p>
+    <strong>Resumo em uma frase:</strong> o Freela Clara é uma ferramenta gratuita para calcular preços e gerar
+    orçamentos, recibos, contratos e relatórios em PDF no seu navegador; o Pro é uma licença de uso paga uma única vez
+    em USDC na rede Base. Você é responsável pelos dados que insere e pelos documentos que utiliza.
+  </p>
+
+  <h2 id="quem-somos">1. Quem somos e o que é o Freela Clara</h2>
+  <p>
+    O Freela Clara é um site e um conjunto de ferramentas digitais operado por <strong>Igor Sbeghen, pessoa física, no
+    Brasil</strong> (“Freela Clara”, “nós”). O site fica disponível em <a href="https://freela-clara.deed.page/">https://freela-clara.deed.page/</a>.
+  </p>
+  <p>
+    O Freela Clara não é uma sociedade, banco, instituição de pagamento, corretora, exchange, contabilidade ou
+    escritório de advocacia. Não custodiamos criptoativos, não intermediamos pagamentos e não prestamos consultoria
+    jurídica, contábil ou tributária. O canal de atendimento é o <a href="/suporte">canal de suporte</a>, por onde
+    também podem ser feitos pedidos de reembolso. Não oferecemos atendimento telefônico ou presencial.
+  </p>
+
+  <h2 id="aceite">2. Aceitação e elegibilidade</h2>
+  <p>
+    Ao acessar ou usar o Freela Clara, você declara que leu e concorda com estes Termos de Uso, com a
+    <a href="/privacidade">Política de Privacidade</a> e com a <a href="/reembolso">Política de Reembolso</a>. Se não
+    concordar, não use o site nem compre o Pro.
+  </p>
+  <p>
+    O site é destinado a pessoas maiores de 18 anos, ou a menores de 16 anos emancipados, ou a adolescentes entre 16 e
+    18 anos devidamente assistidos por seu responsável legal. Ao usar o Freela Clara, você declara ter capacidade para
+    contratar e assume as obrigações destes termos. Se você usa o site em nome de uma empresa ou de outra pessoa, declara
+    ter poderes para tanto.
+  </p>
+
+  <h2 id="produto">3. O que o Freela Clara oferece</h2>
+  <p>
+    O Freela Clara oferece, sem necessidade de criação de conta: (i) calculadora de precificação de hora, diária e
+    projeto; (ii) gerador de orçamento/proposta comercial em PDF; (iii) gerador de recibo em PDF; (iv) conteúdo
+    educativo; e (v) no plano Pro, gerador de contrato de prestação de serviços, PDFs sem a marca Freela Clara e
+    relatório de precificação em PDF.
+  </p>
+  <p>
+    As ferramentas funcionam no seu navegador. Os dados que você digita (como nome, dados do cliente, itens e valores)
+    são armazenados apenas no armazenamento local do seu navegador e não são enviados para servidores nossos, conforme
+    descrito na <a href="/privacidade">Política de Privacidade</a>. A versão gratuita permite baixar orçamentos e
+    recibos com um rodapé discreto do Freela Clara; o Pro remove esse rodapé e libera os demais recursos descritos na
+    <a href="/pro">página do Pro</a>.
+  </p>
+
+  <h2 id="pro">4. Freela Clara Pro: licença e acesso</h2>
+  <p>
+    O Freela Clara Pro é uma <strong>licença de uso pessoal e profissional, não exclusiva e intransferível</strong>,
+    destinada a uma única pessoa, para que você use as ferramentas do Pro e gere quantos documentos quiser para a sua
+    atividade, inclusive para clientes. A licença não permite revender, sublicenciar, redistribuir ou disponibilizar o
+    Pro ou os modelos a terceiros como produto, template ou serviço concorrente.
+  </p>
+  <p>
+    O acesso é <strong>vitalício enquanto o Freela Clara Pro continuar disponível</strong>, sem prazo de expiração, sem
+    mensalidade e sem renovação automática. O acesso fica vinculado ao navegador em que a compra foi verificada. Se você
+    limpar os dados do navegador, trocar de aparelho ou usar outro navegador, poderá restaurar o acesso informando o hash
+    da transação de pagamento na janela de pagamento ou na página do Pro, desde que a transação seja confirmada na
+    blockchain. Guarde o hash e o comprovante da transação; não temos como recuperar o acesso apenas com seu nome ou
+    e-mail, porque não mantemos cadastro.
+  </p>
+  <p>
+    O Pro está sujeito à disponibilidade do site, dos provedores de hospedagem e dos serviços de rede blockchain e RPC
+    descritos na Cláusula 11. Não garantimos que o Pro incluirá, no futuro, todas as funcionalidades existentes hoje,
+    mas novos recursos e correções que forem incorporados ao produto ficam disponíveis sem custo adicional para quem já
+    comprou, salvo se indicarmos expressamente outra condição no momento do lançamento.
+  </p>
+
+  <h2 id="pagamento">5. Pagamento em USDC na rede Base</h2>
+  <p>
+    <strong>Preço e forma.</strong> O Pro custa <strong>US$ 6,90 (seis dólares e noventa centavos de dólar)</strong>,
+    pagos em USDC na rede Base, em <strong>pagamento único</strong>. O valor em reais exibido no site (atualmente
+    referência de R$ 37) é apenas uma estimativa informativa e varia conforme o câmbio e a cotação do USDC no momento
+    da compra. Não há assinatura, renovação automática ou cobrança recorrente. Hoje o USDC na rede Base é o único meio
+    de pagamento aceito.
+  </p>
+  <p>
+    <strong>Como funciona.</strong> O site mostra o endereço de uma carteira de titularidade do Freela Clara, o valor
+    exato e o contrato oficial do USDC na rede Base. Você envia o valor da sua própria carteira e cola o hash da
+    transação. O site consulta dados públicos da blockchain da Base, por meio de provedores de RPC, para conferir se a
+    transação foi confirmada e se transferiu ao menos 6,90 USDC para a carteira informada. Se sim, o Pro é ativado
+    automaticamente naquele navegador.
+  </p>
+  <p>
+    <strong>Riscos e responsabilidades do pagador.</strong> Você precisa de uma carteira compatível com a rede Base e de
+    saldo suficiente de ETH na mesma rede para pagar a taxa de rede (gas). A taxa é de responsabilidade do pagador e não
+    é reembolsada pelo Freela Clara. Você é responsável por conferir o endereço, a rede e o contrato oficial do token
+    antes de enviar. Envios em outra rede, de outro token, para outro endereço ou com dados incorretos podem resultar
+    em perda irreversível do valor, sem que o Freela Clara receba os fundos; nesses casos, não há compra concluída e
+    não temos como garantir recuperação. Nunca pedimos sua frase-semente (seed phrase), senha ou chave privada — não as
+    informe a ninguém em nosso nome.
+  </p>
+  <p>
+    <strong>Criptoativos.</strong> O USDC é uma stablecoin emitida pela Circle e não é emitido, custodiado ou garantido
+    pelo Freela Clara. Não há garantia do FGC nem promessa de rentabilidade. O Freela Clara não custodia, não converte,
+    não intermedeia e não assessora operações com criptoativos. A transação é registrada em blockchain pública e pode
+    registrar carteira, valor, data e outros metadados permanentemente; não inclua dados pessoais em campos livres.
+    Você é responsável por declarar o pagamento e eventuais ganhos de capital às autoridades competentes, conforme a
+    legislação aplicável.
+  </p>
+
+  <h2 id="uso">6. Uso permitido e suas responsabilidades</h2>
+  <p>Você se compromete a usar o Freela Clara apenas para fins lícitos e de boa-fé. Ao usar o site, você não pode:</p>
+  <ul>
+    <li>inserir ou gerar conteúdo ilícito, fraudulento, difamatório, discriminatório ou que viole direitos de terceiros;</li>
+    <li>usar os documentos gerados para aplicar golpes, falsificar documentos, praticar phishing ou enganar clientes e instituições;</li>
+    <li>tentar acessar áreas restritas, contornar medidas de segurança, sobrecarregar ou interferir no funcionamento do site e dos serviços de terceiros;</li>
+    <li>automatizar acessos de forma abusiva, remover avisos legais ou de marca, ou revender o acesso ao Pro sem nossa autorização escrita;</li>
+    <li>inserir dados pessoais ou sensíveis de terceiros sem base legal e sem as autorizações necessárias.</li>
+  </ul>
+  <p>
+    Você é o único responsável pelos dados, textos, valores, imagens e documentos que insere, bem como pelo uso que faz
+    dos arquivos gerados. Se você insere dados de clientes, declara ter base legal e autorização para tratá-los, nos
+    termos da Lei nº 13.709/2018 (LGPD) e das demais normas aplicáveis.
+  </p>
+
+  <h2 id="documentos">7. Documentos gerados e limites das ferramentas</h2>
+  <p>
+    <strong>Não somos parte nos seus contratos.</strong> Os orçamentos, recibos, contratos e relatórios gerados são
+    documentos celebrados ou utilizados exclusivamente entre você e seus clientes ou entre você e terceiros. O Freela
+    Clara não é parte, fiador, avalista, mandatário ou garante de qualquer obrigação neles prevista.
+  </p>
+  <p>
+    <strong>Caráter educativo.</strong> A calculadora, o relatório de precificação e os guias têm caráter educativo e
+    usam apenas os valores informados por você. Eles não constituem consultoria contábil, tributária, financeira ou
+    jurídica, não apuram tributos e não garantem aprovação de propostas, fechamento de negócios ou resultado
+    financeiro. Percentuais de impostos, obrigações e regras variam conforme o regime, a atividade e o município.
+  </p>
+  <p>
+    <strong>Modelos editáveis.</strong> O contrato de prestação de serviços é um modelo editável e um ponto de partida.
+    Não garantimos que ele seja adequado a todos os casos nem que cláusulas específicas sejam válidas ou exigíveis em
+    qualquer situação. Recomendamos fortemente a revisão por advogado(a) ou advogada habilitado(a) e a adaptação ao seu
+    caso. Se o seu cliente for consumidor, os direitos previstos no Código de Defesa do Consumidor (Lei nº 8.078/1990)
+    prevalecem sobre qualquer disposição em contrário.
+  </p>
+  <p>
+    <strong>Recibos.</strong> O recibo gerado é um comprovante de pagamento e não substitui a NFS-e nem comprova
+    recolhimento de tributos. Emita a quitação somente depois de receber o valor e observe as regras do seu regime e do
+    seu município.
+  </p>
+  <p>
+    <strong>Conferência.</strong> Você deve revisar todos os documentos antes de assiná-los ou enviá-los. O Freela
+    Clara não se responsabiliza por erros decorrentes de dados incorretos, incompletos ou desatualizados informados por
+    você ou por alterações feitas por terceiros nos arquivos gerados.
+  </p>
+
+  <h2 id="pi">8. Propriedade intelectual</h2>
+  <p>
+    O site, o código, a marca, o layout, os textos, os modelos de documentos e os demais elementos do Freela Clara são
+    de titularidade do Freela Clara ou de seus licenciantes e são protegidos pela legislação de propriedade
+    intelectual. Exceto pela licença limitada descrita nestes termos, você não adquire qualquer direito sobre eles.
+  </p>
+  <p>
+    Os dados e conteúdos que você insere continuam seus. Os documentos gerados com esses dados podem ser usados por
+    você livremente na sua atividade profissional, inclusive com clientes, respeitadas as licenças de terceiros
+    eventualmente aplicáveis e a legislação. Você nos concede uma licença limitada, não exclusiva e gratuita para
+    armazenar e processar localmente no seu navegador os dados necessários ao funcionamento das ferramentas, conforme a
+    Política de Privacidade.
+  </p>
+
+  <h2 id="privacidade">9. Privacidade e dados</h2>
+  <p>
+    A forma como tratamos dados pessoais está descrita na <a href="/privacidade">Política de Privacidade</a>. Em
+    resumo: as ferramentas rodam no seu navegador e os dados dos seus documentos ficam no armazenamento local; não
+    mantemos cadastro nem banco de dados de clientes; a hospedagem, os provedores de RPC e a blockchain podem registrar
+    dados técnicos e públicos quando você acessa o site ou verifica um pagamento.
+  </p>
+
+  <h2 id="reembolso">10. Reembolso e suporte</h2>
+  <p>
+    Você pode desistir da compra do Pro em até <strong>7 (sete) dias corridos</strong> contados da data da compra,
+    conforme o artigo 49 do Código de Defesa do Consumidor, sem necessidade de justificativa, e tem proteção para
+    defeitos do produto e cobranças indevidas. Os procedimentos, prazos e hipóteses estão detalhados na
+    <a href="/reembolso">Política de Reembolso</a>, que integra estes termos. O suporte é prestado pelo
+    <a href="/suporte">canal de suporte</a>, em caráter de melhor esforço e sem promessa de prazo específico, exceto
+    pelos prazos legais de tratamento de reembolso.
+  </p>
+
+  <h2 id="disponibilidade">11. Disponibilidade, mudanças e descontinuidade</h2>
+  <p>
+    O Freela Clara é um site estático hospedado por terceiro (atualmente, deed.page) e depende de serviços de terceiros
+    para funcionar, incluindo provedores de RPC da rede Base, carteiras, navegadores e provedores de internet. Não
+    garantimos disponibilidade ininterrupta, ausência de erros ou que o site estará livre de ataques ou falhas de
+    terceiros. Manutenções, atualizações e fatores fora do nosso controle podem interromper temporariamente o acesso.
+  </p>
+  <p>
+    Podemos alterar, atualizar, suspender ou descontinuar o site, as ferramentas ou o Pro, a qualquer tempo, para
+    melhorias, correções, adequação legal ou por inviabilidade técnica ou econômica. Sempre que possível, avisaremos
+    com antecedência razoável na própria página. Se descontinuarmos o Pro, buscaremos manter o acesso aos documentos já
+    gerados ou, quando inviável, oferecer reembolso proporcional ao tempo de licença não usufruído, sem prejuízo dos
+    direitos do consumidor.
+  </p>
+
+  <h2 id="responsabilidade">12. Limitação de responsabilidade</h2>
+  <p>
+    Na máxima extensão permitida pela legislação aplicável, o Freela Clara não responde por lucros cessantes, perda de
+    oportunidade, perda de dados armazenados apenas no seu navegador, danos indiretos ou consequenciais decorrentes do
+    uso ou da impossibilidade de uso do site, dos documentos gerados ou de serviços de terceiros. Você é responsável
+    por manter cópias dos arquivos que considerar importantes.
+  </p>
+  <p>
+    Nada nestes termos exclui ou limita responsabilidades que não possam ser excluídas ou limitadas por lei, incluindo
+    direitos irrenunciáveis do consumidor, dolo ou culpa grave. Se você for consumidor, os direitos previstos no Código
+    de Defesa do Consumidor prevalecem sobre qualquer cláusula deste documento.
+  </p>
+
+  <h2 id="geral">13. Legislação, foro e contato</h2>
+  <p>
+    Estes termos são regidos pelas leis da República Federativa do Brasil. Fica eleito o foro da comarca do domicílio
+    do titular do Freela Clara, no Brasil, para dirimir controvérsias, ressalvada a competência legalmente estabelecida
+    em favor do consumidor ou de outra parte hipossuficiente. Antes de qualquer medida judicial, as partes se
+    comprometem a tentar resolver a questão de boa-fé pelo canal de suporte.
+  </p>
+  <p>
+    Podemos atualizar estes termos para refletir mudanças no produto, na lei ou em exigências de terceiros. A versão
+    vigente fica sempre nesta página, com a data de última atualização. Se a mudança for relevante para quem já comprou
+    o Pro, faremos esforços razoáveis para destacá-la. O uso continuado após a atualização indica concordância com a
+    nova versão, sem prejuízo de direitos adquiridos.
+  </p>
+  <p>
+    Dúvidas, solicitações e pedidos de reembolso devem ser encaminhados pelo <a href="/suporte">canal de suporte</a>.
+    Não publique dados pessoais, documentos de clientes, senhas, chaves privadas ou frases-semente em canais públicos.
+  </p>
+</LegalLayout>

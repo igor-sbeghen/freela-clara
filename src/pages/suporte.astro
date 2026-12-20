@@ -1,0 +1,111 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { PAYMENT_CONFIG } from '../config/payment';
+
+const toc = [
+  { id: 'canal', label: 'Canal oficial de atendimento' },
+  { id: 'antes', label: 'Antes de abrir uma issue' },
+  { id: 'bug', label: 'Como relatar um problema' },
+  { id: 'pagamento', label: 'Problemas com pagamento ou acesso' },
+  { id: 'reembolso', label: 'Pedidos de reembolso' },
+  { id: 'privacidade', label: 'Privacidade e dados pessoais' },
+  { id: 'limites', label: 'Limites do atendimento' },
+];
+---
+
+<LegalLayout
+  title="Suporte e contato do Freela Clara"
+  description="Canal oficial de suporte do Freela Clara: como relatar problemas, o que fazer em caso de pagamento ou acesso ao Pro, como pedir reembolso e cuidados com dados pessoais em issues públicas."
+  canonicalPath="/suporte"
+  h1="Suporte e contato"
+  lead="O atendimento do Freela Clara é feito pelo GitHub Issues, o mesmo lugar onde o código do projeto fica disponível. É um canal público e transparente — e justamente por ser público, alguns cuidados com dados são essenciais."
+  updatedAt="2026-12-20"
+  toc={toc}
+>
+  <div class="callout">
+    <strong>Não publique dados pessoais</strong>
+    <p>
+      Issues são visíveis para qualquer pessoa. Nunca inclua nelas dados de clientes, documentos, senhas, chaves
+      privadas, frases-semente (seed phrases), códigos de acesso ou informações sensíveis. Para pagamento, informe apenas
+      o hash da transação, que já é público na blockchain.
+    </p>
+  </div>
+
+  <h2 id="canal">1. Canal oficial de atendimento</h2>
+  <p>
+    O único canal oficial de suporte é a página de issues do repositório no GitHub:
+    <a href={PAYMENT_CONFIG.supportUrl} target="_blank" rel="noopener noreferrer">{PAYMENT_CONFIG.supportUrl}</a>.
+    Clique em <strong>“New issue”</strong>, escolha o modelo que mais se parecer com o seu caso (ou abra uma issue em
+    branco) e descreva o que aconteceu. Você precisa de uma conta gratuita no GitHub para publicar.
+  </p>
+  <p>
+    Não temos atendimento telefônico, WhatsApp ou atendimento presencial. Também não enviamos mensagens pedindo
+    pagamento, senha ou frase-semente em nome do Freela Clara. Se alguém entrar em contato com você se passando pelo
+    Freela Clara por outro canal, desconfie e nos avise por uma issue.
+  </p>
+
+  <h2 id="antes">2. Antes de abrir uma issue</h2>
+  <ul>
+    <li>Se a dúvida for sobre preço, orçamento, recibo, contrato ou Pro, veja se ela já está respondida nas <a href="/#faq">perguntas frequentes</a> ou na <a href="/pro">página do Pro</a>.</li>
+    <li>Se um PDF não foi gerado, confira se o navegador permite downloads e se há espaço em disco; tente novamente em uma janela anônima ou em outro navegador atualizado.</li>
+    <li>Se os dados preenchidos sumiram, eles ficam salvos apenas no armazenamento local do navegador: verifique se você está no mesmo navegador, no mesmo perfil e se os dados do site não foram limpos.</li>
+    <li>Se o pagamento não foi reconhecido, aguarde alguns segundos e verifique novamente; confirme se a rede era a Base e se o valor foi de pelo menos 6,90 USDC para o endereço exibido.</li>
+  </ul>
+
+  <h2 id="bug">3. Como relatar um problema</h2>
+  <p>Para que a gente consiga reproduzir e resolver mais rápido, inclua na issue:</p>
+  <ul>
+    <li><strong>O que você tentou fazer:</strong> por exemplo, “baixar um orçamento em PDF na página /orcamento”;</li>
+    <li><strong>O que aconteceu:</strong> a mensagem de erro exibida (sem dados pessoais) e, se possível, um print sem informações sensíveis;</li>
+    <li><strong>Ambiente:</strong> navegador e versão (Chrome, Firefox, Safari, Edge), sistema operacional e se está no celular ou computador;</li>
+    <li><strong>Passos para reproduzir:</strong> o que você preencheu e em que ordem, usando dados fictícios se necessário.</li>
+  </ul>
+  <p>
+    Se o problema estiver relacionado aos seus dados preenchidos, não os cole na issue: descreva apenas o tipo de dado
+    e o comportamento observado. Você também pode testar com dados fictícios para confirmar se o erro se repete.
+  </p>
+
+  <h2 id="pagamento">4. Problemas com pagamento ou acesso ao Pro</h2>
+  <p>
+    O Pro é liberado ao colar o hash da transação na janela de pagamento. Se você pagou e o acesso não foi liberado,
+    abra uma issue com o título <strong>“Acesso Pro — [primeiros 8 caracteres do hash]”</strong> e informe:
+  </p>
+  <ul>
+    <li>o hash completo da transação (somente ele, sem dados pessoais);</li>
+    <li>a data e o horário aproximados do envio;</li>
+    <li>o valor e a rede utilizados (deve ser USDC na rede Base);</li>
+    <li>o que aparece na tela ao clicar em “Verificar pagamento” (ex.: “ainda não encontramos”, “valor insuficiente”, “erro de conexão”).</li>
+  </ul>
+  <p>
+    Se você enviou por outra rede, outro token ou para outro endereço, explique o ocorrido sem incluir chaves privadas
+    ou frases-semente. Vamos ajudar a entender o caso, mas não temos como garantir a recuperação de valores que não
+    chegaram à carteira do Freela Clara. Se o pagamento foi confirmado na blockchain e o acesso não liberou, vamos
+    conferir e resolver.
+  </p>
+
+  <h2 id="reembolso">5. Pedidos de reembolso</h2>
+  <p>
+    Pedidos de reembolso seguem a <a href="/reembolso">Política de Reembolso</a>. Para pedir, abra uma issue com o
+    título <strong>“Reembolso — [primeiros 8 caracteres do hash]”</strong>, informe o hash da transação e escreva que
+    deseja desistir da compra e receber o reembolso integral. Você tem até 7 dias corridos da compra para exercer o
+    direito de arrependimento. Não inclua dados pessoais, documentos ou frases-semente na issue.
+  </p>
+
+  <h2 id="privacidade">6. Privacidade e dados pessoais</h2>
+  <p>
+    O Freela Clara não mantém cadastro nem armazena os dados dos seus documentos em servidores próprios. Se você quiser
+    exercer direitos previstos na LGPD, descreva o pedido em uma issue sem incluir o dado pessoal em si (por exemplo:
+    “preciso corrigir um dado do meu perfil”, sem informar o dado). Se for necessário tratar alguma informação
+    específica, combinaremos uma forma segura de comunicação. Mais detalhes estão na
+    <a href="/privacidade">Política de Privacidade</a>.
+  </p>
+
+  <h2 id="limites">7. Limites do atendimento</h2>
+  <p>
+    O suporte é feito em caráter de melhor esforço, conforme a disponibilidade, e não inclui consultoria jurídica,
+    contábil ou tributária, nem suporte a carteiras, corretoras, exchanges ou redes blockchain de terceiros. Pedidos de
+    reembolso e questões legais são tratados nos prazos indicados na <a href="/reembolso">Política de Reembolso</a> e na
+    legislação aplicável. Ao abrir uma issue, você concorda que o conteúdo público dela pode ser lido e respondido por
+    nós e pela comunidade, sem que isso crie qualquer relação além da prevista nos <a href="/termos">Termos de Uso</a>.
+  </p>
+</LegalLayout>

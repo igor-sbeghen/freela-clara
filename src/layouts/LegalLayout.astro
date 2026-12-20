@@ -1,0 +1,76 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { breadcrumbSchema } from '../lib/seo';
+import { formatDateLongBR } from '../lib/money';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  h1: string;
+  lead: string;
+  updatedAt: string;
+  toc: { id: string; label: string }[];
+}
+
+const { title, description, canonicalPath, h1, lead, updatedAt, toc } = Astro.props;
+const crumbs = [
+  { label: 'Início', href: '/' },
+  { label: h1, href: canonicalPath },
+];
+const schema = [
+  breadcrumbSchema(crumbs),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: h1,
+    description,
+    inLanguage: 'pt-BR',
+    url: `https://freela-clara.deed.page${canonicalPath}`,
+    dateModified: updatedAt,
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath={canonicalPath} schema={schema}>
+  <div class="container" style="padding-top:32px">
+    <Breadcrumbs items={crumbs} />
+  </div>
+
+  <div class="container">
+    <div class="legal-layout">
+      <aside class="article-aside">
+        <nav class="toc" aria-label="Nesta página">
+          <strong>Nesta página</strong>
+          <ol>
+            {toc.map((item) => (
+              <li><a href={`#${item.id}`}>{item.label}</a></li>
+            ))}
+          </ol>
+        </nav>
+        <div class="aside-card">
+          <strong>Dúvidas?</strong>
+          <p>Não publique dados pessoais, documentos de clientes ou frases-semente em canais públicos.</p>
+          <a class="btn btn-lime btn-sm" href="/suporte">Ir para o suporte <Icon name="arrow-right" /></a>
+        </div>
+      </aside>
+
+      <article>
+        <header class="article-head">
+          <span class="eyebrow">Freela Clara</span>
+          <h1>{h1}</h1>
+          <p class="article-lead">{lead}</p>
+          <div class="article-meta">
+            <span><Icon name="refresh-cw" /> Última atualização: {formatDateLongBR(updatedAt)}</span>
+            <span><Icon name="file-text" /> Versão 1.0</span>
+          </div>
+        </header>
+        <div class="legal-body">
+          <slot />
+        </div>
+      </article>
+    </div>
+  </div>
+</BaseLayout>

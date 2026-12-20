@@ -1,0 +1,357 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { breadcrumbSchema, webAppSchema } from '../lib/seo';
+
+const title = 'Modelo de contrato de prestação de serviços para freelancer (gerador em PDF)';
+const description =
+  'Gere um contrato de prestação de serviços para freelancers e MEIs com escopo, pagamento, propriedade intelectual, confidencialidade, LGPD, rescisão e foro. Modelo editável em PDF, incluído no Pro.';
+
+const crumbs = [{ label: 'Início', href: '/' }, { label: 'Contrato' }];
+const schema = [
+  webAppSchema({ name: 'Gerador de Contrato Freela Clara', description, path: '/contrato' }),
+  breadcrumbSchema(crumbs),
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <h1>Contrato de prestação de serviços sem começar do zero.</h1>
+      <p class="lead">
+        Preencha os dados do projeto e veja a prévia das cláusulas enquanto digita. O contrato cobre escopo,
+        pagamento, prazos, revisões, propriedade intelectual, confidencialidade, LGPD, rescisão, responsabilidade e
+        foro — pronto para revisar e assinar.
+      </p>
+      <div class="page-meta">
+        <span class="tag tag-pro"><Icon name="lock" /> Incluído no Pro</span>
+        <span class="tag">Pagamento único de US$ 6,90</span>
+        <span class="tag"><Icon name="monitor" /> Dados só neste navegador</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-page">
+    <div class="container tool-layout">
+      <div class="doc-grid">
+        <form class="panel editor-panel" id="contrato-form" novalidate>
+          <div class="form-alert" data-form-alert role="alert" hidden></div>
+
+          <details class="profile-details" data-profile-details open>
+            <summary>Seus dados <small>qualificação da contratada · salvos só aqui</small></summary>
+            <div class="profile-body">
+              <div class="field-grid">
+                <div class="field" data-field="profile.businessName">
+                  <label for="con-profile-business">Nome do negócio ou marca <span class="optional">opcional</span></label>
+                  <div class="input-group">
+                    <input type="text" id="con-profile-business" data-profile-field="businessName" autocomplete="organization" placeholder="Ex.: Ana Martins Design" />
+                  </div>
+                  <p class="field-hint">Se preferir, deixe em branco e use seu nome ao lado.</p>
+                  <p class="field-error" data-error></p>
+                </div>
+                <div class="field">
+                  <label for="con-profile-name">Seu nome completo</label>
+                  <div class="input-group">
+                    <input type="text" id="con-profile-name" data-profile-field="name" autocomplete="name" placeholder="Ex.: Ana Martins" />
+                  </div>
+                </div>
+                <div class="field" data-field="profile.document">
+                  <label for="con-profile-document">CPF ou CNPJ</label>
+                  <div class="input-group">
+                    <input type="text" id="con-profile-document" data-profile-field="document" inputmode="numeric" placeholder="000.000.000-00" aria-describedby="err-con-doc" />
+                  </div>
+                  <p class="field-error" id="err-con-doc" data-error></p>
+                </div>
+                <div class="field">
+                  <label for="con-profile-email">E-mail <span class="optional">opcional</span></label>
+                  <div class="input-group">
+                    <input type="email" id="con-profile-email" data-profile-field="email" autocomplete="email" placeholder="voce@exemplo.com" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="con-profile-phone">Telefone / WhatsApp <span class="optional">opcional</span></label>
+                  <div class="input-group">
+                    <input type="tel" id="con-profile-phone" data-profile-field="phone" autocomplete="tel" placeholder="(11) 99999-0000" />
+                  </div>
+                </div>
+                <div class="field" data-field="profile.address">
+                  <label for="con-profile-address">Endereço completo</label>
+                  <div class="input-group">
+                    <input type="text" id="con-profile-address" data-profile-field="address" autocomplete="street-address" placeholder="Rua, número, bairro, cidade/UF, CEP" aria-describedby="err-con-address" />
+                  </div>
+                  <p class="field-error" id="err-con-address" data-error></p>
+                </div>
+                <div class="field" data-field="profile.city">
+                  <label for="con-profile-city">Cidade</label>
+                  <div class="input-group">
+                    <input type="text" id="con-profile-city" data-profile-field="city" autocomplete="address-level2" placeholder="Ex.: São Paulo" aria-describedby="err-con-city" />
+                  </div>
+                  <p class="field-error" id="err-con-city" data-error></p>
+                </div>
+              </div>
+
+              <div class="logo-row">
+                <div class="logo-preview">
+                  <img data-logo-preview-img alt="Prévia do seu logo" hidden />
+                  <span data-logo-preview-empty>Sem logo</span>
+                </div>
+                <div class="logo-actions">
+                  <label class="btn btn-outline btn-sm" for="con-logo-input"><Icon name="upload" /> Enviar logo</label>
+                  <input type="file" id="con-logo-input" data-logo-input accept="image/png,image/jpeg,image/webp" />
+                  <button type="button" class="btn btn-ghost btn-sm" data-logo-remove hidden>Remover</button>
+                </div>
+                <p class="logo-hint">PNG, JPG ou WebP até 1,5 MB. A imagem é redimensionada e fica só no seu navegador.</p>
+              </div>
+            </div>
+          </details>
+
+          <div class="editor-section">
+            <div class="form-section-title"><span class="form-step">1</span> Identificação do contrato</div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="con-number">Número</label>
+                <div class="input-group">
+                  <input type="text" id="con-number" name="number" inputmode="numeric" placeholder="001" autocomplete="off" />
+                </div>
+              </div>
+              <div class="field" data-field="issueDate">
+                <label for="con-issueDate">Data do contrato</label>
+                <div class="input-group">
+                  <input type="date" id="con-issueDate" name="issueDate" aria-describedby="err-con-issue" />
+                </div>
+                <p class="field-error" id="err-con-issue" data-error></p>
+              </div>
+              <div class="field" data-field="city">
+                <label for="con-city">Cidade de assinatura</label>
+                <div class="input-group">
+                  <input type="text" id="con-city" name="city" autocomplete="address-level2" placeholder="Ex.: São Paulo" aria-describedby="err-con-city-sign" />
+                </div>
+                <p class="field-error" id="err-con-city-sign" data-error></p>
+              </div>
+              <div class="field" data-field="forumCity">
+                <label for="con-forumCity">Comarca (foro)</label>
+                <div class="input-group">
+                  <input type="text" id="con-forumCity" name="forumCity" autocomplete="off" placeholder="Ex.: São Paulo" aria-describedby="err-con-forum" />
+                </div>
+                <p class="field-hint">Cidade onde eventuais disputas serão resolvidas, ressalvadas as regras do consumidor.</p>
+                <p class="field-error" id="err-con-forum" data-error></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-section">
+            <div class="form-section-title"><span class="form-step">2</span> Contratante (seu cliente)</div>
+            <div class="field-grid">
+              <div class="field" data-field="clientName">
+                <label for="con-clientName">Nome ou razão social</label>
+                <div class="input-group">
+                  <input type="text" id="con-clientName" name="clientName" autocomplete="off" placeholder="Ex.: Loja Exemplo Ltda." aria-describedby="err-con-client" />
+                </div>
+                <p class="field-error" id="err-con-client" data-error></p>
+              </div>
+              <div class="field" data-field="clientDocument">
+                <label for="con-clientDocument">CPF ou CNPJ</label>
+                <div class="input-group">
+                  <input type="text" id="con-clientDocument" name="clientDocument" inputmode="numeric" autocomplete="off" placeholder="00.000.000/0001-00" aria-describedby="err-con-clientDoc" />
+                </div>
+                <p class="field-error" id="err-con-clientDoc" data-error></p>
+              </div>
+              <div class="field" data-field="clientEmail">
+                <label for="con-clientEmail">E-mail</label>
+                <div class="input-group">
+                  <input type="email" id="con-clientEmail" name="clientEmail" autocomplete="off" placeholder="contato@cliente.com" aria-describedby="err-con-clientEmail" />
+                </div>
+                <p class="field-error" id="err-con-clientEmail" data-error></p>
+              </div>
+              <div class="field">
+                <label for="con-clientPhone">Telefone <span class="optional">opcional</span></label>
+                <div class="input-group">
+                  <input type="tel" id="con-clientPhone" name="clientPhone" autocomplete="off" placeholder="(11) 99999-0000" />
+                </div>
+              </div>
+              <div class="field span-2" data-field="clientAddress">
+                <label for="con-clientAddress">Endereço completo</label>
+                <div class="input-group">
+                  <input type="text" id="con-clientAddress" name="clientAddress" autocomplete="off" placeholder="Rua, número, bairro, cidade/UF, CEP" aria-describedby="err-con-clientAddress" />
+                </div>
+                <p class="field-error" id="err-con-clientAddress" data-error></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-section">
+            <div class="form-section-title"><span class="form-step">3</span> Objeto, escopo e prazos</div>
+            <div class="field-grid">
+              <div class="field span-2" data-field="projectTitle">
+                <label for="con-projectTitle">Título do projeto</label>
+                <div class="input-group">
+                  <input type="text" id="con-projectTitle" name="projectTitle" autocomplete="off" placeholder="Ex.: Site institucional" aria-describedby="err-con-title" />
+                </div>
+                <p class="field-error" id="err-con-title" data-error></p>
+              </div>
+              <div class="field span-2" data-field="projectDescription">
+                <label for="con-projectDescription">Descrição do objeto</label>
+                <textarea class="textarea" id="con-projectDescription" name="projectDescription" rows="4" placeholder="Descreva o que será feito, as etapas, as premissas e o que não está incluído." aria-describedby="err-con-desc"></textarea>
+                <p class="field-error" id="err-con-desc" data-error></p>
+              </div>
+              <div class="field span-2">
+                <label for="con-deliverables">Entregáveis incluídos <span class="optional">um por linha</span></label>
+                <textarea class="textarea" id="con-deliverables" name="deliverables" rows="3" placeholder="Ex.: Layout das cinco páginas&#10;Publicação do site&#10;Treinamento de uso do painel"></textarea>
+              </div>
+              <div class="field" data-field="startDate">
+                <label for="con-startDate">Início dos serviços</label>
+                <div class="input-group">
+                  <input type="date" id="con-startDate" name="startDate" aria-describedby="err-con-start" />
+                </div>
+                <p class="field-error" id="err-con-start" data-error></p>
+              </div>
+              <div class="field" data-field="deadline">
+                <label for="con-deadline">Prazo de entrega</label>
+                <div class="input-group">
+                  <input type="date" id="con-deadline" name="deadline" aria-describedby="err-con-deadline" />
+                </div>
+                <p class="field-error" id="err-con-deadline" data-error></p>
+              </div>
+              <div class="field span-2">
+                <label for="con-revisions">Revisões incluídas <span class="optional">opcional</span></label>
+                <div class="input-group">
+                  <input type="text" id="con-revisions" name="revisions" autocomplete="off" placeholder="Ex.: duas rodadas de ajustes incluídas" />
+                </div>
+                <p class="field-hint">Se deixar em branco, o contrato menciona duas rodadas de ajustes sobre o escopo contratado.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-section">
+            <div class="form-section-title"><span class="form-step">4</span> Preço e pagamento</div>
+            <div class="field-grid">
+              <div class="field" data-field="totalValue">
+                <label for="con-totalValue">Valor total</label>
+                <div class="input-group">
+                  <span class="affix">R$</span>
+                  <input type="text" id="con-totalValue" name="totalValue" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-describedby="err-con-value" />
+                </div>
+                <p class="field-hint">O valor também aparece por extenso no contrato.</p>
+                <p class="field-error" id="err-con-value" data-error></p>
+              </div>
+              <div class="field" data-field="paymentTerms">
+                <label for="con-paymentTerms">Condições de pagamento</label>
+                <textarea class="textarea" id="con-paymentTerms" name="paymentTerms" rows="3" placeholder="Ex.: 50% na assinatura e 50% na entrega final, via Pix." aria-describedby="err-con-payment"></textarea>
+                <p class="field-error" id="err-con-payment" data-error></p>
+              </div>
+            </div>
+          </div>
+
+          <p class="editor-disclaimer">
+            <strong>Modelo editável.</strong> Este contrato é um ponto de partida e não constitui parecer jurídico nem
+            garante validade em todo caso. Revise com um(a) advogado(a) e adapte escopo, foro e dados. Se o seu cliente
+            for consumidor, os direitos do CDC — inclusive o arrependimento em até 7 dias, quando cabível — não podem
+            ser afastados. O contrato vincula você e o seu cliente; o Freela Clara não é parte nem presta consultoria
+            jurídica. <a href="/privacidade">Privacidade</a>.
+          </p>
+        </form>
+
+        <aside class="preview-pane" aria-label="Prévia do contrato">
+          <div class="preview-toolbar">
+            <span class="preview-title"><Icon name="signature" /> Prévia do contrato</span>
+            <span class="preview-live">Ao vivo</span>
+          </div>
+          <div class="preview-scroll" role="region" tabindex="0" aria-label="Prévia em papel do contrato">
+            <div class="paper" aria-hidden="true">
+              <div class="paper-top">
+                <div class="paper-provider">
+                  <div class="paper-logo"><img data-preview-logo alt="" hidden /></div>
+                  <strong data-preview="providerName">Seu nome ou marca</strong>
+                  <div class="paper-contact" data-preview="providerContact"></div>
+                </div>
+                <div class="paper-docmeta">
+                  <span class="paper-doclabel">Contrato de serviços</span>
+                  <strong>Nº <span data-preview="number">001</span></strong>
+                  <small data-preview="issueDate">Data: —</small>
+                  <small data-preview="metaValue">Valor: R$ 0,00</small>
+                </div>
+              </div>
+              <div class="paper-rule"></div>
+
+              <h3 class="paper-contract-title">CONTRATO DE PRESTAÇÃO DE SERVIÇOS</h3>
+              <p class="paper-muted" style="color:var(--ink);font-size:.69rem">
+                As partes abaixo qualificadas celebram o presente contrato de prestação de serviços, que se regerá
+                pelas cláusulas e condições a seguir:
+              </p>
+              <div class="paper-parties" data-preview="parties"></div>
+
+              <table class="paper-summary">
+                <thead><tr><th colspan="2">Resumo do contrato</th></tr></thead>
+                <tbody data-preview="summaryBody"></tbody>
+              </table>
+
+              <div data-preview="clauses"></div>
+
+              <div class="paper-clause">
+                <p>E por estarem de acordo, as partes assinam o presente contrato em 2 (duas) vias de igual teor, podendo utilizar assinatura física ou eletrônica.</p>
+                <p data-preview="closingDate" style="margin-top:8px"></p>
+              </div>
+
+              <div class="paper-contract-sign">
+                <div>
+                  <strong data-preview="signProviderName">Seu nome ou marca</strong>
+                  <span data-preview="signProviderDoc">CPF/CNPJ: —</span>
+                  <span style="color:var(--green);font-weight:750;letter-spacing:.06em;text-transform:uppercase;font-size:.54rem">Contratada</span>
+                </div>
+                <div>
+                  <strong data-preview="signClientName">Contratante</strong>
+                  <span data-preview="signClientDoc">CPF/CNPJ: —</span>
+                  <span style="color:var(--green);font-weight:750;letter-spacing:.06em;text-transform:uppercase;font-size:.54rem">Contratante</span>
+                </div>
+              </div>
+
+              <div class="paper-foot">
+                <span data-free-only>Feito com Freela Clara · versão gratuita</span>
+                <span data-pro-only hidden>Documento profissional · sem marca</span>
+                <span>Contrato nº <span data-preview="footNumber">001</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-download>
+              <Icon name="download" /> Baixar contrato em PDF <span class="lock-inline"><Icon name="lock" /> Pro</span>
+            </button>
+            <p class="preview-note">
+              <span data-free-only>O contrato completo faz parte do Pro: US$ 6,90, pagamento único. <a href="/pro">Ver o que está incluído.</a></span>
+              <span data-pro-only hidden>Pro ativo: o contrato sai completo e sem a marca Freela Clara.</span>
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="mobile-action-bar">
+    <div class="mobile-bar-text">
+      <strong>Contrato em PDF</strong>
+      <span data-free-only>Pro · pagamento único de US$ 6,90</span>
+      <span data-pro-only hidden>Pro ativo · sem marca</span>
+    </div>
+    <button type="button" class="btn btn-lime btn-sm" data-download>
+      <Icon name="download" /> Baixar PDF <span class="lock-inline"><Icon name="lock" /> Pro</span>
+    </button>
+  </div>
+
+  <CtaBand
+    eyebrow="Freela Clara Pro"
+    title="Um contrato claro protege os dois lados."
+    text="Desbloqueie o contrato completo, os PDFs sem marca e o relatório de precificação com um pagamento único de US$ 6,90 em USDC na rede Base. Sem assinatura e com garantia de 7 dias."
+    primaryLabel="Conhecer o Freela Clara Pro"
+    primaryHref="/pro"
+    secondaryLabel="Calcular meu preço"
+    secondaryHref="/precificador"
+  />
+
+  <script>
+    import '../scripts/contrato';
+  </script>
+</BaseLayout>

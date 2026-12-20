@@ -1,0 +1,52 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const links = [
+  { href: '/precificador', label: 'Precificador' },
+  { href: '/orcamento', label: 'Orçamento' },
+  { href: '/recibo', label: 'Recibo' },
+  { href: '/contrato', label: 'Contrato' },
+  { href: '/conteudo', label: 'Guias' },
+  { href: '/pro', label: 'Pro' },
+];
+
+function isActive(href: string): boolean {
+  if (href === '/conteudo') return path === '/conteudo' || path.startsWith('/conteudo/') || path.startsWith('/quanto-cobrar');
+  return path === href || path.startsWith(`${href}/`);
+}
+---
+
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Freela Clara — página inicial">
+      <Logo />
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+      {links.map((link) => (
+        <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}</a>
+      ))}
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="/precificador">Calcular meu preço</a>
+        <a class="btn btn-outline" href="/orcamento">Montar uma proposta</a>
+      </div>
+    </nav>
+
+    <div class="header-actions">
+      <a class="pro-chip" href="/pro" data-pro-badge hidden>Pro ativo</a>
+      <a class="btn btn-primary btn-sm header-cta" href="/precificador">Calcular preço <Icon name="arrow-right" /></a>
+      <button
+        class="nav-toggle"
+        type="button"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Abrir menu de navegação"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>

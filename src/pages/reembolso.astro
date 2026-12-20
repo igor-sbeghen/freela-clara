@@ -1,0 +1,127 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+
+const toc = [
+  { id: 'direito', label: 'Arrependimento em até 7 dias' },
+  { id: 'defeitos', label: 'Defeitos, não entrega e cobrança indevida' },
+  { id: 'como-pedir', label: 'Como pedir o reembolso' },
+  { id: 'processamento', label: 'Prazo, forma e valor devolvido' },
+  { id: 'situacoes', label: 'Situações especiais' },
+  { id: 'limites', label: 'O que não está coberto' },
+  { id: 'contato', label: 'Canal de atendimento' },
+];
+---
+
+<LegalLayout
+  title="Política de reembolso do Freela Clara Pro"
+  description="Política de reembolso do Freela Clara Pro: direito de arrependimento de 7 dias (CDC art. 49), defeitos, como pedir, prazo de devolução em USDC na rede Base e situações especiais."
+  canonicalPath="/reembolso"
+  h1="Política de reembolso"
+  lead="Você tem direitos. Se comprou o Pro e mudou de ideia, pode desistir em até 7 dias. Se algo deu errado no pagamento ou no acesso, a gente resolve ou devolve. Veja como funciona."
+  updatedAt="2026-12-20"
+  toc={toc}
+>
+  <p>
+    <strong>Resumo:</strong> o Freela Clara Pro é vendido em pagamento único de US$ 6,90 em USDC na rede Base. Você
+    pode desistir da compra em até 7 dias corridos, sem justificativa, e receber de volta o valor em USDC que chegou à
+    nossa carteira. Defeitos do produto e pagamentos duplicados também são resolvidos com correção ou devolução.
+  </p>
+
+  <h2 id="direito">1. Direito de arrependimento em até 7 dias</h2>
+  <p>
+    Nos termos do <strong>artigo 49 do Código de Defesa do Consumidor (Lei nº 8.078/1990)</strong>, você pode desistir
+    da compra do Freela Clara Pro em até <strong>7 (sete) dias corridos</strong> contados da data da compra, sem
+    necessidade de justificar o motivo, quando a contratação ocorrer fora do estabelecimento comercial, como é o caso
+    deste site.
+  </p>
+  <p>
+    O prazo é contado da data em que a compra foi concluída (data da transação confirmada na blockchain). Dentro desse
+    período, o exercício do direito de arrependimento não depende de o produto ter sido usado, de o acesso ter sido
+    ativado ou de qualquer condição especial: basta nos avisar pelo canal de atendimento com o hash da transação e pedir
+    o reembolso integral.
+  </p>
+  <p>
+    Se você pagou e o acesso não foi liberado por qualquer motivo, avise a gente. Podemos liberar o acesso ou, se você
+    preferir, devolver o valor integral.
+  </p>
+
+  <h2 id="defeitos">2. Defeitos, não entrega e cobrança indevida</h2>
+  <p>
+    Além do direito de arrependimento, você tem proteção contra defeitos do produto, não entrega e cobrança indevida,
+    nos termos dos artigos 18 a 20 do Código de Defesa do Consumidor. Considere um defeito, por exemplo: o PDF não é
+    gerado com os dados corretos, o contrato não inclui as cláusulas indicadas na página do produto, o acesso fica
+    indisponível de forma persistente após a verificação de um pagamento confirmado ou o relatório apresenta erro de
+    cálculo em relação às premissas informadas.
+  </p>
+  <p>
+    Quando você relatar um defeito, primeiro tentaremos corrigir o problema ou liberar o acesso. Se a correção não for
+    possível ou não resolver em prazo razoável, você pode escolher entre a devolução integral do valor pago, a
+    restituição proporcional ou outra forma que combine com você, sem prejuízo dos seus direitos.
+  </p>
+
+  <h2 id="como-pedir">3. Como pedir o reembolso</h2>
+  <p>
+    Os pedidos de reembolso são feitos pelo <a href="/suporte">canal de atendimento</a> (issues do GitHub). Como as
+    issues são públicas, <strong>não inclua nelas dados pessoais, documentos de clientes, senhas, chaves privadas ou
+    frases-semente</strong>. Para o pedido, basta informar:
+  </p>
+  <ol>
+    <li>o <strong>hash da transação</strong> do pagamento do Pro (começa com <code>0x</code> e tem 66 caracteres);</li>
+    <li>a data aproximada da compra;</li>
+    <li>uma frase dizendo que deseja desistir da compra e solicitar o reembolso integral (ou descrevendo o defeito, se for o caso).</li>
+  </ol>
+  <p>
+    Se o pagamento tiver sido feito de outra carteira ou você quiser receber o reembolso em outro endereço, informe o
+    endereço de destino em USDC na rede Base. O endereço é público, mas confira-o com atenção: o reembolso será enviado
+    ao endereço que você indicar, e transações em blockchain são irreversíveis. Na dúvida, use a mesma carteira que
+    fez o pagamento.
+  </p>
+
+  <h2 id="processamento">4. Prazo, forma e valor devolvido</h2>
+  <p>
+    O reembolso é feito <strong>em USDC na rede Base</strong>, para a carteira pagadora ou para o endereço de
+    titularidade que você indicar, em até <strong>5 (cinco) dias úteis</strong> contados da confirmação dos dados do
+    pedido. Se você preferir outra forma de devolução, podemos combinar outro meio por escrito, desde que seguro e
+    viável para ambos.
+  </p>
+  <p>
+    Devolvemos <strong>o valor integral em USDC que efetivamente chegou à nossa carteira</strong> na compra. A taxa de
+    rede (gas) paga por você na compra original foi destinada aos validadores da rede Base e não é recebida por nós; por
+    isso não é objeto de devolução. A taxa de rede do envio do reembolso é paga pelo Freela Clara. Não aplicamos multa,
+    retenção ou dedução arbitrária. Como o valor em reais exibido no site é apenas uma referência, a variação cambial
+    entre a compra e a devolução não gera diferença a pagar ou a receber.
+  </p>
+  <p>
+    Feito o reembolso, o acesso ao Pro pode ser desativado neste navegador. Você continua podendo usar as ferramentas
+    gratuitas e baixar novamente os documentos que já tiver salvos.
+  </p>
+
+  <h2 id="situacoes">5. Situações especiais</h2>
+  <ul>
+    <li><strong>Envio em rede ou token errado, ou para outro endereço.</strong> Se o valor não chegou à carteira do Freela Clara, não houve compra concluída e não recebemos os fundos; nesses casos, não é possível reembolsar um valor que não recebemos. Podemos ajudar você a entender o que aconteceu e indicar o caminho, mas não garantimos recuperação, pois transferências em blockchain são irreversíveis e dependem de terceiros.</li>
+    <li><strong>Pagamento duplicado.</strong> Se você enviou o mesmo valor duas vezes para a mesma compra, pode pedir a devolução do valor excedente, que será devolvido em USDC na rede Base conforme o procedimento acima.</li>
+    <li><strong>Pagamento confirmado, mas acesso não liberado.</strong> Envie o hash da transação pelo canal de atendimento. Vamos conferir o pagamento e liberar o acesso ou, se você preferir, devolver o valor integral.</li>
+    <li><strong>Indisponibilidade temporária do site ou dos provedores de RPC.</strong> Se o site ficar temporariamente fora do ar ou a verificação não responder, tente novamente mais tarde. O prazo de 7 dias para arrependimento continua valendo; se não conseguir exercer o direito por falha do site, entre em contato para combinarmos a forma de atendimento.</li>
+    <li><strong>Alteração do USDC ou da rede Base.</strong> O USDC pode sofrer oscilações temporárias de cotação e a rede Base depende de terceiros. Esses fatores não são defeitos do Freela Clara, mas não afastam o seu direito de arrependimento nem a devolução do valor recebido em USDC.</li>
+  </ul>
+
+  <h2 id="limites">6. O que não está coberto</h2>
+  <p>
+    Não há reembolso automático por insatisfação após o prazo de 7 dias nem por uso incorreto das ferramentas ou dos
+    documentos gerados — sem prejuízo da proteção por defeitos e da análise de cada caso. Não há assinatura, renovação
+    ou cobrança recorrente; portanto, não há cancelamento de mensalidade nem cobrança futura a ser estornada. Como o
+    pagamento é feito em criptoativo diretamente entre carteiras, não existe estorno de cartão (chargeback): a
+    devolução segue esta política, em USDC na rede Base.
+  </p>
+  <p>
+    Nada nesta política exclui ou reduz direitos que você tenha como consumidor e que não possam ser afastados por
+    contrato. Em caso de dúvida ou conflito, prevalece a lei aplicável.
+  </p>
+
+  <h2 id="contato">7. Canal de atendimento</h2>
+  <p>
+    Pedidos de reembolso, relatos de defeito e dúvidas sobre pagamento são recebidos pelo
+    <a href="/suporte">canal de atendimento</a>. Para agilizar, use o título “Reembolso — [hash abreviado]” e inclua
+    apenas as informações pedidas no item 3. Nunca publique dados pessoais, senhas, chaves privadas ou frases-semente.
+  </p>
+</LegalLayout>

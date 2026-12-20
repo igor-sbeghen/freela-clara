@@ -1,0 +1,39 @@
+{
+  "name": "freela-clara",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Freela Clara — precificação, orçamento, recibo e contrato para freelancers e MEIs. Sem login.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "samples": "tsx ops/sample-pdfs.ts",
+    "deploy": "node ops/deploy.mjs",
+    "ops:check": "tsx ops/weekly-check.ts"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "ethers": "^6.18.0",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/inter": "^5.3.2",
+    "astro": "^7.5.2",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "qrcode": "^1.5.4"
+  }
+}

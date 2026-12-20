@@ -1,0 +1,202 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqList from '../../components/FaqList.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { professions } from '../../data/professions';
+import { articles } from '../../data/articles';
+import { formatBRL, formatQuantity } from '../../lib/money';
+import { calculatePricing } from '../../lib/pricing';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return professions.map((profession) => ({
+    params: { slug: profession.slug },
+    props: { profession },
+  }));
+}
+
+const { profession } = Astro.props;
+const canonicalPath = `/quanto-cobrar/${profession.slug}`;
+const crumbs = [
+  { label: 'Início', href: '/' },
+  { label: 'Guias', href: '/conteudo' },
+  { label: `Quanto cobrar: ${profession.label}`, href: canonicalPath },
+];
+const schemaCrumbs = crumbs.map(({ label, href }) => ({ label, href }));
+const result = calculatePricing(profession.example);
+const example = profession.example;
+
+const readingMinutes = Math.max(4, Math.round(profession.introHtml.replace(/<[^>]+>/g, ' ').split(/\s+/).length / 180 + profession.factors.reduce((sum, factor) => sum + factor.text.split(/\s+/).length, 0) / 120 + 3));
+
+const guideSlugs = ['quanto-cobrar-por-hora-freelancer', 'como-calcular-preco-de-projeto', 'modelo-de-orcamento-para-freelancers'];
+const guideCards = guideSlugs
+  .map((slug) => articles.find((article) => article.slug === slug))
+  .filter((article): article is NonNullable<typeof article> => Boolean(article));
+
+const schema = [
+  articleSchema({
+    title: profession.title,
+    description: profession.description,
+    path: canonicalPath,
+    publishedAt: profession.updatedAt,
+    updatedAt: profession.updatedAt,
+  }),
+  breadcrumbSchema(schemaCrumbs),
+  faqSchema(profession.faq),
+];
+---
+
+<BaseLayout
+  title={profession.title}
+  description={profession.description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  publishedTime={profession.updatedAt}
+  modifiedTime={profession.updatedAt}
+  schema={schema}
+>
+  <div class="container" style="padding-top:32px">
+    <Breadcrumbs items={crumbs} />
+  </div>
+
+  <div class="container">
+    <div class="article-layout">
+      <aside class="article-aside">
+        <nav class="toc" aria-label="Nesta página">
+          <strong>Nesta página</strong>
+          <ol>
+            <li><a href="#fatores">O que pesa no preço</a></li>
+            <li><a href="#exemplo">Exemplo de conta</a></li>
+            <li><a href="#erros">Erros comuns</a></li>
+            <li><a href="#faq">Perguntas frequentes</a></li>
+          </ol>
+        </nav>
+        <div class="aside-card">
+          <strong>Calcule com os seus números</strong>
+          <p>O exemplo desta página é um ponto de partida. Ajuste pró-labore, custos, impostos e horas à sua realidade.</p>
+          <a class="btn btn-lime btn-sm" href="/precificador">Abrir o precificador <Icon name="arrow-right" /></a>
+        </div>
+      </aside>
+
+      <article>
+        <header class="article-head">
+          <span class="eyebrow">Quanto cobrar · {profession.label}</span>
+          <h1>{profession.h1}</h1>
+          <p class="article-lead">{profession.lead}</p>
+          <div class="article-meta">
+            <span><Icon name="clock" /> {readingMinutes} min de leitura</span>
+            <span><Icon name="refresh-cw" /> Atualizado em {profession.updatedAt.split('-').reverse().join('/')}</span>
+            <span><Icon name="shield-check" /> Exemplo ilustrativo, não é pesquisa salarial</span>
+          </div>
+        </header>
+
+        <div class="prose">
+          <div set:html={profession.introHtml} />
+
+          <h2 id="fatores">O que pesa no preço de um {profession.label.toLowerCase()}</h2>
+          <div class="factor-grid">
+            {profession.factors.map((factor) => (
+              <div class="factor-card">
+                <h3>{factor.title}</h3>
+                <p>{factor.text}</p>
+              </div>
+            ))}
+          </div>
+
+          <h2 id="exemplo">Exemplo de conta para {profession.label.toLowerCase()}</h2>
+          {result.valid ? (
+            <div class="example-calc">
+              <span class="example-kicker">Exemplo ilustrativo · valores em reais</span>
+              <div class="example-calc-grid">
+                <div>
+                  <span>Sua hora de referência</span>
+                  <strong>{formatBRL(result.hourlyRate)}</strong>
+                </div>
+                <div>
+                  <span>Faturamento mensal necessário</span>
+                  <strong>{formatBRL(result.monthlyRevenue)}</strong>
+                </div>
+                <div>
+                  <span>Projeto de {formatQuantity(example.projectHours)} h</span>
+                  <strong>{formatBRL(result.projectPrice)}</strong>
+                </div>
+              </div>
+              <p>
+                {profession.exampleNote} O cálculo considera {formatBRL(example.proLabore)} de pró-labore,{' '}
+                {formatQuantity(example.billableHoursPerWeek)} h faturáveis por semana, {formatQuantity(example.workWeeksPerYear)}{' '}
+                semanas trabalhadas no ano, {formatQuantity(example.taxPercent)}% de impostos sobre o faturamento,{' '}
+                {formatQuantity(example.variableCostPercent)}% de custos variáveis, {formatQuantity(example.reservePercent)}% de reserva e{' '}
+                {formatQuantity(example.scopeBufferPercent)}% de folga para escopo. O preço mínimo do projeto seria{' '}
+                {formatBRL(result.projectBasePrice)}.{' '}
+                <a href="/precificador" style="color:var(--lime);font-weight:600">Ajuste os valores na calculadora</a>.
+              </p>
+            </div>
+          ) : (
+            <p>Os valores de exemplo desta página estão em revisão. Use a calculadora para montar a sua conta.</p>
+          )}
+
+          <h2 id="erros">Erros comuns que derrubam o preço</h2>
+          <ul>
+            {profession.pitfalls.map((pitfall) => (
+              <li set:html={pitfall} />
+            ))}
+          </ul>
+        </div>
+
+        <section class="article-faq" aria-labelledby="faq">
+          <h2 id="faq">Perguntas frequentes</h2>
+          <FaqList items={profession.faq} idPrefix={`${profession.slug}-faq`} />
+        </section>
+
+        <div class="article-cta">
+          <div>
+            <h2>Calcule o seu preço como {profession.label.toLowerCase()}</h2>
+            <p>
+              Os números do exemplo são um ponto de partida. Coloque o seu pró-labore, os seus custos e as suas horas na
+              calculadora e veja o preço da sua hora e do seu próximo projeto.
+            </p>
+          </div>
+          <a class="btn btn-lime" href="/precificador">Calcular meu preço <Icon name="arrow-right" /></a>
+        </div>
+
+        <p class="article-foot">
+          Conteúdo educativo com valores ilustrativos. Não é consultoria contábil, tributária ou jurídica nem pesquisa
+          de salários. Confirme impostos, obrigações e limites do seu regime com um contador ou contadora habilitado.
+        </p>
+      </article>
+    </div>
+
+    {guideCards.length > 0 && (
+      <section class="related" aria-labelledby="guias-relacionados">
+        <div class="related-head">
+          <div>
+            <span class="eyebrow">Continue lendo</span>
+            <h2 id="guias-relacionados">Guias para precificar e fechar projetos</h2>
+          </div>
+          <a class="text-link" href="/conteudo">Ver todos os guias <Icon name="arrow-right" /></a>
+        </div>
+        <div class="guide-grid">
+          {guideCards.map((article) => (
+            <a class="guide-card" href={`/conteudo/${article.slug}`}>
+              <span class="guide-kicker">{article.kicker}</span>
+              <h3>{article.h1}</h3>
+              <p>{article.description}</p>
+              <span class="guide-meta"><span>{article.readingMinutes} min de leitura</span> <Icon name="arrow-right" /></span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+
+  <CtaBand
+    title="Já sabe o preço? Deixe a proposta pronta."
+    text="Monte um orçamento profissional em PDF com escopo, validade, condições de pagamento e chave Pix. Grátis para gerar — e sem marca no Pro."
+    primaryLabel="Montar meu orçamento"
+    primaryHref="/orcamento"
+    secondaryLabel="Ver o Freela Clara Pro"
+    secondaryHref="/pro"
+  />
+</BaseLayout>
