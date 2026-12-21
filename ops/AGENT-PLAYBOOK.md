@@ -53,7 +53,7 @@ node ops/screenshots.mjs    # capturas desktop/mobile para inspeção visual (op
 2. `npm run build`.
 3. `npm run deploy` — o script lê o token do cofre (`C:\dev\freela-clara-vault\deed-token.txt`), empacota `dist/` em tar.gz (< 4 MB) e envia ao deed.page. Em caso de primeira publicação sem token, o script salva o token retornado no cofre; **nunca** imprima o token.
 4. `node ops/indexnow.mjs` se houver URLs novas ou conteúdo alterado.
-5. `node ops/verify-live-site.mjs` — precisa terminar com “SITE PÚBLICO VERIFICADO”.
+5. `node ops/verify-live-site.mjs` — precisa terminar com “SITE PÚBLICO VERIFICADO”. Se logo após o deploy aparecerem erros 404 de `_astro/*.js`, é cache antigo do edge do deed.page: aguarde alguns segundos e repita. O plano Free limita a 6 publicações por hora por site (HTTP 429 com `retry_after`); aguarde o tempo indicado.
 6. `npm run ops:check` — atualiza o painel de receita/visitas.
 7. Commit e push no GitHub (`git add`, `git commit`, `git push`). Se o build mudou e o deploy foi feito, o código no repositório precisa refletir o que está no ar.
 

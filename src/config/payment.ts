@@ -25,6 +25,8 @@ export interface PaymentNetworkConfig {
   price: number;
   priceBrlReference: number;
   rpcUrls: readonly string[];
+  /** RPCs usados só pelos scripts de ops (Node) para eth_getLogs em faixas grandes; não são chamados pelo navegador. */
+  logsRpcUrls: readonly string[];
   explorerBase: string;
   explorerName: string;
   walletUrl: string;
@@ -53,6 +55,8 @@ const BASE_USDC: PaymentNetworkConfig = {
     'https://base.drpc.org',
     'https://base-rpc.publicnode.com',
   ],
+  // O publicnode da Base aceita eth_getLogs em faixas de milhares de blocos (usado pelo painel).
+  logsRpcUrls: ['https://base-rpc.publicnode.com', 'https://mainnet.base.org'],
   explorerBase: 'https://basescan.org',
   explorerName: 'Basescan',
   walletUrl: 'https://basescan.org/address/0x71d66f16243D85E1dE55D1e4ca0C011FEFE894b7',
@@ -84,6 +88,8 @@ const POLYGON_USDT: PaymentNetworkConfig = {
     'https://polygon.drpc.org',
     'https://1rpc.io/matic',
   ],
+  // eth_getLogs: drpc limita a 100 blocos e 1rpc a 50 no plano grátis; publicnode aceita faixas maiores.
+  logsRpcUrls: ['https://polygon-bor-rpc.publicnode.com', 'https://polygon.drpc.org'],
   explorerBase: 'https://polygonscan.com',
   explorerName: 'Polygonscan',
   walletUrl: 'https://polygonscan.com/address/0x71d66f16243D85E1dE55D1e4ca0C011FEFE894b7',

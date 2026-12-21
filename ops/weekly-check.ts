@@ -50,9 +50,14 @@ async function rpcFrom<T>(url: string, method: string, params: unknown[]): Promi
   return json.result as T;
 }
 
-async function rpc<T>(network: PaymentNetworkConfig, method: string, params: unknown[]): Promise<{ result: T; url: string }> {
+async function rpc<T>(
+  network: PaymentNetworkConfig,
+  method: string,
+  params: unknown[],
+  urls: readonly string[] = network.rpcUrls,
+): Promise<{ result: T; url: string }> {
   let lastError: unknown;
-  for (const url of network.rpcUrls) {
+  for (const url of urls) {
     try {
       return { result: await rpcFrom<T>(url, method, params), url };
     } catch (error) {
@@ -142,14 +147,19 @@ async function readNetworkRevenue(network: PaymentNetworkConfig, startBlock: num
       const to = Math.min(latestBlock, from + CHUNK - 1);
       const { result } = await rpc<
         Array<{ transactionHash: string; topics: string[]; data: string; blockNumber: string; logIndex: string; removed?: boolean }>
-      >(network, 'eth_getLogs', [
-        {
-          address: network.tokenAddress,
-          fromBlock: `0x${from.toString(16)}`,
-          toBlock: `0x${to.toString(16)}`,
-          topics: [TRANSFER_TOPIC, null, `0x${padded}`],
-        },
-      ]);
+      >(
+        network,
+        'eth_getLogs',
+        [
+          {
+            address: network.tokenAddress,
+            fromBlock: `0x${from.toString(16)}`,
+            toBlock: `0x${to.toString(16)}`,
+            topics: [TRANSFER_TOPIC, null, `0x${padded}`],
+          },
+        ],
+        network.logsRpcUrls,
+      );
       for (const log of result) {
         if (log.removed) continue;
         const units = BigInt(log.data);

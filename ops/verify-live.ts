@@ -25,9 +25,14 @@ async function rpcFrom<T>(url: string, method: string, params: unknown[]): Promi
 }
 
 /** Tenta cada RPC público em cascata (alguns limitam taxa ou eth_getLogs). */
-async function rpc<T>(network: PaymentNetworkConfig, method: string, params: unknown[]): Promise<{ result: T; url: string }> {
+async function rpc<T>(
+  network: PaymentNetworkConfig,
+  method: string,
+  params: unknown[],
+  urls: readonly string[] = network.rpcUrls,
+): Promise<{ result: T; url: string }> {
   const errors: string[] = [];
-  for (const url of network.rpcUrls) {
+  for (const url of urls) {
     try {
       return { result: await rpcFrom<T>(url, method, params), url };
     } catch (error) {
@@ -53,9 +58,12 @@ for (const network of PAYMENT_NETWORK_LIST) {
     for (const range of [400, 150, 40]) {
       const fromBlock = `0x${Math.max(0, latest - range).toString(16)}`;
       try {
-        const res = await rpc<RawLog[]>(network, 'eth_getLogs', [
-          { address: network.tokenAddress, fromBlock, toBlock: 'latest', topics: [TRANSFER_TOPIC] },
-        ]);
+        const res = await rpc<RawLog[]>(
+          network,
+          'eth_getLogs',
+          [{ address: network.tokenAddress, fromBlock, toBlock: 'latest', topics: [TRANSFER_TOPIC] }],
+          network.logsRpcUrls,
+        );
         if (Array.isArray(res.result) && res.result.length > 0) {
           logs = res.result;
           logsRpc = res.url;

@@ -1,8 +1,8 @@
 # Freela Clara — Playbook do negócio
 
-**Última revisão:** 20/12/2026  
+**Última revisão:** 21/12/2026  
 **Site:** https://freela-clara.deed.page/  
-**Status:** no ar, verificado, sem vendas ainda (receita registrada em 20/12/2026: 0,00 USDC).  
+**Status:** no ar, verificado, sem vendas ainda (receita registrada em 20–21/12/2026: 0,00 USD em USDC na Base e USDT na Polygon).  
 **Orçamento gasto até aqui:** R$ 0,00 de R$ 50,00.
 
 ---
@@ -41,16 +41,16 @@
 
 ---
 
-## 3. Status verificado em 20/12/2026
+## 3. Status verificado em 21/12/2026
 
-- **Site:** publicado no deed.page, versão `v5` (checkout com USDC na Base e USDT na Polygon), 35 URLs no sitemap. A versão anterior (`v4`) tinha 80 arquivos e ~3,3 MB.
+- **Site:** publicado no deed.page, versão `v7` (checkout com USDC na Base e USDT na Polygon), 80 arquivos, ~3,5 MB, 35 URLs no sitemap.
 - **Conteúdo:** 10 guias e 14 páginas de profissão (designer, desenvolvedor, social media, redator, fotógrafo, gestor de tráfego, videomaker, editor de vídeo, consultor, tradutor, arquiteto, professor particular, ilustrador e assistente virtual), com FAQ, dados estruturados e links para as ferramentas.
 - **Indexação:** IndexNow aceito para as 35 URLs (`api.indexnow.org` e Bing); o deed.page expõe `llms.txt`, `llms-full.txt` e versões `.md` de todas as páginas para buscadores e agentes de IA.
 - **Listagem:** aprovada na galeria **Explore** do deed.page (categoria “Apps & tools”, tags freelancer, mei, orcamento, contrato, pdf). Isso dá uma fonte pequena, mas real, de descoberta orgânica.
-- **Auditoria do site público:** 35 páginas do sitemap com status 200, título, description, canonical e um `<h1>`; 30 links internos verificados; nenhuma imagem quebrada; nenhum erro de console; página 404 correta; checkout com QR carregando e erro de hash inválido funcionando. O checkout também foi testado no navegador contra RPCs reais da Base com hash inexistente, retornando a mensagem correta de “ainda não encontramos”.
+- **Auditoria do site público:** 35 páginas do sitemap com status 200, título, description, canonical e um `<h1>`; 39 links internos verificados; nenhuma imagem quebrada; nenhum erro de console; página 404 correta; checkout com QR carregando e erro de hash inválido funcionando. Na aba Polygon, o contrato oficial é exibido e um hash inexistente consulta os RPCs reais da Polygon no navegador, retornando a mensagem correta de “ainda não encontramos essa transação na rede Polygon”.
 - **Verificação on-chain real:** `ops/verify-live.ts` aprovou 4 transações reais — 2 de USDC na Base e 2 de USDT na Polygon (com o destinatário real usado apenas como teste) — e recusou cada uma quando o valor exigido era 1 unidade maior.
 - **Pagamento:** endereço público `0x71d66f16243D85E1dE55D1e4ca0C011FEFE894b7` nas redes Base (USDC) e Polygon (USDT); saldo e receita recebida até o fechamento: **0,00 USD**; nenhuma venda.
-- **Visitas (7 dias, painel deed.page):** 1 visitante, 1 página vista, 90 robôs filtrados (94 visualizações no analytics, majoritariamente rastreadores). O tráfego humano ainda é essencialmente inexistente — é o gargalo número 1.
+- **Visitas (7 dias, painel deed.page):** 1 visitante, 1 página vista, 210 robôs filtrados (240 visualizações no analytics, majoritariamente rastreadores). O tráfego humano ainda é essencialmente inexistente — é o gargalo número 1.
 - **Loop de aquisição:** todo PDF gratuito leva no rodapé o endereço clicável `freela-clara.deed.page`; a calculadora tem botão de compartilhar o resultado no WhatsApp; as issues de suporte têm modelos prontos (suporte, acesso Pro e reembolso).
 - **Segredos:** carteira e token do deed.page fora do repositório, em `C:\dev\freela-clara-vault\` com ACL restrita; nenhum segredo no `dist` publicado.
 

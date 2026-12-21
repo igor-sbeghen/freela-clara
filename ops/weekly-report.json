@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T00:28:29.091Z",
+  "generatedAt": "2026-12-21T00:35:32.383Z",
   "product": "Freela Clara Pro",
   "priceUsd": 6.9,
   "priceUsdc": 6.9,
@@ -20,7 +20,7 @@
         "tokenAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
         "merchant": "0x71d66f16243D85E1dE55D1e4ca0C011FEFE894b7",
         "startBlock": 73097339,
-        "latestBlock": 73112607,
+        "latestBlock": 73114768,
         "rpc": "https://mainnet.base.org",
         "balanceUnits": "0",
         "balanceUsd": 0,
@@ -37,7 +37,7 @@
         "tokenAddress": "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
         "merchant": "0x71d66f16243D85E1dE55D1e4ca0C011FEFE894b7",
         "startBlock": 99404914,
-        "latestBlock": 99404914,
+        "latestBlock": 99405203,
         "rpc": "https://polygon.drpc.org",
         "balanceUnits": "0",
         "balanceUsd": 0,
@@ -63,7 +63,7 @@
     "totals": {
       "visitors": 1,
       "page_views": 1,
-      "filtered_bots": 160
+      "filtered_bots": 210
     },
     "pages": [
       {
@@ -113,7 +113,7 @@
         "date": "2026-12-21",
         "visitors": 0,
         "page_views": 0,
-        "filtered_bots": 70
+        "filtered_bots": 120
       }
     ],
     "upsell": {
@@ -134,7 +134,7 @@
     "csv_export": false,
     "accuracy": "Cookieless and unsampled. No raw IP and no full user agent are stored. A view is counted only when a function serves the HTML: a CDN cache hit is not counted. Counts sit in memory and flush about every 60 seconds or 2000 views: 1 Blob read and 1 Blob write per site per UTC day per flush, not per view. Views still in memory when an instance freezes are dropped. Two instances can flush the same day and the later write can drop the other's increment, so totals can under-count. Days are UTC. The password page is not a view.",
     "totals": {
-      "views": 203,
+      "views": 240,
       "bots": 0
     },
     "days": [
@@ -323,147 +323,147 @@
       },
       {
         "date": "2026-12-21",
-        "views": 109,
+        "views": 146,
         "paths": [
           {
             "path": "/",
-            "views": 7
+            "views": 10
           },
           {
             "path": "/conteudo",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/conteudo/como-calcular-preco-de-projeto",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/conteudo/como-cobrar-entrada-sinal-freelancer",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/conteudo/como-fazer-recibo-mei",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/conteudo/como-organizar-financas-de-freelancer",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/conteudo/como-reajustar-precos-freelancer-2027",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/conteudo/escopo-aberto-como-cobrar-extras",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/conteudo/modelo-de-contrato-de-prestacao-de-servicos",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/conteudo/modelo-de-orcamento-para-freelancers",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/conteudo/quanto-cobrar-por-hora-freelancer",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/conteudo/taxa-cartao-boleto-pix-no-preco-freelancer",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/contrato",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/orcamento",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/precificador",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/privacidade",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/pro",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/quanto-cobrar/arquiteto",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/quanto-cobrar/assistente-virtual",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/quanto-cobrar/consultor",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/quanto-cobrar/desenvolvedor",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/quanto-cobrar/designer",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/quanto-cobrar/editor-de-video",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/quanto-cobrar/fotografo",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/quanto-cobrar/gestor-de-trafego",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/quanto-cobrar/ilustrador",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/quanto-cobrar/professor-particular",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/quanto-cobrar/redator",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/quanto-cobrar/social-media",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/quanto-cobrar/tradutor",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/quanto-cobrar/videomaker",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/recibo",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/reembolso",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/suporte",
-            "views": 3
+            "views": 4
           },
           {
             "path": "/termos",
-            "views": 3
+            "views": 4
           }
         ],
         "referrers": [

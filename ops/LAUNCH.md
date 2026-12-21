@@ -1,7 +1,7 @@
 # Freela Clara — Lançamento e plano orgânico de 14 dias
 
 **Data do lançamento:** 20/12/2026  
-**Site:** https://freela-clara.deed.page/ (deploy `v5` no deed.page: checkout com USDC na Base e USDT na Polygon)  
+**Site:** https://freela-clara.deed.page/ (deploy `v7` no deed.page: checkout com USDC na Base e USDT na Polygon)  
 **Código:** https://github.com/igor-sbeghen/freela-clara (público; issues abertas para suporte, com modelos prontos)  
 **Galeria:** listagem “Freela Clara” aprovada em https://deed.page/explore (categoria Apps & tools)  
 **Indexação:** IndexNow submetido em 20/12/2026 para as 35 URLs do sitemap; `api.indexnow.org` e `bing.com/indexnow` responderam 200 na última rodada.  
@@ -23,7 +23,7 @@
 
 ## 2. Diagnóstico inicial
 
-- **Visitas:** 1 visitante e 1 página vista nos primeiros registros (7 dias), 90 robôs filtrados e 94 visualizações no analytics (quase todas de rastreadores). O deed.page já registra rastreadores de IA e buscadores; IndexNow foi aceito para 35 URLs. Ainda não há tráfego humano relevante.
+- **Visitas:** 1 visitante e 1 página vista nos primeiros registros (7 dias), 210 robôs filtrados e 240 visualizações no analytics (quase todas de rastreadores). O deed.page já registra rastreadores de IA e buscadores; IndexNow foi aceito para 35 URLs. Ainda não há tráfego humano relevante.
 - **Conversão:** não mensurável com 1 visita. Nenhum checkout aberto por visitante real até o fechamento. O checkout foi testado no navegador contra RPCs reais com hash inexistente e respondeu corretamente.
 - **Listagem:** aprovada na galeria Explore; pode gerar algumas visitas qualificadas, mas é uma fonte pequena.
 - **Conclusão:** o produto, o checkout e a base de conteúdo estão prontos; o trabalho dos próximos 14 dias é **distribuição orgânica e indexação**, sem confundir ausência de tráfego com falha de oferta.
@@ -38,6 +38,15 @@
 - Distribuição sem criação de contas: 3 pull requests abertos em listas colaborativas de ferramentas — `juniorabranches/ferramentas-uteis-gratuitas#3` (lista brasileira de ferramentas gratuitas para empreendedores), `gmartins-dev/links#39` (lista brasileira de recursos para devs, 400+ estrelas) e `kleogeos/awesome-freelance-tools#39` (lista internacional de ferramentas para freelancers). Todos descrevem com transparência o plano gratuito e o Pro opcional, sem links de afiliado.
 - Release `v1.0.0` publicada no GitHub com notas do produto e links para a documentação.
 - Listagem na galeria Explore atualizada para um título mais descritivo (“Freela Clara — orçamento, recibo e contrato em PDF”) e descrição com chamada para o teste gratuito; status permanece aprovado.
+
+### Rodada 3 — segunda opção de pagamento: USDT na Polygon (21/12/2026)
+
+- Checkout com abas **USDC · Base** (padrão) e **USDT · Polygon**, navegáveis por teclado (setas/Home/End), com valor, contrato oficial, taxa de rede (ETH ou POL), explorador (Basescan ou Polygonscan) e aviso de que o USDT da Polygon pode aparecer como **USDT0** na carteira (mesmo contrato `0xc2132D05D31c914a87C6611C10748AEb04B58e8F`, 6 casas). O endereço de recebimento é o mesmo EVM nas duas redes.
+- Prova local passa a gravar método e rede (`usdc-base`/`base` ou `usdt-polygon`/`polygon`); comprovantes antigos continuam válidos. Restauração por hash exige escolher a mesma rede do pagamento.
+- Termos, Privacidade, Reembolso, Suporte, FAQ da home, `/pro`, rodapé e modelos de issue atualizados: reembolso é devolvido na mesma rede e moeda do pagamento.
+- `ops/verify-live.ts` aprova transações reais nas duas redes (2 USDC na Base + 2 USDT na Polygon) e recusa subpagamento. `npm run ops:check` acompanha saldo e transferências por rede (`startBlocks` em `ops/revenue-config.json`).
+- RPCs da Polygon no navegador: `polygon.drpc.org` → `1rpc.io/matic` (o `polygon-rpc.com` retornou 401 e o publicnode responde 403 a hash inexistente). Para `eth_getLogs` em faixas grandes, os scripts de ops usam `logsRpcUrls` (publicnode).
+- Testes: 101 unitários (novos casos de USDT/Polygon e licença) e 24 E2E (novo fluxo de compra em USDT na Polygon com RPC mockado). `astro check` sem erros/avisos. Publicação no deed.page tem limite de 6 deploys por hora no plano Free — se ocorrer 429, aguardar o `retry_after`; logo após o deploy pode haver alguns segundos de cache antigo no edge (repetir a auditoria).
 
 ## 3. Plano de 14 dias (21/12/2026 a 03/01/2027)
 
