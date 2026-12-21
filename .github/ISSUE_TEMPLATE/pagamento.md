@@ -21,7 +21,7 @@ assignees: ""
 
 
 **Valor e rede utilizados**
-<!-- O correto é 6,90 USDC na rede Base. -->
+<!-- O correto é 6,90 USDC na rede Base ou 6,90 USDT na rede Polygon. Informe também a rede escolhida na janela. -->
 
 
 

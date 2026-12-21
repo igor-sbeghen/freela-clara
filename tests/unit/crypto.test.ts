@@ -149,6 +149,50 @@ describe('evaluateReceipt', () => {
     expect(result.status).toBe('pending');
     expect(result.code).toBe('not_found');
   });
+
+  it('avalia pagamento em USDT na Polygon com mensagens e explorador específicos', () => {
+    const polygonUsdt = '0xc2132D05D31c914a87C6611C10748AEb04B58e8F';
+    const receipt = makeReceipt({ logs: [transferLog(SENDER, MERCHANT, 6_900_000n, polygonUsdt)] });
+    const result = evaluateReceipt(
+      receipt,
+      {
+        ...base,
+        usdcAddress: polygonUsdt,
+        tokenSymbol: 'USDT',
+        networkName: 'Polygon',
+        explorerBase: 'https://polygonscan.com',
+      },
+      TX,
+    );
+    expect(result.status).toBe('paid');
+    expect(result.receivedUnits).toBe('6900000');
+    expect(result.message).toContain('6,90 USDT');
+    expect(result.message).toContain('Polygon');
+    expect(result.explorerUrl).toBe(`https://polygonscan.com/tx/${TX}`);
+  });
+
+  it('recusa transação da Base ao verificar como Polygon (token errado)', () => {
+    const polygonUsdt = '0xc2132D05D31c914a87C6611C10748AEb04B58e8F';
+    const result = evaluateReceipt(
+      makeReceipt(),
+      {
+        ...base,
+        usdcAddress: polygonUsdt,
+        tokenSymbol: 'USDT',
+        networkName: 'Polygon',
+        explorerBase: 'https://polygonscan.com',
+      },
+      TX,
+    );
+    expect(result.status).toBe('failed');
+    expect(result.code).toBe('insufficient');
+    expect(result.message).toContain('USDT');
+    expect(result.message).toContain('Polygon');
+  });
+
+  it('formata rótulo com o símbolo do token escolhido', () => {
+    expect(formatUsdcLabel(6_900_000n, 'USDT')).toBe('6,90 USDT');
+  });
 });
 
 function mockFetch(handlers: Record<string, (method: string, params: unknown[]) => unknown>) {

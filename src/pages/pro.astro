@@ -4,14 +4,14 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import FaqList from '../components/FaqList.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { PAYMENT_CONFIG } from '../config/payment';
+import { PAYMENT_CONFIG, PAYMENT_NETWORKS } from '../config/payment';
 import { breadcrumbSchema, faqSchema } from '../lib/seo';
 
 const price = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(PAYMENT_CONFIG.priceUsdc);
 
 const title = 'Freela Clara Pro: contrato e PDFs sem marca por US$ 6,90';
 const description =
-  'Contrato de prestação de serviços completo, orçamentos e recibos sem marca e relatório de preço em PDF. Pagamento único de US$ 6,90 em USDC na Base.';
+  'Contrato de prestação de serviços, orçamentos e recibos sem marca e relatório de preço em PDF. Pagamento único de US$ 6,90 em USDC na Base ou USDT na Polygon.';
 
 const crumbs = [{ label: 'Início', href: '/' }, { label: 'Pro' }];
 
@@ -27,24 +27,24 @@ const faqs = [
       'Não. O Pro é um pagamento único de US$ 6,90, sem assinatura, sem renovação automática e sem cobranças recorrentes. Você paga uma vez e usa neste navegador enquanto ele existir.',
   },
   {
-    question: 'Por que o pagamento é em USDC na rede Base?',
+    question: 'Por que o pagamento é em cripto (USDC na Base ou USDT na Polygon)?',
     answer:
-      'Para manter o preço baixo e liberar o acesso de forma automática, sem intermediários e sem precisar guardar dados de cartão, recebemos em USDC na rede Base. Hoje esse é o único meio de pagamento do Pro. Se você não tem carteira ou ETH para a taxa de rede, o Pro não é indicado para você neste momento.',
+      'Para manter o preço baixo e liberar o acesso de forma automática, sem intermediários e sem guardar dados de cartão, recebemos stablecoins lastreadas em dólar: USDC na rede Base ou USDT na rede Polygon. Esses são os únicos meios de pagamento do Pro hoje. Se você não tem carteira compatível ou o token da taxa de rede (ETH na Base ou POL na Polygon), o Pro não é indicado para você neste momento.',
   },
   {
-    question: 'O que é USDC e eu preciso ter ETH?',
+    question: 'O que são USDC e USDT? Preciso de ETH ou POL?',
     answer:
-      'USDC é uma stablecoin lastreada em dólar, emitida pela Circle. Na rede Base, ela é identificada pelo contrato oficial 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913. Você precisa de um pouquinho de ETH na rede Base para pagar a taxa de rede da transferência. O Freela Clara não custodia, não converte e não intermedeia criptoativos.',
+      'São stablecoins lastreadas em dólar. O USDC na rede Base usa o contrato oficial 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913. O USDT na rede Polygon usa o contrato 0xc2132D05D31c914a87C6611C10748AEb04B58e8F (na carteira pode aparecer como USDT0; é o mesmo endereço). Você precisa de um pouquinho de ETH na Base ou de POL na Polygon para pagar a taxa de rede. O Freela Clara não custodia, não converte e não intermedeia criptoativos.',
   },
   {
     question: 'Como o acesso é liberado? Preciso criar conta?',
     answer:
-      'Não há conta nem login. Depois de enviar os USDC, você cola o hash da transação na janela de pagamento. O site confere direto na blockchain, pela rede Base, se o valor chegou à carteira do Freela Clara e libera o Pro automaticamente neste navegador. Guarde o hash: em outro navegador ou aparelho, informe-o na opção de restaurar acesso.',
+      'Não há conta nem login. Depois de enviar o valor, escolha a mesma rede na janela de pagamento e cole o hash da transação. O site confere direto na blockchain se o valor chegou à carteira do Freela Clara e libera o Pro automaticamente neste navegador. Guarde o hash: em outro navegador ou aparelho, selecione a rede que usou e informe-o na opção de restaurar acesso.',
   },
   {
     question: 'E se eu me arrepender da compra?',
     answer:
-      'Você pode desistir em até 7 dias corridos, conforme o artigo 49 do Código de Defesa do Consumidor, e também tem proteção para defeitos do produto. Pedidos de reembolso são feitos pelo canal de suporte, sem necessidade de justificativa, e a devolução é feita em USDC na rede Base para a carteira pagadora, em até 5 dias úteis, conforme a Política de Reembolso. Não há reembolso automático por fraude ou envio em rede errada.',
+      'Você pode desistir em até 7 dias corridos, conforme o artigo 49 do Código de Defesa do Consumidor, e também tem proteção para defeitos do produto. Pedidos de reembolso são feitos pelo canal de suporte, sem necessidade de justificativa, e a devolução é feita na mesma rede e moeda do pagamento (USDC na Base ou USDT na Polygon) para a carteira pagadora, em até 5 dias úteis, conforme a Política de Reembolso. Não há reembolso automático por fraude ou envio em rede errada.',
   },
   {
     question: 'O contrato gerado substitui um advogado?',
@@ -69,7 +69,7 @@ const schema = [
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
       url: 'https://freela-clara.deed.page/pro',
-      description: 'Pagamento único em USDC na rede Base.',
+      description: 'Pagamento único em USDC na rede Base ou USDT na rede Polygon.',
     },
   },
 ];
@@ -83,8 +83,8 @@ const schema = [
         <span class="eyebrow">Freela Clara Pro</span>
         <h1>Pague uma vez. Use sempre.</h1>
         <p>
-          O contrato completo, PDFs sem marca e o relatório de precificação em PDF, com pagamento único em USDC na
-          rede Base. Sem assinatura, sem login e sem mensalidade.
+          O contrato completo, PDFs sem marca e o relatório de precificação em PDF, com pagamento único em USDC na rede
+          Base ou USDT na rede Polygon. Sem assinatura, sem login e sem mensalidade.
         </p>
       </div>
 
@@ -104,7 +104,7 @@ const schema = [
           </div>
           <p class="price-brl">
             ≈ R$ {PAYMENT_CONFIG.priceBrlReference} na referência em reais. O valor exato em reais depende do câmbio e
-            da cotação do USDC no momento da compra.
+            da cotação da stablecoin (USDC ou USDT) no momento da compra.
           </p>
 
           <ul class="check-list">
@@ -125,30 +125,30 @@ const schema = [
             <a class="btn btn-lime btn-lg btn-block" href="/contrato">Ir para o contrato <Icon name="arrow-right" /></a>
           </div>
           <p class="price-fine">
-            USDC na rede Base · pagamento único · garantia de 7 dias (<a href="/reembolso">política de reembolso</a>)
+            USDC na Base ou USDT na Polygon · pagamento único · garantia de 7 dias (<a href="/reembolso">política de reembolso</a>)
           </p>
         </div>
 
         <div class="pay-explain">
           <h2>Como funciona o pagamento</h2>
           <p>
-            O Pro é vendido em <strong>USDC</strong>, uma stablecoin lastreada em dólar. O pagamento vai direto para a
-            carteira do Freela Clara, sem intermediários, e o acesso é liberado automaticamente após a confirmação na
-            blockchain.
+            O Pro é vendido em <strong>stablecoins lastreadas em dólar</strong>: USDC na rede Base ou USDT na rede
+            Polygon. O pagamento vai direto para a carteira do Freela Clara, sem intermediários, e o acesso é liberado
+            automaticamente após a confirmação na blockchain.
           </p>
           <ol class="pay-how">
             <li>
               <span class="step-badge" aria-hidden="true">1</span>
               <div>
-                <strong>Envie {price} USDC pela rede Base</strong>
-                <span>Copie o endereço e o valor exato na janela de pagamento. A rede cobra uma taxa mínima em ETH, paga por você.</span>
+                <strong>Escolha a rede e envie {price} em USDC (Base) ou USDT (Polygon)</strong>
+                <span>Copie o endereço e o valor exato na janela de pagamento. A rede cobra uma taxa mínima em ETH (Base) ou POL (Polygon), paga por você.</span>
               </div>
             </li>
             <li>
               <span class="step-badge" aria-hidden="true">2</span>
               <div>
                 <strong>Copie o hash da transação</strong>
-                <span>Ele começa com 0x e tem 66 caracteres. Você encontra o hash na sua carteira ou no Basescan.</span>
+                <span>Ele começa com 0x e tem 66 caracteres. Você encontra o hash na sua carteira ou no explorador da rede (Basescan ou Polygonscan).</span>
               </div>
             </li>
             <li>
@@ -161,15 +161,17 @@ const schema = [
           </ol>
 
           <div class="pay-warning">
-            <strong>Antes de enviar:</strong> confira a rede Base e o contrato oficial do USDC
-            ({PAYMENT_CONFIG.usdcAddress}). Enviar por outra rede ou outro token pode resultar em perda do valor, sem
-            possibilidade de recuperação por nós. Nunca pedimos sua frase-semente.
+            <strong>Antes de enviar:</strong> confira na janela de pagamento a rede e o contrato oficial do token — USDC na
+            Base ({PAYMENT_CONFIG.usdcAddress}) ou USDT na Polygon ({PAYMENT_NETWORKS['polygon-usdt'].tokenAddress}, que
+            pode aparecer como USDT0 na carteira). Enviar por outra rede ou outro token pode resultar em perda do valor,
+            sem possibilidade de recuperação por nós. Nunca pedimos sua frase-semente.
           </div>
 
           <div class="pay-links">
             <button type="button" data-open-checkout>Comprar agora</button>
             <button type="button" data-restore-access>Já paguei antes? Restaurar acesso</button>
-            <a href={PAYMENT_CONFIG.walletUrl} target="_blank" rel="noopener noreferrer">Ver carteira no Basescan <Icon name="external-link" /></a>
+            <a href={PAYMENT_CONFIG.walletUrl} target="_blank" rel="noopener noreferrer">Carteira no Basescan <Icon name="external-link" /></a>
+            <a href={PAYMENT_NETWORKS['polygon-usdt'].walletUrl} target="_blank" rel="noopener noreferrer">Carteira no Polygonscan <Icon name="external-link" /></a>
             <a href="/exemplos/contrato-pro.pdf" target="_blank" rel="noopener">Ver contrato de exemplo (PDF)</a>
             <a href="/exemplos/relatorio-preco-pro.pdf" target="_blank" rel="noopener">Ver relatório de exemplo (PDF)</a>
           </div>

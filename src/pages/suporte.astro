@@ -49,7 +49,7 @@ const toc = [
     <li>Se a dúvida for sobre preço, orçamento, recibo, contrato ou Pro, veja se ela já está respondida nas <a href="/#faq">perguntas frequentes</a> ou na <a href="/pro">página do Pro</a>.</li>
     <li>Se um PDF não foi gerado, confira se o navegador permite downloads e se há espaço em disco; tente novamente em uma janela anônima ou em outro navegador atualizado.</li>
     <li>Se os dados preenchidos sumiram, eles ficam salvos apenas no armazenamento local do navegador: verifique se você está no mesmo navegador, no mesmo perfil e se os dados do site não foram limpos.</li>
-    <li>Se o pagamento não foi reconhecido, aguarde alguns segundos e verifique novamente; confirme se a rede era a Base e se o valor foi de pelo menos 6,90 USDC para o endereço exibido.</li>
+    <li>Se o pagamento não foi reconhecido, aguarde alguns segundos e verifique novamente; confirme se a rede selecionada na janela (Base, em USDC, ou Polygon, em USDT) é a mesma do envio e se o valor foi de pelo menos 6,90 do token para o endereço exibido.</li>
   </ul>
 
   <h2 id="bug">3. Como relatar um problema</h2>
@@ -67,13 +67,13 @@ const toc = [
 
   <h2 id="pagamento">4. Problemas com pagamento ou acesso ao Pro</h2>
   <p>
-    O Pro é liberado ao colar o hash da transação na janela de pagamento. Se você pagou e o acesso não foi liberado,
-    abra uma issue com o título <strong>“Acesso Pro — [primeiros 8 caracteres do hash]”</strong> e informe:
+    O Pro é liberado ao escolher a rede do pagamento e colar o hash da transação na janela de pagamento. Se você pagou e
+    o acesso não foi liberado, abra uma issue com o título <strong>“Acesso Pro — [primeiros 8 caracteres do hash]”</strong> e informe:
   </p>
   <ul>
     <li>o hash completo da transação (somente ele, sem dados pessoais);</li>
     <li>a data e o horário aproximados do envio;</li>
-    <li>o valor e a rede utilizados (deve ser USDC na rede Base);</li>
+    <li>o valor, a rede e o token utilizados (6,90 USDC na rede Base ou 6,90 USDT na rede Polygon);</li>
     <li>o que aparece na tela ao clicar em “Verificar pagamento” (ex.: “ainda não encontramos”, “valor insuficiente”, “erro de conexão”).</li>
   </ul>
   <p>

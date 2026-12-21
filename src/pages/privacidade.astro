@@ -18,7 +18,7 @@ const toc = [
 
 <LegalLayout
   title="Política de privacidade do Freela Clara"
-  description="Política de privacidade do Freela Clara: dados salvos no seu navegador, pagamento em USDC na Base, hospedagem, RPCs, direitos previstos na LGPD e contato."
+  description="Política de privacidade do Freela Clara: dados salvos no seu navegador, pagamento em USDC na Base ou USDT na Polygon, hospedagem, RPCs, direitos da LGPD e contato."
   canonicalPath="/privacidade"
   h1="Política de privacidade"
   lead="O Freela Clara foi desenhado para funcionar sem conta e sem guardar os seus documentos. Esta política explica, de forma direta, o que fica no seu navegador, o que passa por terceiros e quais são os seus direitos."
@@ -28,8 +28,8 @@ const toc = [
   <p>
     <strong>Resumo:</strong> seus dados de perfil, seus documentos e o controle do Pro ficam no armazenamento local do
     seu navegador. Nós não mantemos cadastro, banco de dados de clientes nem recebemos o conteúdo dos seus documentos.
-    Quando você paga ou restaura o Pro, o hash da transação é consultado em provedores públicos de RPC da rede Base, e
-    os dados da transferência ficam públicos na blockchain. A hospedagem e outros provedores podem registrar dados
+    Quando você paga ou restaura o Pro, o hash da transação é consultado em provedores públicos de RPC da rede escolhida
+    (Base ou Polygon), e os dados da transferência ficam públicos na blockchain. A hospedagem e outros provedores podem registrar dados
     técnicos de acesso, como endereço IP, para funcionar e proteger o serviço.
   </p>
 
@@ -69,16 +69,17 @@ const toc = [
 
   <h2 id="pagamento">3. Pagamento e blockchain</h2>
   <p>
-    O Pro é pago em USDC na rede Base, diretamente para uma carteira de titularidade do Freela Clara. Não pedimos dados
-    de cartão, não processamos pagamentos por instituição financeira e não custodiamos criptoativos. Para verificar o
-    pagamento, o site envia o hash da transação a provedores públicos de RPC da rede Base, que retornam dados públicos
-    do recibo da transação (status, eventuais transferências de USDC para a carteira informada, bloco e confirmações).
+    O Pro é pago em USDC na rede Base ou USDT na rede Polygon, diretamente para uma carteira de titularidade do Freela
+    Clara. Não pedimos dados de cartão, não processamos pagamentos por instituição financeira e não custodiamos
+    criptoativos. Para verificar o pagamento, o site envia o hash da transação a provedores públicos de RPC da rede
+    correspondente (Base ou Polygon), que retornam dados públicos do recibo da transação (status, eventuais
+    transferências do token para a carteira informada, bloco e confirmações).
   </p>
   <p>
     A transação fica registrada permanentemente em blockchain pública e pode incluir carteira remetente e destinatária,
     valor, data, taxa de rede e outros metadados. Esses dados são públicos e não podem ser apagados por nós. Não inclua
     dados pessoais em campos livres de transações ou em mensagens de suporte. Guardamos localmente no seu navegador
-    apenas o hash, o valor recebido e a data da ativação; não mantemos uma base própria de pagadores.
+    apenas o hash, o valor recebido, a rede/método e a data da ativação; não mantemos uma base própria de pagadores.
   </p>
 
   <h2 id="terceiros">4. Hospedagem, RPC e outros terceiros</h2>
@@ -88,8 +89,8 @@ const toc = [
   </p>
   <ul>
     <li><strong>Hospedagem — deed.page (Avatar 8 LLC):</strong> serve os arquivos do site e pode registrar dados técnicos de acesso, como endereço IP, data e hora, URL solicitada, tipo de navegador e origem do acesso, para entregar e proteger o serviço. O deed.page oferece ao proprietário do site contagens sem cookies (visualizações por dia, caminhos mais acessados, domínios de referência e famílias de robôs de IA), sem armazenar IPs completos nem user agents completos, conforme a política do próprio provedor.</li>
-    <li><strong>Provedores públicos de RPC da rede Base:</strong> recebem o hash da transação e dados técnicos da sua conexão (como IP e user agent) quando você clica em “Verificar pagamento”. São usados para ler o recibo da transação na blockchain.</li>
-    <li><strong>Blockchain da Base e exploradores (Basescan):</strong> registram publicamente as transações. Ao clicar em links para o Basescan, você passa a se submeter à política do explorador.</li>
+    <li><strong>Provedores públicos de RPC das redes Base e Polygon:</strong> recebem o hash da transação e dados técnicos da sua conexão (como IP e user agent) quando você clica em “Verificar pagamento”. São usados para ler o recibo da transação na blockchain correspondente.</li>
+    <li><strong>Blockchains da Base e da Polygon e exploradores (Basescan e Polygonscan):</strong> registram publicamente as transações. Ao clicar em links para esses exploradores, você passa a se submeter à política do explorador.</li>
     <li><strong>GitHub:</strong> hospeda o código-fonte e o canal de suporte por issues. Ao abrir uma issue ou acessar o repositório, você se submete aos termos e à política do GitHub. Issues são públicas.</li>
     <li><strong>Provedores de fontes e bibliotecas:</strong> as fontes e bibliotecas usadas no site são servidas a partir do próprio site; não há chamadas a CDNs de terceiros para carregar fontes.</li>
   </ul>
@@ -159,7 +160,7 @@ const toc = [
   <h2 id="internacional">9. Transferência internacional</h2>
   <p>
     O Freela Clara é acessado no Brasil, mas a hospedagem (deed.page, operado por Avatar 8 LLC), o GitHub, os provedores
-    de RPC e a rede Base podem processar dados técnicos em servidores localizados no exterior. Ao usar o site, você está
+    de RPC e as redes Base e Polygon podem processar dados técnicos em servidores localizados no exterior. Ao usar o site, você está
     ciente de que esses terceiros podem realizar transferência internacional de dados nos termos das políticas deles e
     da LGPD (artigo 33). Não enviamos seus documentos ou dados de perfil a esses terceiros; o que pode circular
     internacionalmente são dados técnicos de acesso e o hash público da transação, conforme descrito acima.

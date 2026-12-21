@@ -25,7 +25,7 @@ assignees: ""
 
 
 
-**Endereço para receber o reembolso em USDC na rede Base**
-<!-- Opcional. Se deixar em branco, devolvemos para a mesma carteira que pagou. Confira o endereço com atenção. -->
+**Rede usada no pagamento (Base, em USDC, ou Polygon, em USDT) e endereço para receber o reembolso**
+<!-- O endereço é opcional. Se deixar em branco, devolvemos na mesma rede e moeda para a carteira que pagou. Confira o endereço com atenção. -->
 
 

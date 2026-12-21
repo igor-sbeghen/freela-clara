@@ -31,11 +31,11 @@
 | Plano | Preço | O que inclui | Papel na jornada |
 | --- | --- | --- | --- |
 | Grátis | R$ 0 | Calculadora completa; orçamento e recibo em PDF com rodapé “Feito com Freela Clara · versão gratuita” | Aquisição, utilidade e loop viral: cada PDF grátis enviado a um cliente leva a marca |
-| Pro vitalício | **US$ 6,90** (≈ R$ 39 na referência; ≈ R$ 39,20 a US$ 5,68) em USDC na rede Base, pagamento único | Contrato completo; orçamento e recibo sem marca; relatório de precificação; uso ilimitado; atualizações | Monetização principal |
+| Pro vitalício | **US$ 6,90** (≈ R$ 39 na referência; ≈ R$ 39,20 a US$ 5,68) em USDC na rede Base ou USDT na rede Polygon, pagamento único | Contrato completo; orçamento e recibo sem marca; relatório de precificação; uso ilimitado; atualizações | Monetização principal |
 | Futuro (não implementado) | A validar | “Kit Profissional” com modelos por nicho, guia de escopo e licenças em lote para contabilidades/comunidades | Aumento de ticket depois de validar demanda |
 
 **Regras de preço.**
-- Não esconder o pagamento em cripto: a home, o FAQ e a página `/pro` explicam USDC, rede Base, necessidade de ETH para taxa e riscos. Isso filtra curiosos e reduz frustração/refund.
+- Não esconder o pagamento em cripto: a home, o FAQ e a página `/pro` explicam USDC na Base, USDT na Polygon (contrato que pode aparecer como USDT0 na carteira), necessidade de ETH ou POL para taxa e riscos. Isso filtra curiosos e reduz frustração/refund.
 - Não dar desconto antes de ter sinal de demanda; preço baixo não resolve falta de tráfego.
 - Não criar escassez falsa, depoimento falso, número de clientes inventado ou “de R$ 197 por R$ 37”.
 
@@ -43,13 +43,13 @@
 
 ## 3. Status verificado em 20/12/2026
 
-- **Site:** publicado no deed.page, versão `v4`, 80 arquivos, ~3,3 MB, 35 URLs no sitemap.
+- **Site:** publicado no deed.page, versão `v5` (checkout com USDC na Base e USDT na Polygon), 35 URLs no sitemap. A versão anterior (`v4`) tinha 80 arquivos e ~3,3 MB.
 - **Conteúdo:** 10 guias e 14 páginas de profissão (designer, desenvolvedor, social media, redator, fotógrafo, gestor de tráfego, videomaker, editor de vídeo, consultor, tradutor, arquiteto, professor particular, ilustrador e assistente virtual), com FAQ, dados estruturados e links para as ferramentas.
 - **Indexação:** IndexNow aceito para as 35 URLs (`api.indexnow.org` e Bing); o deed.page expõe `llms.txt`, `llms-full.txt` e versões `.md` de todas as páginas para buscadores e agentes de IA.
 - **Listagem:** aprovada na galeria **Explore** do deed.page (categoria “Apps & tools”, tags freelancer, mei, orcamento, contrato, pdf). Isso dá uma fonte pequena, mas real, de descoberta orgânica.
 - **Auditoria do site público:** 35 páginas do sitemap com status 200, título, description, canonical e um `<h1>`; 30 links internos verificados; nenhuma imagem quebrada; nenhum erro de console; página 404 correta; checkout com QR carregando e erro de hash inválido funcionando. O checkout também foi testado no navegador contra RPCs reais da Base com hash inexistente, retornando a mensagem correta de “ainda não encontramos”.
-- **Verificação on-chain real:** `ops/verify-live.ts` aprovou 2 transações USDC reais na Base (com o destinatário real usado apenas como teste) e recusou o mesmo pagamento quando o valor exigido era 1 unidade maior.
-- **Pagamento:** endereço público `0x71d66f16243D85E1dE55D1e4ca0C011FEFE894b7`; saldo e receita recebida até o fechamento: **0,00 USDC**; nenhuma venda.
+- **Verificação on-chain real:** `ops/verify-live.ts` aprovou 4 transações reais — 2 de USDC na Base e 2 de USDT na Polygon (com o destinatário real usado apenas como teste) — e recusou cada uma quando o valor exigido era 1 unidade maior.
+- **Pagamento:** endereço público `0x71d66f16243D85E1dE55D1e4ca0C011FEFE894b7` nas redes Base (USDC) e Polygon (USDT); saldo e receita recebida até o fechamento: **0,00 USD**; nenhuma venda.
 - **Visitas (7 dias, painel deed.page):** 1 visitante, 1 página vista, 90 robôs filtrados (94 visualizações no analytics, majoritariamente rastreadores). O tráfego humano ainda é essencialmente inexistente — é o gargalo número 1.
 - **Loop de aquisição:** todo PDF gratuito leva no rodapé o endereço clicável `freela-clara.deed.page`; a calculadora tem botão de compartilhar o resultado no WhatsApp; as issues de suporte têm modelos prontos (suporte, acesso Pro e reembolso).
 - **Segredos:** carteira e token do deed.page fora do repositório, em `C:\dev\freela-clara-vault\` com ACL restrita; nenhum segredo no `dist` publicado.
@@ -61,21 +61,21 @@
 ### 4.1 Antes da primeira venda (zero ação humana)
 
 1. Comprador abre `/pro` ou uma ação bloqueada (contrato) e clica em comprar.
-2. Envia 6,90 USDC pela rede Base para a carteira do Freela Clara, pagando a taxa de rede em ETH.
-3. Cola o hash da transação. O site verifica em RPCs públicos se houve transferência de pelo menos 6,90 USDC para a carteira, com 2 confirmações, e ativa o Pro no navegador.
-4. O valor fica em USDC na carteira autocustodiada. O comprador baixa os PDFs; nenhum funcionário ou servidor nosso participa.
+2. Escolhe a rede na janela de pagamento e envia 6,90 USDC pela Base (taxa em ETH) ou 6,90 USDT pela Polygon (taxa em POL) para a carteira do Freela Clara. O endereço EVM é o mesmo nas duas redes.
+3. Cola o hash da transação. O site verifica em RPCs públicos da rede escolhida se houve transferência de pelo menos 6,90 do token oficial para a carteira, com 2 confirmações, e ativa o Pro no navegador.
+4. O valor fica em stablecoins na carteira autocustodiada (USDC e/ou USDT conforme a rede do pagamento). O comprador baixa os PDFs; nenhum funcionário ou servidor nosso participa.
 
 ### 4.2 Conversão para BRL e pró-labore (exige o titular — KYC)
 
-O Freela Clara não custodia, não converte e não intermedeia criptoativos. Para transformar USDC em reais e pagar pró-labore, o titular precisa, uma única vez:
+O Freela Clara não custodia, não converte e não intermedeia criptoativos. Para transformar as stablecoins recebidas em reais e pagar pró-labore, o titular precisa, uma única vez:
 
-1. Abrir conta em uma exchange/corretora brasileira ou global que aceite depósito em **USDC na rede Base** e permita saque para conta bancária brasileira (verificar rede suportada antes de enviar; algumas corretoras brasileiras podem não listar a rede Base — nesse caso, usar uma corretora global com KYC ou uma ponte de rede suportada, avaliando custos).
+1. Abrir conta em uma exchange/corretora brasileira ou global que aceite depósito em **USDC na rede Base** e/ou **USDT na rede Polygon** e permita saque para conta bancária brasileira (verificar rede suportada antes de enviar; algumas corretoras brasileiras podem não listar a Base — nesse caso, usar uma corretora global com KYC ou uma ponte de rede suportada, avaliando custos).
 2. Concluir o KYC (documento, selfie, dados bancários). Isso não é terceirizável a um agente e é a única etapa que impede o fluxo 100% autônomo até o pró-labore.
-3. Enviar o USDC da carteira do Freela Clara (rede Base) para o endereço de depósito da exchange, sempre conferindo rede e endereço.
-4. Vender USDC por BRL e transferir o valor para a conta bancária do titular.
+3. Enviar o USDC (rede Base) e/ou o USDT (rede Polygon) da carteira do Freela Clara para o endereço de depósito da exchange, sempre conferindo rede e endereço.
+4. Vender as stablecoins por BRL e transferir o valor para a conta bancária do titular.
 5. Registrar a operação para fins de IR/impostos e separar uma reserva para tributos sobre a atividade (confirmar com contador). O pró-labore é a retirada periódica desse caixa após reservar tributos e uma reserva de reembolso.
 
-**Recomendação de rotina:** converter somente quando houver um valor que justifique a taxa fixa da exchange (por exemplo, a cada 5–10 vendas ou mensalmente) e manter uma reserva em USDC equivalente a 2–3 reembolsos para honrar a garantia de 7 dias sem depender de nova venda.
+**Recomendação de rotina:** converter somente quando houver um valor que justifique a taxa fixa da exchange (por exemplo, a cada 5–10 vendas ou mensalmente) e manter uma reserva em stablecoins equivalente a 2–3 reembolsos para honrar a garantia de 7 dias sem depender de nova venda.
 
 **Chaves e segurança.** A chave privada da carteira está em `C:\dev\freela-clara-vault\merchant-wallet.json`. Quem tiver acesso a esse arquivo controla os fundos. Faça backup offline em pelo menos dois locais seguros; nunca envie o arquivo por mensagem, e-mail, issue ou repositório. Para valores maiores, considerar migrar para carteira hardware/multisig e atualizar `src/config/payment.ts` (endereço público) — nesse caso, pagamentos antigos continuam válidos porque o comprovante local já foi ativado; novas verificações usarão o novo endereço.
 
@@ -85,7 +85,7 @@ O Freela Clara não custodia, não converte e não intermedeia criptoativos. Par
 
 O produto está pronto; o desafio é distribuição. Sem audiência e sem verba de mídia, o crescimento inicial é lento e composto. As alavancas, em ordem de prioridade:
 
-1. **SEO de cauda longa e utilidade real.** 23 URLs já publicadas (home, 4 ferramentas, Pro, 6 guias, 6 profissões, conteúdo, 4 páginas legais, suporte, 404). Cada página tem título/description próprios, canonical, JSON-LD, links internos e CTA para a ferramenta. O próximo passo é medir indexação e ampliar apenas conteúdo que responda a dúvidas reais (ex.: “quanto cobrar por dia”, “recibo para MEI”, “contrato de design”, “como reajustar preço”).
+1. **SEO de cauda longa e utilidade real.** 35 URLs já publicadas (home, 4 ferramentas, Pro, 10 guias, 14 profissões, índice de conteúdo, 4 páginas legais, suporte). Cada página tem título/description próprios, canonical, JSON-LD, links internos e CTA para a ferramenta. O próximo passo é medir indexação e ampliar apenas conteúdo que responda a dúvidas reais (ex.: “quanto cobrar por dia”, “recibo para MEI”, “contrato de design”, “como reajustar preço”).
 2. **Loop do PDF grátis.** Todo orçamento/recibo gratuito enviado a um cliente leva o rodapé “Feito com Freela Clara · versão gratuita”. É publicidade orgânica, contextual e não intrusiva. Não remova esse rodapé do plano grátis.
 3. **Galeria Explore do deed.page.** Já aprovada. Monitorar se aparece em `/explore` e se gera visitas/referrer `deed.page`.
 4. **IndexNow e sitemap.** Submissão das URLs novas a cada publicação (IndexNow é gratuito e sem conta). O Google depende de rastreamento orgânico do sitemap; Search Console exigiria uma conta do titular.
@@ -103,15 +103,15 @@ O produto está pronto; o desafio é distribuição. Sem audiência e sem verba 
 
 - **Canal oficial:** issues em https://github.com/igor-sbeghen/freela-clara/issues (público). Nunca pedir senha, chave privada ou frase-semente; nunca publicar dados de clientes.
 - **Bug/PDF:** pedir página, navegador, passos e mensagem de erro; reproduzir localmente com dados fictícios.
-- **Pagamento não reconhecido:** pedir apenas hash, valor, rede e mensagem exibida; conferir on-chain com `npm run ops:check` e/ou `verifyUsdcPayment`. Se o pagamento chegou e o acesso não liberou, orientar restaurar pelo hash; se persistir, gerar nova tentativa ou reembolsar.
+- **Pagamento não reconhecido:** pedir apenas hash, valor, rede (Base ou Polygon), token e mensagem exibida; conferir on-chain com `npm run ops:check` e/ou `verifyUsdcPayment` com o contrato/RPCs da rede informada. Se o pagamento chegou e o acesso não liberou, orientar restaurar pelo hash escolhendo a mesma rede; se persistir, gerar nova tentativa ou reembolsar.
 - **Rede/token errado:** não houve compra concluída; explicar com empatia que não recebemos os fundos e que a blockchain é irreversível; não prometer recuperação.
-- **Reembolso (CDC art. 49):** até 7 dias, sem justificativa. Pedir hash + frase explícita de desistência. Confirmar que o pagamento é nosso, enviar de volta o valor integral em USDC na rede Base para a carteira pagadora (ou endereço indicado) em até 5 dias úteis, cobrindo a taxa de rede do reembolso. Registrar a transação de devolução. Não fazer perguntas invasivas nem exigir dados pessoais.
+- **Reembolso (CDC art. 49):** até 7 dias, sem justificativa. Pedir hash + frase explícita de desistência. Confirmar que o pagamento é nosso, enviar de volta o valor integral na mesma rede e moeda do pagamento — USDC na Base ou USDT na Polygon — para a carteira pagadora (ou endereço indicado) em até 5 dias úteis, cobrindo a taxa de rede do reembolso. Registrar a transação de devolução. Não fazer perguntas invasivas nem exigir dados pessoais.
 - **Defeito:** corrigir ou reembolsar; se for bug, criar teste que reproduza antes de fechar a issue.
 - **Reclamação sobre contrato/consultoria:** reafirmar que é modelo editável, não é parecer jurídico, e que o contrato é entre usuário e cliente.
 
 **Macro de resposta a reembolso (issue pública):**
 
-> Olá! Recebemos o pedido de reembolso da transação `0x…`. Confirmamos o recebimento de X USDC na rede Base. Vamos devolver o valor integral em USDC para a carteira pagadora (ou para o endereço que você indicar) em até 5 dias úteis, conforme a Política de Reembolso. Assim que o envio for feito, publicamos o hash da devolução aqui. Obrigado por avisar.
+> Olá! Recebemos o pedido de reembolso da transação `0x…`. Confirmamos o recebimento de X USDC na rede Base [ou X USDT na rede Polygon]. Vamos devolver o valor integral na mesma rede e moeda para a carteira pagadora (ou para o endereço que você indicar) em até 5 dias úteis, conforme a Política de Reembolso. Assim que o envio for feito, publicamos o hash da devolução aqui. Obrigado por avisar.
 
 ---
 
@@ -121,9 +121,9 @@ O produto está pronto; o desafio é distribuição. Sem audiência e sem verba 
 | --- | --- | --- | --- |
 | Sem tráfego / sem vendas | Alta no curto prazo | Alto | SEO contínuo, loop do PDF, Explore, GitHub, parcerias; não confundir falta de tráfego com preço |
 | Pagamento em cripto afasta o MEI médio | Alta | Alto | Transparência na home/FAQ; testar parceiro Pix/cartão (exige KYC) ou nicho cripto-nativo se houver many checkouts e poucas vendas |
-| Queda de RPC público ou congestionamento | Média | Médio | 4 RPCs em cascata, mensagens claras de “tente novamente”, verificação idempotente; considerar RPC pago só com receita |
-| Envio em rede errada / golpe | Média | Médio | Aviso destacado, contrato oficial do USDC, “nunca pedimos frase-semente”, suporte sem pedir chaves |
-| Reembolso ou defeito | Baixa | Médio | Reserva em USDC, política clara, processo em 5 dias úteis |
+| Queda de RPC público ou congestionamento | Média | Médio | 4 RPCs em cascata na Base e 2 na Polygon (drpc + 1rpc), mensagens claras de “tente novamente”, verificação idempotente; considerar RPC pago só com receita |
+| Envio em rede errada / golpe | Média | Médio | Aviso destacado, abas de rede com contrato oficial do token, “nunca pedimos frase-semente”, suporte sem pedir chaves |
+| Reembolso ou defeito | Baixa | Médio | Reserva em stablecoins, política clara, processo em 5 dias úteis |
 | Perda do token do deed.page | Baixa | Alto | Token no cofre com backup; link de claim como alternativa; site continua no ar mesmo sem token |
 | Perda da chave da carteira | Baixa | Muito alto | Backup offline em 2 locais; considerar hardware wallet/multisig ao acumular valor relevante |
 | Token de terceiros / golpe de “suporte” | Baixa | Alto | Só usamos issues oficiais; nunca pedimos seed; não clicar em links de “suporte” não solicitados |
@@ -161,7 +161,7 @@ Nada deve ser gasto sem aprovação do titular; os scripts não fazem compras.
 
 ## 10. Pendências do titular (o que só o dono pode fazer)
 
-1. KYC em exchange/corretora para converter USDC em BRL e retirar pró-labore.
+1. KYC em exchange/corretora para converter USDC (Base) e/ou USDT (Polygon) em BRL e retirar pró-labore.
 2. Definir e publicar identidade fiscal completa (CNPJ/MEI, se aplicável) e e-mail privado de suporte/privacidade antes de volume maior; revisar Termos, Privacidade, Reembolso e contrato com advogado(a) e contador(a).
 3. Fazer backup offline do cofre (`merchant-wallet.json`, `deed-token.txt`) e, se quiser, reivindicar o site no deed.page.
 4. Decidir sobre domínio próprio e sobre qualquer gasto dos R$ 50.

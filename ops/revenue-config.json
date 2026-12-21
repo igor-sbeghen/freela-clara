@@ -1,5 +1,9 @@
 {
-  "revenueStartBlock": 73097339,
+  "startBlocks": {
+    "base-usdc": 73097339,
+    "polygon-usdt": 99404914
+  },
   "startedAt": "2026-12-20T23:37:24.684Z",
-  "note": "Bloco da rede Base a partir do qual as transferências recebidas entram no painel de receita."
+  "updatedAt": "2026-12-21T00:28:17.940Z",
+  "note": "Bloco inicial por rede a partir do qual as transferências recebidas entram no painel de receita."
 }

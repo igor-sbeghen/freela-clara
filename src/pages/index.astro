@@ -33,12 +33,12 @@ const faqs = [
   {
     question: 'Como funciona o pagamento do Pro?',
     answer:
-      'O Pro custa US$ 6,90 em USDC na rede Base, pagamento único e sem assinatura. Você envia o valor para a carteira do Freela Clara, cola o hash da transação na janela de pagamento e o site confere direto na blockchain. É necessário ter uma carteira compatível com a rede Base e um pouco de ETH para a taxa de rede. O valor em reais exibido é apenas uma referência.',
+      'O Pro custa US$ 6,90 em USDC na rede Base ou USDT na rede Polygon, pagamento único e sem assinatura. Você envia o valor para a carteira do Freela Clara, escolhe a mesma rede na janela de pagamento, cola o hash da transação e o site confere direto na blockchain. É necessário ter uma carteira compatível com a rede escolhida e um pouco de ETH (na Base) ou POL (na Polygon) para a taxa de rede. O valor em reais exibido é apenas uma referência.',
   },
   {
     question: 'E se eu me arrepender ou tiver algum problema?',
     answer:
-      'Você pode desistir da compra em até 7 dias corridos, conforme o artigo 49 do Código de Defesa do Consumidor, e tem proteção para defeitos do produto. Os pedidos são feitos pelo canal de suporte e a devolução é feita em USDC na rede Base para a carteira pagadora, em até 5 dias úteis, conforme a Política de Reembolso.',
+      'Você pode desistir da compra em até 7 dias corridos, conforme o artigo 49 do Código de Defesa do Consumidor, e tem proteção para defeitos do produto. Os pedidos são feitos pelo canal de suporte e a devolução é feita na mesma rede e moeda do pagamento (USDC na Base ou USDT na Polygon) para a carteira pagadora, em até 5 dias úteis, conforme a Política de Reembolso.',
   },
   {
     question: 'O Freela Clara substitui meu contador ou minha calculadora de impostos?',
@@ -431,8 +431,8 @@ const schema = [
           <span class="tool-icon"><Icon name="wallet" /></span>
           <h3>Pagamento sem cartão</h3>
           <p>
-            O Pro é pago em USDC na rede Base, sem informar dados de cartão. A transação registra carteira, valor e
-            data em blockchain pública; não inclua dados pessoais em campos livres.
+            O Pro é pago em USDC na rede Base ou USDT na rede Polygon, sem informar dados de cartão. A transação registra
+            carteira, valor e data em blockchain pública; não inclua dados pessoais em campos livres.
           </p>
         </div>
       </div>

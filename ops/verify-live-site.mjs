@@ -98,9 +98,52 @@ const qrLoaded = await page.locator('[data-pay-qr] img').evaluate((img) => img.c
 await page.locator('[data-checkout-tx]').fill('0x123');
 await page.locator('[data-checkout-verify]').click();
 const invalidText = await page.locator('[data-checkout-status]').textContent();
-report.checkout = { qrLoaded, invalidHashMessage: invalidText?.trim() };
 if (!qrLoaded) errors.push('QR Code do checkout não carregou');
 if (!invalidText?.includes('Hash inválido')) errors.push('Mensagem de hash inválido não apareceu');
+
+// 5b. Aba Polygon/USDT: contrato oficial, valor em USDT e consulta real aos RPCs da Polygon
+// com um hash válido inexistente (não movimenta fundos; só prova que o navegador alcança os RPCs).
+await page.locator('[data-network-tab="polygon-usdt"]').click();
+const polygonAmount = (await page.locator('[data-pay-amount-label]').textContent())?.trim() ?? '';
+const polygonContract = (await page.locator('[data-pay-warning-contract]').textContent())?.trim() ?? '';
+const polygonNetwork = (await page.locator('[data-pay-warning-network]').textContent())?.trim() ?? '';
+const polygonQrLoaded = await page
+  .locator('[data-pay-qr] img')
+  .evaluate((img) => img.complete && img.naturalWidth > 0)
+  .catch(() => false);
+if (polygonAmount !== '6,90 USDT') errors.push(`Aba Polygon não exibiu 6,90 USDT (exibiu "${polygonAmount}")`);
+if (polygonContract.toLowerCase() !== '0xc2132d05d31c914a87c6611c10748aeb04b58e8f') {
+  errors.push(`Contrato USDT da Polygon inesperado: "${polygonContract}"`);
+}
+if (polygonNetwork !== 'Polygon') errors.push(`Aba Polygon não exibiu a rede Polygon (exibiu "${polygonNetwork}")`);
+if (!polygonQrLoaded) errors.push('QR Code não carregou na aba Polygon');
+
+let polygonRpcMessage = '';
+try {
+  await page.locator('[data-checkout-tx]').fill(`0x${'11'.repeat(32)}`);
+  await page.locator('[data-checkout-verify]').click();
+  await page.waitForFunction(
+    () => {
+      const el = document.querySelector('[data-checkout-status]');
+      const text = el?.textContent ?? '';
+      if (!el || el.hasAttribute('hidden') || text.includes('Verificando')) return false;
+      return text.includes('Ainda não encontramos') || text.includes('Não conseguimos consultar') || text.includes('não foi concluída');
+    },
+    null,
+    { timeout: 90_000 },
+  );
+  polygonRpcMessage = (await page.locator('[data-checkout-status]').textContent())?.trim() ?? '';
+} catch {
+  polygonRpcMessage = (await page.locator('[data-checkout-status]').textContent())?.trim() ?? '';
+}
+report.checkout = {
+  qrLoaded,
+  invalidHashMessage: invalidText?.trim(),
+  polygon: { amount: polygonAmount, contract: polygonContract, network: polygonNetwork, qrLoaded: polygonQrLoaded, rpcMessage: polygonRpcMessage },
+};
+if (!polygonRpcMessage.includes('não encontramos essa transação na rede Polygon')) {
+  errors.push(`Consulta real aos RPCs da Polygon não retornou a mensagem esperada: "${polygonRpcMessage}"`);
+}
 await page.keyboard.press('Escape');
 
 report.errors = errors;
@@ -111,5 +154,7 @@ await fs.writeFile(path.resolve('ops/live-verification.json'), `${JSON.stringify
 
 console.log(`Páginas no sitemap: ${urls.size} | links internos verificados: ${Object.keys(report.internalLinks).length}`);
 console.log(`404: ${report.notFoundStatus} | robots: ${report.robotsStatus} | checkout QR: ${qrLoaded}`);
+console.log(`Checkout Polygon: ${report.checkout.polygon.amount} | contrato ${report.checkout.polygon.contract} | QR: ${report.checkout.polygon.qrLoaded}`);
+console.log(`RPC Polygon (hash inexistente): ${report.checkout.polygon.rpcMessage}`);
 console.log(errors.length === 0 ? 'SITE PÚBLICO VERIFICADO: nenhum problema encontrado.' : `PROBLEMAS ENCONTRADOS (${errors.length}):\n- ${errors.join('\n- ')}`);
 process.exit(errors.length === 0 ? 0 : 1);

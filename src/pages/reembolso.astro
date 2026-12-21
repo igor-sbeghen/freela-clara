@@ -14,7 +14,7 @@ const toc = [
 
 <LegalLayout
   title="Política de reembolso do Freela Clara Pro"
-  description="Política de reembolso do Freela Clara Pro: arrependimento de 7 dias (CDC art. 49), defeitos, como pedir, prazo de devolução em USDC na Base e casos especiais."
+  description="Política de reembolso do Freela Clara Pro: arrependimento de 7 dias (CDC art. 49), defeitos, como pedir, prazo de devolução em USDC na Base ou USDT na Polygon e casos especiais."
   canonicalPath="/reembolso"
   h1="Política de reembolso"
   lead="Você tem direitos. Se comprou o Pro e mudou de ideia, pode desistir em até 7 dias. Se algo deu errado no pagamento ou no acesso, a gente resolve ou devolve. Veja como funciona."
@@ -22,9 +22,10 @@ const toc = [
   toc={toc}
 >
   <p>
-    <strong>Resumo:</strong> o Freela Clara Pro é vendido em pagamento único de US$ 6,90 em USDC na rede Base. Você
-    pode desistir da compra em até 7 dias corridos, sem justificativa, e receber de volta o valor em USDC que chegou à
-    nossa carteira. Defeitos do produto e pagamentos duplicados também são resolvidos com correção ou devolução.
+    <strong>Resumo:</strong> o Freela Clara Pro é vendido em pagamento único de US$ 6,90 em USDC na rede Base ou USDT na
+    rede Polygon. Você pode desistir da compra em até 7 dias corridos, sem justificativa, e receber de volta o valor na
+    mesma rede e moeda em que o pagamento chegou à nossa carteira. Defeitos do produto e pagamentos duplicados também
+    são resolvidos com correção ou devolução.
   </p>
 
   <h2 id="direito">1. Direito de arrependimento em até 7 dias</h2>
@@ -67,29 +68,31 @@ const toc = [
   </p>
   <ol>
     <li>o <strong>hash da transação</strong> do pagamento do Pro (começa com <code>0x</code> e tem 66 caracteres);</li>
+    <li>a rede usada no pagamento (Base, em USDC, ou Polygon, em USDT);</li>
     <li>a data aproximada da compra;</li>
     <li>uma frase dizendo que deseja desistir da compra e solicitar o reembolso integral (ou descrevendo o defeito, se for o caso).</li>
   </ol>
   <p>
     Se o pagamento tiver sido feito de outra carteira ou você quiser receber o reembolso em outro endereço, informe o
-    endereço de destino em USDC na rede Base. O endereço é público, mas confira-o com atenção: o reembolso será enviado
-    ao endereço que você indicar, e transações em blockchain são irreversíveis. Na dúvida, use a mesma carteira que
-    fez o pagamento.
+    endereço de destino compatível com a rede do pagamento (Base ou Polygon). O endereço é público, mas confira-o com
+    atenção: o reembolso será enviado ao endereço que você indicar, e transações em blockchain são irreversíveis. Na
+    dúvida, use a mesma carteira que fez o pagamento.
   </p>
 
   <h2 id="processamento">4. Prazo, forma e valor devolvido</h2>
   <p>
-    O reembolso é feito <strong>em USDC na rede Base</strong>, para a carteira pagadora ou para o endereço de
-    titularidade que você indicar, em até <strong>5 (cinco) dias úteis</strong> contados da confirmação dos dados do
-    pedido. Se você preferir outra forma de devolução, podemos combinar outro meio por escrito, desde que seguro e
-    viável para ambos.
+    O reembolso é feito <strong>na mesma rede e moeda do pagamento — USDC na rede Base ou USDT na rede Polygon</strong> —,
+    para a carteira pagadora ou para o endereço de titularidade que você indicar, em até <strong>5 (cinco) dias
+    úteis</strong> contados da confirmação dos dados do pedido. Se você preferir outra forma de devolução, podemos
+    combinar outro meio por escrito, desde que seguro e viável para ambos.
   </p>
   <p>
-    Devolvemos <strong>o valor integral em USDC que efetivamente chegou à nossa carteira</strong> na compra. A taxa de
-    rede (gas) paga por você na compra original foi destinada aos validadores da rede Base e não é recebida por nós; por
-    isso não é objeto de devolução. A taxa de rede do envio do reembolso é paga pelo Freela Clara. Não aplicamos multa,
-    retenção ou dedução arbitrária. Como o valor em reais exibido no site é apenas uma referência, a variação cambial
-    entre a compra e a devolução não gera diferença a pagar ou a receber.
+    Devolvemos <strong>o valor integral da stablecoin (USDC ou USDT) que efetivamente chegou à nossa carteira</strong> na
+    compra, na mesma rede em que foi recebido. A taxa de rede (gas) paga por você na compra original — em ETH na Base ou
+    POL na Polygon — foi destinada aos validadores da rede e não é recebida por nós; por isso não é objeto de devolução.
+    A taxa de rede do envio do reembolso é paga pelo Freela Clara. Não aplicamos multa, retenção ou dedução arbitrária.
+    Como o valor em reais exibido no site é apenas uma referência, a variação cambial entre a compra e a devolução não
+    gera diferença a pagar ou a receber.
   </p>
   <p>
     Feito o reembolso, o acesso ao Pro pode ser desativado neste navegador. Você continua podendo usar as ferramentas
@@ -99,10 +102,10 @@ const toc = [
   <h2 id="situacoes">5. Situações especiais</h2>
   <ul>
     <li><strong>Envio em rede ou token errado, ou para outro endereço.</strong> Se o valor não chegou à carteira do Freela Clara, não houve compra concluída e não recebemos os fundos; nesses casos, não é possível reembolsar um valor que não recebemos. Podemos ajudar você a entender o que aconteceu e indicar o caminho, mas não garantimos recuperação, pois transferências em blockchain são irreversíveis e dependem de terceiros.</li>
-    <li><strong>Pagamento duplicado.</strong> Se você enviou o mesmo valor duas vezes para a mesma compra, pode pedir a devolução do valor excedente, que será devolvido em USDC na rede Base conforme o procedimento acima.</li>
+    <li><strong>Pagamento duplicado.</strong> Se você enviou o mesmo valor duas vezes para a mesma compra, pode pedir a devolução do valor excedente, que será devolvido na mesma rede e moeda em que foi recebido, conforme o procedimento acima.</li>
     <li><strong>Pagamento confirmado, mas acesso não liberado.</strong> Envie o hash da transação pelo canal de atendimento. Vamos conferir o pagamento e liberar o acesso ou, se você preferir, devolver o valor integral.</li>
     <li><strong>Indisponibilidade temporária do site ou dos provedores de RPC.</strong> Se o site ficar temporariamente fora do ar ou a verificação não responder, tente novamente mais tarde. O prazo de 7 dias para arrependimento continua valendo; se não conseguir exercer o direito por falha do site, entre em contato para combinarmos a forma de atendimento.</li>
-    <li><strong>Alteração do USDC ou da rede Base.</strong> O USDC pode sofrer oscilações temporárias de cotação e a rede Base depende de terceiros. Esses fatores não são defeitos do Freela Clara, mas não afastam o seu direito de arrependimento nem a devolução do valor recebido em USDC.</li>
+    <li><strong>Alteração das stablecoins ou das redes Base e Polygon.</strong> USDC e USDT podem sofrer oscilações temporárias de cotação e as redes Base e Polygon dependem de terceiros. Esses fatores não são defeitos do Freela Clara, mas não afastam o seu direito de arrependimento nem a devolução do valor recebido.</li>
   </ul>
 
   <h2 id="limites">6. O que não está coberto</h2>
@@ -111,7 +114,7 @@ const toc = [
     documentos gerados — sem prejuízo da proteção por defeitos e da análise de cada caso. Não há assinatura, renovação
     ou cobrança recorrente; portanto, não há cancelamento de mensalidade nem cobrança futura a ser estornada. Como o
     pagamento é feito em criptoativo diretamente entre carteiras, não existe estorno de cartão (chargeback): a
-    devolução segue esta política, em USDC na rede Base.
+    devolução segue esta política, em USDC na rede Base ou USDT na rede Polygon, na mesma rede e moeda do pagamento.
   </p>
   <p>
     Nada nesta política exclui ou reduz direitos que você tenha como consumidor e que não possam ser afastados por

@@ -60,6 +60,10 @@ export interface VerifyOptions {
   minConfirmations?: number;
   explorerBase?: string;
   timeoutMs?: number;
+  /** Símbolo exibido nas mensagens (USDC na Base, USDT na Polygon). */
+  tokenSymbol?: string;
+  /** Nome da rede exibido nas mensagens (Base, Polygon). */
+  networkName?: string;
 }
 
 const HEX_QUANTITY = /^0x[0-9a-fA-F]+$/;
@@ -137,9 +141,9 @@ export function formatUsdc(units: bigint | number): number {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
-export function formatUsdcLabel(units: bigint | number): string {
+export function formatUsdcLabel(units: bigint | number, symbol = 'USDC'): string {
   const value = formatUsdc(units);
-  return `${new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value)} USDC`;
+  return `${new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value)} ${symbol}`;
 }
 
 export interface EvaluateOptions {
@@ -149,6 +153,8 @@ export interface EvaluateOptions {
   minConfirmations?: number;
   currentBlockNumber?: number | null;
   explorerBase?: string;
+  tokenSymbol?: string;
+  networkName?: string;
 }
 
 /**
@@ -163,6 +169,8 @@ export function evaluateReceipt(
   const merchantAddress = opts.merchantAddress ?? PAYMENT_CONFIG.merchantAddress;
   const minConfirmations = Math.max(1, opts.minConfirmations ?? 1);
   const explorerBase = (opts.explorerBase ?? PAYMENT_CONFIG.explorerBase).replace(/\/$/, '');
+  const tokenSymbol = opts.tokenSymbol ?? 'USDC';
+  const networkName = opts.networkName ?? 'Base';
   const normalizedHash = txHash.trim().toLowerCase();
   const base = {
     txHash: normalizedHash,
@@ -175,8 +183,7 @@ export function evaluateReceipt(
       ...base,
       status: 'pending',
       code: 'not_found',
-      message:
-        'Ainda não encontramos essa transação na rede Base. Se você acabou de enviar, aguarde alguns segundos e tente de novo. Confira também se o hash foi copiado por inteiro.',
+      message: `Ainda não encontramos essa transação na rede ${networkName}. Se você acabou de enviar, aguarde alguns segundos e tente de novo. Confira também se o hash foi copiado por inteiro e se a rede selecionada é a mesma do envio.`,
     };
   }
 
@@ -186,7 +193,7 @@ export function evaluateReceipt(
       ...base,
       status: 'failed',
       code: 'transaction_failed',
-      message: 'Essa transação não foi concluída com sucesso na rede Base. Nenhum valor foi liberado.',
+      message: `Essa transação não foi concluída com sucesso na rede ${networkName}. Nenhum valor foi liberado.`,
     };
   }
 
@@ -203,8 +210,8 @@ export function evaluateReceipt(
       code: 'insufficient',
       message:
         total === 0n
-          ? `Não encontramos um pagamento em USDC na rede Base para a carteira do Freela Clara nessa transação. Confira se você usou a rede correta e o endereço copiado.`
-          : `O valor recebido (${formatUsdcLabel(total)}) é menor que o preço do Pro (${formatUsdcLabel(opts.requiredUnits)}). Faltam ${formatUsdcLabel(missing)}.`,
+          ? `Não encontramos um pagamento em ${tokenSymbol} na rede ${networkName} para a carteira do Freela Clara nessa transação. Confira se você usou a rede e o token corretos e o endereço copiado.`
+          : `O valor recebido (${formatUsdcLabel(total, tokenSymbol)}) é menor que o preço do Pro (${formatUsdcLabel(opts.requiredUnits, tokenSymbol)}). Faltam ${formatUsdcLabel(missing, tokenSymbol)}.`,
       receivedUnits: total.toString(),
       receivedUsdc: formatUsdc(total),
       missingUnits: missing.toString(),
@@ -247,7 +254,7 @@ export function evaluateReceipt(
     ...base,
     status: 'paid',
     code: 'paid',
-    message: `Pagamento confirmado: ${formatUsdcLabel(opts.requiredUnits)} recebidos na rede Base. O Freela Clara Pro foi liberado neste navegador.`,
+    message: `Pagamento confirmado: ${formatUsdcLabel(opts.requiredUnits, tokenSymbol)} recebidos na rede ${networkName}. O Freela Clara Pro foi liberado neste navegador.`,
     receivedUnits: total.toString(),
     receivedUsdc: formatUsdc(total),
     from: senders,
@@ -308,6 +315,9 @@ export async function verifyUsdcPayment(txHash: string, options: VerifyOptions =
   const minConfirmations = Math.max(1, options.minConfirmations ?? PAYMENT_CONFIG.minConfirmations);
   const explorerBase = (options.explorerBase ?? PAYMENT_CONFIG.explorerBase).replace(/\/$/, '');
   const timeoutMs = options.timeoutMs ?? 12_000;
+  const tokenSymbol = options.tokenSymbol ?? 'USDC';
+  const networkName = options.networkName ?? 'Base';
+  const evalOpts = { usdcAddress, merchantAddress, requiredUnits, minConfirmations, explorerBase, tokenSymbol, networkName };
 
   let receipt: RpcReceipt | null = null;
   let receiptRpc: string | null = null;
@@ -330,11 +340,11 @@ export async function verifyUsdcPayment(txHash: string, options: VerifyOptions =
       return {
         status: 'error',
         code: 'rpc_unavailable',
-        message: 'Não conseguimos consultar a rede Base agora. Verifique sua conexão e tente novamente em instantes.',
+        message: `Não conseguimos consultar a rede ${networkName} agora. Verifique sua conexão e tente novamente em instantes.`,
         txHash: tx,
       };
     }
-    return evaluateReceipt(null, { usdcAddress, merchantAddress, requiredUnits, minConfirmations, explorerBase }, tx);
+    return evaluateReceipt(null, evalOpts, tx);
   }
 
   let currentBlockNumber: number | null = null;
@@ -350,9 +360,5 @@ export async function verifyUsdcPayment(txHash: string, options: VerifyOptions =
     }
   }
 
-  return evaluateReceipt(
-    receipt,
-    { usdcAddress, merchantAddress, requiredUnits, minConfirmations, currentBlockNumber, explorerBase },
-    tx,
-  );
+  return evaluateReceipt(receipt, { ...evalOpts, currentBlockNumber }, tx);
 }

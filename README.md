@@ -2,7 +2,7 @@
 
 **Site público:** https://freela-clara.deed.page/  
 **Produto:** calculadora de preço, gerador de orçamento, recibo e contrato de prestação de serviços em PDF para freelancers e MEIs brasileiros.  
-**Modelo:** grátis para calcular e gerar PDFs com marca; **Pro vitalício por US$ 6,90** (≈ R$ 39 na cotação de referência), pagamento único em **USDC na rede Base**, sem assinatura e sem login.
+**Modelo:** grátis para calcular e gerar PDFs com marca; **Pro vitalício por US$ 6,90** (≈ R$ 39 na cotação de referência), pagamento único em **USDC na rede Base** ou **USDT na rede Polygon**, sem assinatura e sem login.
 
 > O Freela Clara é uma ferramenta de apoio à precificação e à geração de documentos. Não substitui contador(a), advogado(a) ou consultoria tributária. Os documentos gerados são de responsabilidade de quem os utiliza.
 
@@ -16,7 +16,7 @@
 | Gerador de recibo em PDF com valor por extenso | Completo; grátis com marca, Pro sem marca | `/recibo` — `src/scripts/recibo.ts`, `src/lib/money.ts` |
 | Contrato de prestação de serviços em PDF (13 cláusulas + quadro-resumo) | Completo; incluído no Pro | `/contrato` — `src/lib/contract-clauses.ts`, `src/scripts/contrato.ts` |
 | Relatório de precificação em PDF | Completo; incluído no Pro | `/precificador` — `src/lib/pdf.ts` |
-| Checkout cripto nativo (USDC na Base): QR, cópia de endereço, verificação on-chain por RPC público, ativação automática, restauração por hash | Funcional, sem intermédio e sem KYC | `src/scripts/checkout.ts`, `src/lib/crypto.ts`, `src/lib/license.ts` |
+| Checkout cripto nativo (USDC na Base ou USDT na Polygon): abas de rede, QR, cópia de endereço, verificação on-chain por RPC público, ativação automática, restauração por hash | Funcional, sem intermédio e sem KYC | `src/scripts/checkout.ts`, `src/lib/crypto.ts`, `src/lib/license.ts` |
 | Conteúdo orgânico | 10 guias + 14 páginas de profissão (35 URLs no sitemap) | `src/data/`, `/conteudo`, `/quanto-cobrar/[slug]` |
 | Loop de aquisição no PDF grátis | Rodapé com `freela-clara.deed.page` clicável + botão de compartilhar resultado no WhatsApp | `src/lib/pdf.ts`, `/precificador` |
 | Termos, privacidade, reembolso e suporte | Publicados | `/termos`, `/privacidade`, `/reembolso`, `/suporte` |
@@ -26,11 +26,11 @@
 
 ## Como o Pro é pago (e como o dinheiro chega até você)
 
-1. O comprador envia **6,90 USDC** pela **rede Base** para a carteira pública do Freela Clara:
+1. Na janela de pagamento, o comprador escolhe a rede e envia **6,90 USDC pela rede Base** ou **6,90 USDT pela rede Polygon** para a mesma carteira pública do Freela Clara (endereço EVM único):
    `0x71d66f16243D85E1dE55D1e4ca0C011FEFE894b7`.
-2. O comprador cola o **hash da transação** na janela de pagamento. O site consulta, direto em RPCs públicos da Base, o recibo da transação e confere se houve transferência de USDC (contrato oficial `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`) para a carteira, com no mínimo 2 confirmações.
-3. Se o pagamento estiver correto, o Pro é ativado automaticamente no navegador (sem login, sem servidor nosso). Em outro navegador, o acesso é restaurado pelo mesmo hash.
-4. O dinheiro fica em USDC na carteira autocustodiada. **A conversão para reais e a retirada do pró-labore exigem uma conta de exchange/corretora com KYC do titular** — nenhum sistema técnico substitui esse passo regulatório. O passo a passo está em `ops/PLAYBOOK.md` e `ops/FINANCE.md`.
+2. O comprador cola o **hash da transação** na janela de pagamento. O site consulta, direto em RPCs públicos da rede escolhida, o recibo da transação e confere se houve transferência do token oficial — USDC na Base (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`) ou USDT na Polygon (`0xc2132D05D31c914a87C6611C10748AEb04B58e8F`, que pode aparecer como USDT0 na carteira) — para a carteira, com no mínimo 2 confirmações. A taxa de rede é paga pelo comprador em ETH (Base) ou POL (Polygon).
+3. Se o pagamento estiver correto, o Pro é ativado automaticamente no navegador (sem login, sem servidor nosso). Em outro navegador, o acesso é restaurado pelo mesmo hash, escolhendo a mesma rede.
+4. O dinheiro fica em stablecoins (USDC e/ou USDT) na carteira autocustodiada. **A conversão para reais e a retirada do pró-labore exigem uma conta de exchange/corretora com KYC do titular** — nenhum sistema técnico substitui esse passo regulatório. O passo a passo está em `ops/PLAYBOOK.md` e `ops/FINANCE.md`.
 
 A carteira e a chave privada **não ficam no repositório**. Elas estão no cofre local `C:\dev\freela-clara-vault\` (fora do git); o mesmo vale para o token de dono do deed.page. Veja `C:\dev\freela-clara-vault\README.txt`. Faça backup offline.
 
@@ -49,7 +49,7 @@ A carteira e a chave privada **não ficam no repositório**. Elas estão no cofr
 ```
 src/
   components/        Header, Footer, Icon, Logo, FAQ, CTA, modal de checkout
-  config/payment.ts  preço, endereço público, RPCs, contrato USDC, links
+  config/payment.ts  preço, endereço público, redes Base/USDC e Polygon/USDT, RPCs, contratos, links
   data/              artigos (10) e profissões (14), com testes de integridade em tests/unit/content.test.ts
   layouts/           BaseLayout (SEO/OG/JSON-LD), LegalLayout
   lib/               pricing, money, documents, contract-clauses, pdf, crypto, license, seo, url, storage
@@ -57,12 +57,12 @@ src/
   scripts/           calculator, orcamento, recibo, contrato, checkout, global, profile-editor
   styles/            global.css, tools.css
 tests/
-  unit/              93 testes (Vitest), incluindo integridade do conteúdo
+  unit/              101 testes (Vitest), incluindo integridade do conteúdo e licença Base/Polygon
   e2e/               core, mobile, a11y (Playwright)
 ops/
   deploy.mjs         publica dist/ no deed.page e atualiza a galeria
-  weekly-check.ts    painel: receita USDC on-chain, visitas, câmbio
-  verify-live.ts     verifica o verificador contra transações reais da Base (sem mover fundos)
+  weekly-check.ts    painel: receita on-chain (USDC na Base + USDT na Polygon), visitas, câmbio
+  verify-live.ts     verifica o verificador contra transações reais das redes aceitas (sem mover fundos)
   verify-live-site.mjs  auditoria do site público (sitemap, links, imagens, checkout)
   make-assets.mjs    gera og.png e apple-touch-icon.png
   sample-pdfs.ts     gera PDFs de exemplo para inspeção
@@ -83,14 +83,14 @@ npm run preview    # serve dist/
 
 ```bash
 npm run check          # astro check (TypeScript + Astro)
-npm test               # 93 testes unitários (Vitest)
-npm run test:e2e       # 23 testes Playwright (desktop, mobile e axe-core)
+npm test               # 101 testes unitários (Vitest)
+npm run test:e2e       # 24 testes Playwright (desktop, mobile e axe-core)
 npm run ops:check      # painel de receita/visitas/câmbio (lê o token no cofre)
 npx tsx ops/verify-live.ts        # verificação on-chain real (não movimenta fundos)
 node ops/verify-live-site.mjs     # auditoria do site público
 ```
 
-Cobertura dos testes E2E: home e navegação; calculadora com validação, composição e link de compartilhamento no WhatsApp; **compra do Pro com RPC mockado** (hash inválido → hash válido → ativação → download do relatório → persistência); orçamento com upload de logo e persistência de perfil; recibo com valor por extenso; contrato bloqueado no grátis e liberado no Pro; página Pro (preço, QR, cópia, restauração); 35 rotas com canonical/JSON-LD; artigos e profissões; 404; mobile 390×844 sem overflow; acessibilidade WCAG 2.2 A/AA com axe-core nas páginas principais.
+Cobertura dos testes E2E: home e navegação; calculadora com validação, composição e link de compartilhamento no WhatsApp; **compra do Pro com RPC mockado** (hash inválido → hash válido → ativação → download do relatório → persistência); compra em **USDT na Polygon** (troca de aba por teclado, contrato oficial, USDT0, verificação, comprovante e método gravado); orçamento com upload de logo e persistência de perfil; recibo com valor por extenso; contrato bloqueado no grátis e liberado no Pro; página Pro (preço, QR, cópia, restauração); 35 rotas com canonical/JSON-LD; artigos e profissões; 404; mobile 390×844 sem overflow; acessibilidade WCAG 2.2 A/AA com axe-core nas páginas principais.
 
 ## Publicar
 
@@ -109,7 +109,7 @@ O script empacota `dist/` em tar.gz (< 4 MB), envia para `https://deed.page/v1/s
 
 O produto está no ar e o fluxo de compra funciona tecnicamente sem ação humana. Para escalar e converter receita em pró-labore com segurança regulatória, estas são as únicas pendências que dependem do titular:
 
-1. **KYC em exchange/corretora** para converter USDC (rede Base) em BRL e transferir para conta bancária; sem isso, o valor fica em USDC na carteira.
+1. **KYC em exchange/corretora** para converter USDC (rede Base) e/ou USDT (rede Polygon) em BRL e transferir para conta bancária; sem isso, o valor fica em stablecoins na carteira.
 2. **Identidade legal e canal privado**: os Termos identificam o operador como Igor Sbeghen, pessoa física. Para volume maior, avaliar CNPJ/MEI, e-mail privado de suporte/privacidade e revisão por advogado(a)/contador(a). O suporte atual é por issues públicas do GitHub, sem dados pessoais.
 3. **Reivindicar o site no deed.page** (link no cofre) se quiser painel próprio e recuperação de acesso; o token já permite deploy e o site funciona sem isso.
 4. **Domínio próprio** (opcional): o plano Free do deed.page inclui 1 domínio, sujeito à disponibilidade da API; `.com.br` custa cerca de R$ 40/ano (caberia nos R$ 50, que seguem intactos).

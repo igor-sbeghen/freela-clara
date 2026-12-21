@@ -56,23 +56,26 @@ async function fillProfile(
   }
 }
 
-async function mockBaseRpc(page: Page, txHash: string): Promise<void> {
+async function mockRpcFor(
+  page: Page,
+  opts: { rpcUrls: readonly string[]; tokenAddress: string; txHash: string },
+): Promise<void> {
   const senderTopic = `0x${'0'.repeat(24)}${'1'.repeat(40)}`;
   const toTopic = `0x${'0'.repeat(24)}${PAYMENT_CONFIG.merchantAddress.slice(2).toLowerCase()}`;
   const receipt = {
     status: '0x1',
     blockNumber: '0x64',
-    transactionHash: txHash,
+    transactionHash: opts.txHash,
     logs: [
       {
-        address: PAYMENT_CONFIG.usdcAddress,
+        address: opts.tokenAddress,
         topics: [TRANSFER_TOPIC, senderTopic, toTopic],
         data: `0x${(6_900_000n).toString(16).padStart(64, '0')}`,
       },
     ],
   };
 
-  for (const rpcUrl of PAYMENT_CONFIG.rpcUrls) {
+  for (const rpcUrl of opts.rpcUrls) {
     const pattern = new RegExp(`^${rpcUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/?$`);
     await page.route(pattern, async (route) => {
       const cors = {
@@ -93,6 +96,14 @@ async function mockBaseRpc(page: Page, txHash: string): Promise<void> {
       });
     });
   }
+}
+
+async function mockBaseRpc(page: Page, txHash: string): Promise<void> {
+  await mockRpcFor(page, {
+    rpcUrls: PAYMENT_CONFIG.rpcUrls,
+    tokenAddress: PAYMENT_CONFIG.usdcAddress,
+    txHash,
+  });
 }
 
 test.describe('Página inicial', () => {
@@ -418,6 +429,58 @@ test.describe('Página Pro', () => {
     await expect(dialog.locator('[data-checkout-tx]')).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
+    expect(errors).toEqual([]);
+  });
+
+  test('paga com USDT na Polygon: troca de aba, contrato, verificação e comprovante', async ({ page }) => {
+    const errors = collectPageErrors(page);
+    const polygon = PAYMENT_CONFIG.networks['polygon-usdt'];
+    await mockRpcFor(page, { rpcUrls: polygon.rpcUrls, tokenAddress: polygon.tokenAddress, txHash: MOCK_TX });
+
+    await page.goto('/pro');
+    await page.locator('[data-open-checkout]').first().click();
+    const dialog = page.locator('#checkout-dialog');
+    await expect(dialog).toBeVisible();
+
+    // Aba inicial é Base/USDC.
+    const baseTab = dialog.locator('[data-network-tab="base-usdc"]');
+    const polygonTab = dialog.locator('[data-network-tab="polygon-usdt"]');
+    await expect(baseTab).toHaveAttribute('aria-selected', 'true');
+    await expect(dialog.locator('[data-pay-amount-label]')).toHaveText('6,90 USDC');
+    await expect(dialog.locator('[data-pay-warning-contract]')).toHaveText(PAYMENT_CONFIG.usdcAddress);
+
+    // Teclado: seta para a direita seleciona Polygon/USDT.
+    await baseTab.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(polygonTab).toHaveAttribute('aria-selected', 'true');
+    await expect(polygonTab).toBeFocused();
+    await expect(baseTab).toHaveAttribute('aria-selected', 'false');
+    await expect(dialog.locator('[data-pay-amount-label]')).toHaveText('6,90 USDT');
+    await expect(dialog.locator('[data-pay-warning-contract]')).toHaveText(polygon.tokenAddress);
+    await expect(dialog.locator('[data-pay-warning-network]')).toHaveText('Polygon');
+    await expect(dialog.locator('[data-pay-warning-extra]')).toContainText('USDT0');
+    await expect(dialog.locator('[data-pay-explorer-link]')).toHaveAttribute('href', polygon.walletUrl);
+
+    // Trocar de rede limpa o hash digitado.
+    await dialog.locator('[data-checkout-tx]').fill('0x123');
+    await baseTab.click();
+    await expect(dialog.locator('[data-checkout-tx]')).toHaveValue('');
+    await polygonTab.click();
+
+    await dialog.locator('[data-checkout-tx]').fill(MOCK_TX);
+    await dialog.locator('[data-checkout-verify]').click();
+    await expect(dialog.locator('[data-checkout-success]')).toBeVisible();
+    await expect(dialog.locator('[data-receipt-network]')).toHaveText('Polygon · USDT');
+    await expect(dialog.locator('[data-receipt-amount]')).toContainText('6,90 USDT');
+    await expect(dialog.locator('[data-receipt-tx]')).toHaveAttribute('href', `https://polygonscan.com/tx/${MOCK_TX}`);
+
+    const storedProof = await page.evaluate((key) => localStorage.getItem(key), PROOF_KEY);
+    expect(storedProof).toBeTruthy();
+    expect(JSON.parse(storedProof as string)).toMatchObject({
+      method: 'usdt-polygon',
+      network: 'polygon',
+      txHash: MOCK_TX,
+    });
     expect(errors).toEqual([]);
   });
 });

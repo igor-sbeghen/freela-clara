@@ -6,7 +6,7 @@ const toc = [
   { id: 'aceite', label: 'Aceitação e elegibilidade' },
   { id: 'produto', label: 'O que o Freela Clara oferece' },
   { id: 'pro', label: 'Freela Clara Pro: licença e acesso' },
-  { id: 'pagamento', label: 'Pagamento em USDC na rede Base' },
+  { id: 'pagamento', label: 'Pagamento em USDC na Base ou USDT na Polygon' },
   { id: 'uso', label: 'Uso permitido e suas responsabilidades' },
   { id: 'documentos', label: 'Documentos gerados e limites' },
   { id: 'pi', label: 'Propriedade intelectual' },
@@ -20,7 +20,7 @@ const toc = [
 
 <LegalLayout
   title="Termos de uso do Freela Clara"
-  description="Termos de uso do Freela Clara: o que é o produto, como funciona o Pro, pagamento em USDC na Base, licença, responsabilidades, propriedade intelectual e reembolso."
+  description="Termos de uso do Freela Clara: o que é o produto, como funciona o Pro, pagamento em USDC na Base ou USDT na Polygon, licença, responsabilidades, propriedade intelectual e reembolso."
   canonicalPath="/termos"
   h1="Termos de uso"
   lead="Estes termos explicam o que o Freela Clara é (e o que não é), como funciona o Pro, quais são as regras de uso e quais direitos você tem. Leia com calma antes de usar o site ou comprar o Pro."
@@ -30,7 +30,7 @@ const toc = [
   <p>
     <strong>Resumo em uma frase:</strong> o Freela Clara é uma ferramenta gratuita para calcular preços e gerar
     orçamentos, recibos, contratos e relatórios em PDF no seu navegador; o Pro é uma licença de uso paga uma única vez
-    em USDC na rede Base. Você é responsável pelos dados que insere e pelos documentos que utiliza.
+    em USDC na rede Base ou USDT na rede Polygon. Você é responsável pelos dados que insere e pelos documentos que utiliza.
   </p>
 
   <h2 id="quem-somos">1. Quem somos e o que é o Freela Clara</h2>
@@ -95,37 +95,41 @@ const toc = [
     comprou, salvo se indicarmos expressamente outra condição no momento do lançamento.
   </p>
 
-  <h2 id="pagamento">5. Pagamento em USDC na rede Base</h2>
+  <h2 id="pagamento">5. Pagamento em USDC na rede Base ou USDT na rede Polygon</h2>
   <p>
     <strong>Preço e forma.</strong> O Pro custa <strong>US$ 6,90 (seis dólares e noventa centavos de dólar)</strong>,
-    pagos em USDC na rede Base, em <strong>pagamento único</strong>. O valor em reais exibido no site (atualmente
-    referência de R$ 39) é apenas uma estimativa informativa e varia conforme o câmbio e a cotação do USDC no momento
-    da compra. Não há assinatura, renovação automática ou cobrança recorrente. Hoje o USDC na rede Base é o único meio
-    de pagamento aceito.
+    pagos em USDC na rede Base ou em USDT na rede Polygon, em <strong>pagamento único</strong>. O valor em reais exibido
+    no site (atualmente referência de R$ 39) é apenas uma estimativa informativa e varia conforme o câmbio e a cotação
+    da stablecoin no momento da compra. Não há assinatura, renovação automática ou cobrança recorrente. Os meios de
+    pagamento aceitos são USDC na rede Base e USDT na rede Polygon; não aceitamos Pix, cartão, boleto ou outras
+    redes/tokens.
   </p>
   <p>
-    <strong>Como funciona.</strong> O site mostra o endereço de uma carteira de titularidade do Freela Clara, o valor
-    exato e o contrato oficial do USDC na rede Base. Você envia o valor da sua própria carteira e cola o hash da
-    transação. O site consulta dados públicos da blockchain da Base, por meio de provedores de RPC, para conferir se a
-    transação foi confirmada e se transferiu ao menos 6,90 USDC para a carteira informada. Se sim, o Pro é ativado
-    automaticamente naquele navegador.
+    <strong>Como funciona.</strong> Na janela de pagamento, você escolhe a rede (Base ou Polygon). O site mostra o
+    endereço de uma carteira de titularidade do Freela Clara, o valor exato e o contrato oficial do token: USDC na Base
+    (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913) ou USDT na Polygon (0xc2132D05D31c914a87C6611C10748AEb04B58e8F, que
+    pode aparecer como USDT0 na carteira). Você envia o valor da sua própria carteira e cola o hash da transação,
+    mantendo selecionada a mesma rede do envio. O site consulta dados públicos da blockchain correspondente, por meio
+    de provedores de RPC, para conferir se a transação foi confirmada e se transferiu ao menos 6,90 unidades do token
+    para a carteira informada. Se sim, o Pro é ativado automaticamente naquele navegador.
   </p>
   <p>
-    <strong>Riscos e responsabilidades do pagador.</strong> Você precisa de uma carteira compatível com a rede Base e de
-    saldo suficiente de ETH na mesma rede para pagar a taxa de rede (gas). A taxa é de responsabilidade do pagador e não
-    é reembolsada pelo Freela Clara. Você é responsável por conferir o endereço, a rede e o contrato oficial do token
-    antes de enviar. Envios em outra rede, de outro token, para outro endereço ou com dados incorretos podem resultar
-    em perda irreversível do valor, sem que o Freela Clara receba os fundos; nesses casos, não há compra concluída e
-    não temos como garantir recuperação. Nunca pedimos sua frase-semente (seed phrase), senha ou chave privada — não as
-    informe a ninguém em nosso nome.
+    <strong>Riscos e responsabilidades do pagador.</strong> Você precisa de uma carteira compatível com a rede escolhida
+    e de saldo suficiente do token nativo da rede para pagar a taxa de rede (gas): ETH na Base ou POL na Polygon. A taxa
+    é de responsabilidade do pagador e não é reembolsada pelo Freela Clara. Você é responsável por conferir na janela de
+    pagamento o endereço, a rede selecionada e o contrato oficial do token antes de enviar. Envios em outra rede, de
+    outro token, para outro endereço ou com dados incorretos podem resultar em perda irreversível do valor, sem que o
+    Freela Clara receba os fundos; nesses casos, não há compra concluída e não temos como garantir recuperação. Nunca
+    pedimos sua frase-semente (seed phrase), senha ou chave privada — não as informe a ninguém em nosso nome.
   </p>
   <p>
-    <strong>Criptoativos.</strong> O USDC é uma stablecoin emitida pela Circle e não é emitido, custodiado ou garantido
-    pelo Freela Clara. Não há garantia do FGC nem promessa de rentabilidade. O Freela Clara não custodia, não converte,
-    não intermedeia e não assessora operações com criptoativos. A transação é registrada em blockchain pública e pode
-    registrar carteira, valor, data e outros metadados permanentemente; não inclua dados pessoais em campos livres.
-    Você é responsável por declarar o pagamento e eventuais ganhos de capital às autoridades competentes, conforme a
-    legislação aplicável.
+    <strong>Criptoativos.</strong> USDC (emitido pela Circle) e USDT (emitido pela Tether) são stablecoins lastreadas em
+    dólar e não são emitidas, custodiadas ou garantidas pelo Freela Clara. Na rede Polygon, o contrato oficial do USDT
+    pode ser identificado na carteira como USDT0, sendo o mesmo endereço. Não há garantia do FGC nem promessa de
+    rentabilidade. O Freela Clara não custodia, não converte, não intermedeia e não assessora operações com
+    criptoativos. A transação é registrada em blockchain pública e pode registrar carteira, valor, data e outros
+    metadados permanentemente; não inclua dados pessoais em campos livres. Você é responsável por declarar o pagamento e
+    eventuais ganhos de capital às autoridades competentes, conforme a legislação aplicável.
   </p>
 
   <h2 id="uso">6. Uso permitido e suas responsabilidades</h2>
@@ -208,7 +212,7 @@ const toc = [
   <h2 id="disponibilidade">11. Disponibilidade, mudanças e descontinuidade</h2>
   <p>
     O Freela Clara é um site estático hospedado por terceiro (atualmente, deed.page) e depende de serviços de terceiros
-    para funcionar, incluindo provedores de RPC da rede Base, carteiras, navegadores e provedores de internet. Não
+    para funcionar, incluindo provedores de RPC das redes Base e Polygon, carteiras, navegadores e provedores de internet. Não
     garantimos disponibilidade ininterrupta, ausência de erros ou que o site estará livre de ataques ou falhas de
     terceiros. Manutenções, atualizações e fatores fora do nosso controle podem interromper temporariamente o acesso.
   </p>

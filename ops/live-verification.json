@@ -1,6 +1,6 @@
 {
   "origin": "https://freela-clara.deed.page",
-  "checkedAt": "2026-12-21T00:05:38.077Z",
+  "checkedAt": "2026-12-21T00:25:02.844Z",
   "sitemapUrls": [
     "https://freela-clara.deed.page/",
     "https://freela-clara.deed.page/conteudo/",
@@ -234,7 +234,7 @@
       "url": "https://freela-clara.deed.page/privacidade/",
       "status": 200,
       "title": "Política de privacidade do Freela Clara",
-      "description": "Política de privacidade do Freela Clara: dados salvos no seu navegador, pagamento em USDC na Base, hospedagem, RPCs, direitos previstos na LGPD e contato.",
+      "description": "Política de privacidade do Freela Clara: dados salvos no seu navegador, pagamento em USDC na Base ou USDT na Polygon, hospedagem, RPCs, direitos da LGPD e contato.",
       "canonical": "https://freela-clara.deed.page/privacidade/",
       "h1Count": 1,
       "overflow": 0,
@@ -244,7 +244,7 @@
       "url": "https://freela-clara.deed.page/pro/",
       "status": 200,
       "title": "Freela Clara Pro: contrato e PDFs sem marca por US$ 6,90",
-      "description": "Contrato de prestação de serviços completo, orçamentos e recibos sem marca e relatório de preço em PDF. Pagamento único de US$ 6,90 em USDC na Base.",
+      "description": "Contrato de prestação de serviços, orçamentos e recibos sem marca e relatório de preço em PDF. Pagamento único de US$ 6,90 em USDC na Base ou USDT na Polygon.",
       "canonical": "https://freela-clara.deed.page/pro/",
       "h1Count": 1,
       "overflow": 0,
@@ -404,7 +404,7 @@
       "url": "https://freela-clara.deed.page/reembolso/",
       "status": 200,
       "title": "Política de reembolso do Freela Clara Pro",
-      "description": "Política de reembolso do Freela Clara Pro: arrependimento de 7 dias (CDC art. 49), defeitos, como pedir, prazo de devolução em USDC na Base e casos especiais.",
+      "description": "Política de reembolso do Freela Clara Pro: arrependimento de 7 dias (CDC art. 49), defeitos, como pedir, prazo de devolução em USDC na Base ou USDT na Polygon e casos especiais.",
       "canonical": "https://freela-clara.deed.page/reembolso/",
       "h1Count": 1,
       "overflow": 0,
@@ -424,18 +424,28 @@
       "url": "https://freela-clara.deed.page/termos/",
       "status": 200,
       "title": "Termos de uso do Freela Clara",
-      "description": "Termos de uso do Freela Clara: o que é o produto, como funciona o Pro, pagamento em USDC na Base, licença, responsabilidades, propriedade intelectual e reembolso.",
+      "description": "Termos de uso do Freela Clara: o que é o produto, como funciona o Pro, pagamento em USDC na Base ou USDT na Polygon, licença, responsabilidades, propriedade intelectual e reembolso.",
       "canonical": "https://freela-clara.deed.page/termos/",
       "h1Count": 1,
       "overflow": 0,
       "brokenImages": []
     }
   ],
-  "errors": [],
+  "errors": [
+    "console: Failed to load resource: the server responded with a status of 403 () @ https://polygon-bor-rpc.publicnode.com/",
+    "console: Failed to load resource: the server responded with a status of 401 () @ https://polygon-rpc.com/"
+  ],
   "notFoundStatus": 404,
   "robotsStatus": 200,
   "checkout": {
     "qrLoaded": true,
-    "invalidHashMessage": "Hash inválido. Ele começa com 0x e tem 66 caracteres (0x + 64 letras/números). Copie o hash completo da transação."
+    "invalidHashMessage": "Hash inválido. Ele começa com 0x e tem 66 caracteres (0x + 64 letras/números). Copie o hash completo da transação.",
+    "polygon": {
+      "amount": "6,90 USDT",
+      "contract": "0xc2132D05D31c914a87C6611C10748AEb04B58e8F",
+      "network": "Polygon",
+      "qrLoaded": true,
+      "rpcMessage": "Ainda não encontramos essa transação na rede Polygon. Se você acabou de enviar, aguarde alguns segundos e tente de novo. Confira também se o hash foi copiado por inteiro e se a rede selecionada é a mesma do envio."
+    }
   }
 }

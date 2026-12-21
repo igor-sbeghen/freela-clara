@@ -1,23 +1,24 @@
 # Freela Clara — Lançamento e plano orgânico de 14 dias
 
 **Data do lançamento:** 20/12/2026  
-**Site:** https://freela-clara.deed.page/ (deploy `v4` no deed.page, 80 arquivos, ~3,3 MB)  
+**Site:** https://freela-clara.deed.page/ (deploy `v5` no deed.page: checkout com USDC na Base e USDT na Polygon)  
 **Código:** https://github.com/igor-sbeghen/freela-clara (público; issues abertas para suporte, com modelos prontos)  
 **Galeria:** listagem “Freela Clara” aprovada em https://deed.page/explore (categoria Apps & tools)  
 **Indexação:** IndexNow submetido em 20/12/2026 para as 35 URLs do sitemap; `api.indexnow.org` e `bing.com/indexnow` responderam 200 na última rodada.  
-**Receita em 20/12/2026:** 0,00 USDC (nenhuma venda). **Orçamento gasto:** R$ 0,00.
+**Receita em 20/12/2026:** 0,00 USD (nenhuma venda em USDC na Base nem em USDT na Polygon). **Orçamento gasto:** R$ 0,00.
 
 ---
 
 ## 1. O que já está ativo (sem ação humana)
 
 - **Produto completo:** calculadora gratuita; gerador de orçamento e recibo em PDF (grátis com marca); contrato de 13 cláusulas, PDFs sem marca e relatório de preço no Pro.
-- **Checkout funcional:** USDC na rede Base, QR Code, cópia de endereço, verificação on-chain por RPC público em cascata, 2 confirmações, ativação automática, restauração por hash, bloqueio de hash inválido e de pagamento insuficiente. Testado com transações reais da Base (sem movimentar fundos nossos) e com RPC mockado no E2E.
+- **Checkout funcional (duas redes):** USDC na rede Base ou USDT na rede Polygon, com abas de rede acessíveis por teclado, QR Code, cópia de endereço, verificação on-chain por RPC público em cascata, 2 confirmações, ativação automática, restauração por hash (escolhendo a rede usada), bloqueio de hash inválido e de pagamento insuficiente. Testado com transações reais das duas redes (sem movimentar fundos nossos: 2 USDC na Base e 2 USDT na Polygon, com subpagamento recusado) e com RPC mockado no E2E (Base e Polygon). O contrato USDT da Polygon pode aparecer como USDT0 na carteira; o contrato oficial é o mesmo `0xc2132D05D31c914a87C6611C10748AEb04B58e8F`.
 - **Conteúdo:** 10 guias longos (precificação, preço de projeto, finanças, recibo MEI, orçamento, contrato, entrada/sinal, reajuste 2027, taxas de cartão/boleto/Pix e escopo aberto) e 14 páginas de profissão (designer, desenvolvedor, social media, redator, fotógrafo, gestor de tráfego, videomaker, editor de vídeo, consultor, tradutor, arquiteto, professor particular, ilustrador e assistente virtual), todas com FAQ, dados estruturados e links para as ferramentas.
 - **Loop de aquisição:** o rodapé de todo PDF gratuito exibe e vincula `freela-clara.deed.page`; a calculadora tem botão para compartilhar o resultado no WhatsApp; as issues de suporte têm modelos de suporte, acesso Pro e reembolso.
 - **Confiança/legal:** Termos, Privacidade, Reembolso (7 dias – CDC art. 49), Suporte, avisos de risco cripto e disclaimers jurídicos/contábeis.
 - **SEO técnico:** sitemap-index.xml + sitemap-0.xml (35 URLs), robots.txt, canonicals, Open Graph com imagem 1200×630, JSON-LD (Organization, WebSite, WebApplication, Article, FAQPage, BreadcrumbList, Product/Offer), `llms.txt` automático do deed.page, versões em markdown para agentes. Títulos e descrições das principais páginas comerciais foram encurtados para caber melhor nos resultados de busca.
-- **Operação:** `npm run ops:check` (receita on-chain, visitas, analytics, câmbio), `ops/deploy.mjs`, `ops/indexnow.mjs`, `ops/verify-live-site.mjs`, `ops/verify-live.ts`.
+- **Operação:** `npm run ops:check` (receita on-chain nas duas redes, visitas, analytics, câmbio), `ops/deploy.mjs`, `ops/indexnow.mjs`, `ops/verify-live-site.mjs`, `ops/verify-live.ts`.
+- **Qualidade:** `astro check` sem erros/avisos; 101 testes unitários (Vitest), incluindo verificação e licença para Base/Polygon; 24 testes E2E (Playwright), incluindo compra simulada em USDT na Polygon; auditoria de acessibilidade axe-core sem violações graves.
 - **Segurança:** segredos fora do repositório e do build; varredura do `dist/` sem tokens/chaves; site estático sem backend nem banco de dados.
 
 ## 2. Diagnóstico inicial
@@ -85,7 +86,7 @@ O período pega Natal e Ano-Novo (semana fraca para B2B). Use os primeiros dias 
 
 ## 6. Checklist para o titular (quando quiser sair do orgânico e escalar)
 
-- [ ] KYC em exchange/corretora para converter USDC em BRL e retirar pró-labore.
+- [ ] KYC em exchange/corretora para converter USDC (Base) e/ou USDT (Polygon) em BRL e retirar pró-labore.
 - [ ] Reivindicar o site no deed.page (link no cofre) ou guardar bem o token; ambos já garantem o deploy atual.
 - [ ] Definir CNPJ/MEI, e-mail privado de suporte/privacidade e revisão jurídica/contábil antes de volume maior.
 - [ ] Decidir sobre domínio próprio (~R$ 40/ano) e uso dos R$ 50.

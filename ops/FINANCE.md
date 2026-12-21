@@ -1,7 +1,7 @@
 # Freela Clara — Modelo financeiro e orçamento
 
 **Data-base:** 20/12/2026  
-**Preço do Pro:** US$ 6,90 (pagamento único em USDC na rede Base).  
+**Preço do Pro:** US$ 6,90 (pagamento único em USDC na rede Base ou USDT na rede Polygon).  
 **Referência cambial usada:** US$ 1 ≈ R$ 5,68 (cotação de referência do painel `npm run ops:check`; varia diariamente).  
 **Orçamento total disponível:** R$ 50,00. **Gasto até agora:** R$ 0,00.
 
@@ -13,12 +13,12 @@
 | --- | --- | --- |
 | Hospedagem (deed.page Free) | R$ 0,00/mês | Estático, comercial permitido, 25 MB por site, 10 GB/mês de transferência (uso razoável). Selo “Published with deed.page” incluso. |
 | Código e suporte (GitHub) | R$ 0,00/mês | Repositório público e issues. |
-| Verificação de pagamento (RPCs públicos da Base) | R$ 0,00 | 4 provedores em cascata; sem chave paga. |
+| Verificação de pagamento (RPCs públicos da Base e da Polygon) | R$ 0,00 | 4 provedores em cascata na Base e 2 na Polygon; sem chave paga. |
 | Ferramentas de build e PDFs | R$ 0,00 | Rodam no navegador do comprador e no build local. |
-| Recebimento (USDC na Base) | Taxa de rede paga pelo comprador | O Freela Clara não paga taxa para receber; pagamento único, sem intermediário. |
+| Recebimento (USDC na Base ou USDT na Polygon) | Taxa de rede paga pelo comprador | O Freela Clara não paga taxa para receber; pagamento único, sem intermediário. |
 | Conversão para BRL (exchange) | Spread/taxa da exchange + eventual taxa de saque | Só ocorre quando o titular converte; estimativa conservadora de 1%–2% para planejamento. |
 | Tributos sobre a receita | Variável conforme regime | Não incluídos nas projeções abaixo; reservar conforme orientação contábil. |
-| Reembolsos (CDC art. 49) | Até 1 preço por venda, em até 7 dias | Reservar em USDC; a taxa de rede do reembolso é paga pelo Freela Clara. |
+| Reembolsos (CDC art. 49) | Até 1 preço por venda, em até 7 dias | Reservar em stablecoins; a taxa de rede do reembolso (na mesma rede do pagamento) é paga pelo Freela Clara. |
 
 **Margem de contribuição antes de conversão e tributos:** aproximadamente 100% (o custo variável é próximo de zero). Isso significa que qualquer venda acima de zero já contribui positivamente; o desafio não é margem, é **volume**.
 
@@ -29,7 +29,7 @@
 
 ## 3. Cenários de receita bruta (sem deduzir tributos)
 
-| Vendas | Receita bruta (USDC/US$) | Equivalente em BRL a 5,68 | Comentário |
+| Vendas | Receita bruta (USDC ou USDT, em US$) | Equivalente em BRL a 5,68 | Comentário |
 | ---: | ---: | ---: | --- |
 | 0 | US$ 0,00 | R$ 0,00 | Estado verificado em 20/12/2026 |
 | 1 | US$ 6,90 | R$ 39,19 | Primeiro sinal de produto; documentar origem |
@@ -45,17 +45,17 @@
 
 | Etapa | Valor para 1 venda | Observação |
 | --- | ---: | --- |
-| Preço recebido em USDC | US$ 6,90 | Fica na carteira até a conversão |
+| Preço recebido (USDC na Base ou USDT na Polygon) | US$ 6,90 | Fica na carteira até a conversão |
 | Equivalente em BRL (referência) | R$ 39,19 | Cotação de 20/12/2026 |
 | Reserva para tributos (exemplo hipotético de 10%) | −R$ 3,92 | Percentual apenas ilustrativo; definir com contador(a) |
 | Custo de conversão (exemplo hipotético de 1,5%) | −R$ 0,59 | Varia por exchange e volume |
 | **Contribuição líquida ilustrativa** | **R$ 34,68** | Antes de IR pessoal e de eventual domínio |
 
-Os percentuais de tributos e conversão são hipóteses de planejamento, não orientação fiscal. O painel `npm run ops:check` registra a receita bruta em USDC e a referência em BRL; a apuração líquida depende da exchange e da contabilidade do titular.
+Os percentuais de tributos e conversão são hipóteses de planejamento, não orientação fiscal. O painel `npm run ops:check` registra a receita bruta em stablecoins por rede (USDC na Base e USDT na Polygon) e a referência em BRL; a apuração líquida depende da exchange e da contabilidade do titular.
 
 ## 5. Pró-labore: regra de retirada sugerida
 
-1. **Reserva de reembolso:** manter em USDC o equivalente a 2–3 preços (≈ US$ 14–21) enquanto houver vendas recentes.
+1. **Reserva de reembolso:** manter em stablecoins o equivalente a 2–3 preços (≈ US$ 14–21) enquanto houver vendas recentes, na mesma rede/moeda em que as vendas foram recebidas.
 2. **Reserva de tributos:** separar o percentual definido com contador(a) antes de qualquer retirada.
 3. **Conversão em lote:** converter para BRL quando o valor acumulado justificar a taxa fixa da exchange (ex.: a cada 5–10 vendas ou mensalmente).
 4. **Pró-labore:** retirar periodicamente o valor que exceder as reservas, como remuneração do titular; não confundir receita bruta com renda disponível.
@@ -77,8 +77,8 @@ Os percentuais de tributos e conversão são hipóteses de planejamento, não or
 
 Comando: `npm run ops:check` (gera `ops/weekly-report.json`).
 
-- **Receita recebida (USDC)** e número de transferências desde o bloco inicial.
-- **Saldo da carteira** (USDC).
+- **Receita recebida por rede** (USDC na Base + USDT na Polygon) e número de transferências desde o bloco inicial de cada rede.
+- **Saldo da carteira** por token (USDC e USDT).
 - **Visitas humanas (7 dias):** visitantes, páginas vistas e páginas mais acessadas.
 - **Checkouts e vendas:** abertos, pagos, abandono; quando houver venda, registrar origem (SEO, Explore, PDF, GitHub).
 - **Reembolsos:** quantidade e valor; manter sempre abaixo da reserva.
