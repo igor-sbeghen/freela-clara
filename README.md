@@ -1,6 +1,8 @@
 # Freela Clara
 
-**Site público:** https://freela-clara.deed.page/  
+> **Projeto descontinuado e arquivado (21/12/2026).** O site foi retirado do ar no deed.page, a listagem na galeria Explore foi removida, o token de publicação foi revogado e os pull requests em listas de terceiros foram fechados. O código permanece aqui apenas como registro histórico; os links abaixo para o site não funcionam mais.
+
+**Site público (fora do ar):** https://freela-clara.deed.page/  
 **Produto:** calculadora de preço, gerador de orçamento, recibo e contrato de prestação de serviços em PDF para freelancers e MEIs brasileiros.  
 **Modelo:** grátis para calcular e gerar PDFs com marca; **Pro vitalício por US$ 6,90** (≈ R$ 39 na cotação de referência), pagamento único em **USDC na rede Base** ou **USDT na rede Polygon**, sem assinatura e sem login.
 
