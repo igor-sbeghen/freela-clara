@@ -34,6 +34,8 @@
 - Links para os PDFs de exemplo (orçamento, recibo, contrato e relatório) na home, na página Pro, no contrato e no precificador, para reduzir a desconfiança antes da compra.
 - Modelos de issue no GitHub para suporte, acesso Pro e reembolso; ordem dos RPCs ajustada após teste real no navegador (mainnet → 1rpc → drpc → publicnode).
 - Títulos e descrições comerciais encurtados; referência em reais atualizada para ≈ R$ 39 (US$ 6,90 × 5,68).
+- Distribuição sem criação de contas: 3 pull requests abertos em listas colaborativas de ferramentas — `juniorabranches/ferramentas-uteis-gratuitas#3` (lista brasileira de ferramentas gratuitas para empreendedores), `gmartins-dev/links#39` (lista brasileira de recursos para devs, 400+ estrelas) e `kleogeos/awesome-freelance-tools#39` (lista internacional de ferramentas para freelancers). Todos descrevem com transparência o plano gratuito e o Pro opcional, sem links de afiliado.
+- Release `v1.0.0` publicada no GitHub com notas do produto e links para a documentação.
 
 ## 3. Plano de 14 dias (21/12/2026 a 03/01/2027)
 
