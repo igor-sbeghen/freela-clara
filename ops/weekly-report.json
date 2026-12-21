@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T23:58:15.191Z",
+  "generatedAt": "2026-12-21T00:05:26.869Z",
   "product": "Freela Clara Pro",
   "priceUsdc": 6.9,
   "merchant": "0x71d66f16243D85E1dE55D1e4ca0C011FEFE894b7",
@@ -11,7 +11,7 @@
     "totalReceivedUsdc": 0,
     "salesCount": 0,
     "transfers": [],
-    "latestBlock": 73103579,
+    "latestBlock": 73105722,
     "startBlock": 73097339,
     "balanceError": null,
     "logsError": null,
@@ -22,8 +22,8 @@
   "visits": {
     "ok": true,
     "slug": "freela-clara",
-    "from": "2026-12-14",
-    "to": "2026-12-20",
+    "from": "2026-12-15",
+    "to": "2026-12-21",
     "timezone": "UTC",
     "history_days": 7,
     "totals": {
@@ -39,12 +39,6 @@
     ],
     "referrers": [],
     "days": [
-      {
-        "date": "2026-12-14",
-        "visitors": 0,
-        "page_views": 0,
-        "filtered_bots": 0
-      },
       {
         "date": "2026-12-15",
         "visitors": 0,
@@ -80,21 +74,27 @@
         "visitors": 1,
         "page_views": 1,
         "filtered_bots": 90
+      },
+      {
+        "date": "2026-12-21",
+        "visitors": 0,
+        "page_views": 0,
+        "filtered_bots": 0
       }
     ],
     "upsell": {
       "hobby_days": 30,
       "pro_days": 90,
       "pricing_url": "https://deed.page/pricing",
-      "upgrade_url": "https://deed.page/u/ssuy6wjm?direct=1",
+      "upgrade_url": "https://deed.page/u/wuvcz6gn?direct=1",
       "message": "This page shows 7 days. Hobby ($5.99/mo) includes 30 days, and Pro ($14.99/mo) includes 90 days."
     }
   },
   "analytics": {
     "ok": true,
     "slug": "freela-clara",
-    "from": "2026-12-14",
-    "to": "2026-12-20",
+    "from": "2026-12-15",
+    "to": "2026-12-21",
     "timezone": "UTC",
     "max_days": 90,
     "csv_export": false,
@@ -104,13 +104,6 @@
       "bots": 0
     },
     "days": [
-      {
-        "date": "2026-12-14",
-        "views": 0,
-        "paths": [],
-        "referrers": [],
-        "bots": []
-      },
       {
         "date": "2026-12-15",
         "views": 0,
@@ -291,6 +284,13 @@
             "views": 1
           }
         ],
+        "referrers": [],
+        "bots": []
+      },
+      {
+        "date": "2026-12-21",
+        "views": 0,
+        "paths": [],
         "referrers": [],
         "bots": []
       }

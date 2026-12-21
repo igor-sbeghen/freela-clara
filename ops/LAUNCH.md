@@ -36,6 +36,7 @@
 - Títulos e descrições comerciais encurtados; referência em reais atualizada para ≈ R$ 39 (US$ 6,90 × 5,68).
 - Distribuição sem criação de contas: 3 pull requests abertos em listas colaborativas de ferramentas — `juniorabranches/ferramentas-uteis-gratuitas#3` (lista brasileira de ferramentas gratuitas para empreendedores), `gmartins-dev/links#39` (lista brasileira de recursos para devs, 400+ estrelas) e `kleogeos/awesome-freelance-tools#39` (lista internacional de ferramentas para freelancers). Todos descrevem com transparência o plano gratuito e o Pro opcional, sem links de afiliado.
 - Release `v1.0.0` publicada no GitHub com notas do produto e links para a documentação.
+- Listagem na galeria Explore atualizada para um título mais descritivo (“Freela Clara — orçamento, recibo e contrato em PDF”) e descrição com chamada para o teste gratuito; status permanece aprovado.
 
 ## 3. Plano de 14 dias (21/12/2026 a 03/01/2027)
 

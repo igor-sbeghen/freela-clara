@@ -24,9 +24,9 @@ const distDir = path.resolve('dist');
 const listing = {
   listed: true,
   category: 'Apps & tools',
-  title: 'Freela Clara',
+  title: 'Freela Clara — orçamento, recibo e contrato em PDF',
   description:
-    'Calculadora de preço, orçamento, recibo e contrato em PDF para freelancers e MEIs. Sem login: seus dados ficam no navegador.',
+    'Calcule sua hora, monte orçamento e recibo em PDF e gere contrato de freelancer. Grátis para começar, sem login; seus dados ficam no navegador.',
   tags: ['freelancer', 'mei', 'orcamento', 'contrato', 'pdf'],
 };
 
